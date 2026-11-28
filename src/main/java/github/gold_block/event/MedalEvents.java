@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -42,6 +43,10 @@ public class MedalEvents {
                 return;
             }
             DamageSource source = event.getSource();
+            // LivingEntity.hurt uses this same tag for vanilla Fire Resistance.
+            if (source.is(DamageTypeTags.IS_FIRE) && CurioUtil.isWearing(victim, ModItems.BLAZING_MEDAL.get())) {
+                event.setAmount(event.getAmount() * 0.15F);
+            }
             if (source instanceof DerivedDamageSource) {
                 return;
             }

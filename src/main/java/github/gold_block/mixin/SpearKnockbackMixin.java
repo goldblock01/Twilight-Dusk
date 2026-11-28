@@ -12,7 +12,7 @@ public class SpearKnockbackMixin {
 
     @Inject(method = "knockback(DDD)V", at = @At("HEAD"), cancellable = true)
     private void twilightdusk$skipSpearKnockback(double strength, double x, double z, CallbackInfo ci) {
-        if (KnightSpearItem.isSuppressingKnockback()) {
+        if (KnightSpearItem.isSuppressingKnockback((LivingEntity) (Object) this)) {
             ci.cancel();
         }
     }

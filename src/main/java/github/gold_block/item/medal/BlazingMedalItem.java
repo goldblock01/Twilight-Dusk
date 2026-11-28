@@ -1,13 +1,9 @@
 package github.gold_block.item.medal;
 
 import com.google.common.collect.Multimap;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ItemStack;
-import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.UUID;
 
@@ -29,12 +25,4 @@ public class BlazingMedalItem extends MedalItem {
         return map;
     }
 
-    @Override
-    public void curioTick(SlotContext slotContext, ItemStack stack) {
-        LivingEntity wearer = slotContext.entity();
-        if (wearer.level().isClientSide()) {
-            return;
-        }
-        grantWhileWorn(wearer, MobEffects.FIRE_RESISTANCE);
-    }
 }

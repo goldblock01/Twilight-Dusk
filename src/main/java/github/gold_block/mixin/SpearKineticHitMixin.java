@@ -2,9 +2,7 @@ package github.gold_block.mixin;
 
 import github.gold_block.client.SpearAnimations;
 import github.gold_block.item.KnightSpearItem;
-import github.gold_block.registry.ModSounds;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,8 +35,6 @@ public class SpearKineticHitMixin {
         }
         twilightdusk$hasKineticHit = true;
         twilightdusk$lastKineticHit = now;
-        player.level().playLocalSound(player.getX(), player.getY(), player.getZ(),
-                ModSounds.SPEAR_HIT.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
         SpearAnimations.onKineticHit(localPlayer);
     }
 }

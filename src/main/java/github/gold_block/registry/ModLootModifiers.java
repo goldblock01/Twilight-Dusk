@@ -3,6 +3,7 @@ package github.gold_block.registry;
 import com.mojang.serialization.Codec;
 import github.gold_block.TwilightDusk;
 import github.gold_block.loot.AddItemModifier;
+import github.gold_block.loot.FrostyPickIceModifier;
 import github.gold_block.loot.YetiBonesModifier;
 import github.gold_block.loot.LichSwordModifier;
 import github.gold_block.loot.FieryToolSmeltingModifier;
@@ -16,6 +17,9 @@ public class ModLootModifiers {
 
     public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, TwilightDusk.MODID);
+
+    public static final RegistryObject<Codec<FrostyPickIceModifier>> FROSTY_PICK_ICE =
+            LOOT_MODIFIERS.register("frosty_pick_ice", () -> FrostyPickIceModifier.CODEC);
 
     public static final RegistryObject<Codec<FieryToolSmeltingModifier>> FIERY_TOOL_SMELTING =
             LOOT_MODIFIERS.register("fiery_tool_smelting", () -> FieryToolSmeltingModifier.CODEC);

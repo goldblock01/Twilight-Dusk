@@ -1,0 +1,13 @@
+{
+  "type": "twilight_dusk:frosty_pick_ice",
+  "conditions": [
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": [
+          "twilight_dusk:frosty_pick"
+        ]
+      }
+    }
+  ]
+}

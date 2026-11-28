@@ -38,6 +38,7 @@ public class TwilightDusk {
         ModLootModifiers.LOOT_MODIFIERS.register(modEventBus);
         ModSounds.SOUND_EVENTS.register(modEventBus);
         github.gold_block.registry.ModSpiritRecipes.SERIALIZERS.register(modEventBus);
+        ModStructurePlacements.STRUCTURES.register(modEventBus);
         ModStructurePlacements.STRUCTURE_PLACEMENTS.register(modEventBus);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);

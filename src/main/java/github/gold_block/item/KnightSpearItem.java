@@ -5,6 +5,8 @@ import github.gold_block.util.Tooltips;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -60,7 +62,7 @@ public class KnightSpearItem extends SwordItem {
     private static final Map<UUID, Object2LongMap<UUID>> RECENT_IMPACTS = new HashMap<>();
     private static final Map<UUID, Vec3> LAST_POSITIONS = new HashMap<>();
 
-    private static boolean suppressingKnockback;
+    private static final ThreadLocal<Entity> SUPPRESSED_KNOCKBACK_TARGET = new ThreadLocal<>();
 
     private final ChargeProfile profile;
     private final float armoredMagicDamage;
@@ -78,8 +80,8 @@ public class KnightSpearItem extends SwordItem {
         this.stabDurationTicks = 20;
     }
 
-    public static boolean isSuppressingKnockback() {
-        return suppressingKnockback;
+    public static boolean isSuppressingKnockback(LivingEntity target) {
+        return SUPPRESSED_KNOCKBACK_TARGET.get() == target;
     }
 
     public float getArmoredMagicDamage() {
@@ -168,6 +170,10 @@ public class KnightSpearItem extends SwordItem {
         }
 
         Vec3 look = player.getLookAngle();
+        // Project ground movement along the horizontal facing even when aiming at short mobs.
+        if (player.onGround() && look.horizontalDistanceSqr() > 1.0E-6D) {
+            look = new Vec3(look.x, 0, look.z).normalize();
+        }
         double attackerSpeed = look.dot(motion);
 
         long now = player.level().getGameTime();
@@ -195,24 +201,25 @@ public class KnightSpearItem extends SwordItem {
                     && sinceDelay <= this.profile.damageTicks()
                     && attackerSpeed >= 0.0D
                     && relativeSpeed >= DAMAGE_MIN_RELATIVE_SPEED;
-            if (!dismounts && !knockback && !dealsDamage) {
+            // A forward sprint that qualifies for impact also deals base weapon damage.
+            dealsDamage |= !recentDamage && (knockback || dismounts) && sinceDelay <= this.profile.damageTicks();
+            if (!dealsDamage) {
                 continue;
             }
-            if (dealsDamage) {
-                stabbed.put(id, now);
+            float amount = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                    + Mth.floor(relativeSpeed * this.profile.damageMultiplier());
+            stabbed.put(id, now);
+            if (this.stab(player, target, amount, true, knockback, dismounts)) {
+                if (knockback || dismounts) {
+                    impacted.put(id, now);
+                }
+                affected = true;
             }
-            if (knockback || dismounts) {
-                impacted.put(id, now);
-            }
-
-            float amount = (float) player.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
-            if (dealsDamage) {
-                amount += (float) Mth.floor(relativeSpeed * this.profile.damageMultiplier());
-            }
-            affected |= this.stab(player, target, amount, dealsDamage, knockback, dismounts);
         }
 
         if (affected) {
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    ModSounds.SPEAR_HIT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
             player.level().broadcastEntityEvent(player, (byte) KINETIC_HIT_EVENT);
         }
     }
@@ -251,14 +258,24 @@ public class KnightSpearItem extends SwordItem {
         }
 
         float total = dealsDamage ? damage + bonus : 0.0F;
+        float healthBefore = target instanceof LivingEntity living ? living.getHealth() : 0.0F;
         boolean hurt = false;
         if (dealsDamage) {
-            suppressingKnockback = true;
+            Entity previousTarget = SUPPRESSED_KNOCKBACK_TARGET.get();
+            SUPPRESSED_KNOCKBACK_TARGET.set(target);
             try {
                 hurt = target.hurt(source, total);
             } finally {
-                suppressingKnockback = false;
+                if (previousTarget == null) {
+                    SUPPRESSED_KNOCKBACK_TARGET.remove();
+                } else {
+                    SUPPRESSED_KNOCKBACK_TARGET.set(previousTarget);
+                }
             }
+        }
+
+        if (!hurt) {
+            return false;
         }
 
         if (dealsKnockback) {
@@ -270,33 +287,32 @@ public class KnightSpearItem extends SwordItem {
                 } else {
                     target.push(-Mth.sin(yaw) * strength, 0.1D, Mth.cos(yaw) * strength);
                 }
-                attacker.setDeltaMovement(attacker.getDeltaMovement().multiply(0.6D, 1.0D, 0.6D));
-                attacker.setSprinting(false);
+                if (!activeUse) {
+                    attacker.setDeltaMovement(attacker.getDeltaMovement().multiply(0.6D, 1.0D, 0.6D));
+                    attacker.setSprinting(false);
+                }
             }
         }
 
-        boolean dismounted = false;
         if (dismounts && target.isPassenger()) {
-            Entity vehicle = target.getVehicle();
             target.stopRiding();
-            dismounted = target.getVehicle() != vehicle;
         }
 
-        if (!hurt && !dealsKnockback && !dismounted) {
-            return false;
-        }
 
         attacker.setLastHurtMob(target);
         if (target instanceof LivingEntity livingTarget) {
             weapon.hurtEnemy(livingTarget, attacker);
-            if (hurt) {
-                int fireAspect = EnchantmentHelper.getFireAspect(attacker);
-                if (fireAspect > 0 && !livingTarget.isOnFire()) {
-                    livingTarget.setSecondsOnFire(fireAspect * 4);
-                }
-                EnchantmentHelper.doPostHurtEffects(livingTarget, attacker);
-                EnchantmentHelper.doPostDamageEffects(attacker, livingTarget);
+            float healthLost = healthBefore - livingTarget.getHealth();
+            if (healthLost > 2.0F && attacker.level() instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY(0.5D),
+                        target.getZ(), (int) (healthLost * 0.5F), 0.1D, 0.0D, 0.1D, 0.2D);
             }
+            int fireAspect = EnchantmentHelper.getFireAspect(attacker);
+            if (fireAspect > 0 && !livingTarget.isOnFire()) {
+                livingTarget.setSecondsOnFire(fireAspect * 4);
+            }
+            EnchantmentHelper.doPostHurtEffects(livingTarget, attacker);
+            EnchantmentHelper.doPostDamageEffects(attacker, livingTarget);
         }
 
         attacker.causeFoodExhaustion(0.1F);

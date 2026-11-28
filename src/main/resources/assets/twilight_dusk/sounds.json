@@ -1,23 +1,23 @@
 {
   "spear_use": {
     "sounds": [
-      "item/spear/use"
+      "twilight_dusk:item/spear/use"
     ],
     "subtitle": "subtitles.twilight_dusk.spear_use"
   },
   "spear_attack": {
     "sounds": [
-      "item/spear/attack1",
-      "item/spear/attack2",
-      "item/spear/attack3"
+      "twilight_dusk:item/spear/attack1",
+      "twilight_dusk:item/spear/attack2",
+      "twilight_dusk:item/spear/attack3"
     ],
     "subtitle": "subtitles.twilight_dusk.spear_attack"
   },
   "spear_hit": {
     "sounds": [
-      "item/spear/hit1",
-      "item/spear/hit2",
-      "item/spear/hit3"
+      "twilight_dusk:item/spear/hit1",
+      "twilight_dusk:item/spear/hit2",
+      "twilight_dusk:item/spear/hit3"
     ],
     "subtitle": "subtitles.twilight_dusk.spear_hit"
   },
