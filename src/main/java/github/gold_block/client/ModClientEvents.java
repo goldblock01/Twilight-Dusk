@@ -37,6 +37,7 @@ public class ModClientEvents {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GOBLIN_DRUID.get(), GoblinDruidRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRONGHOLD_SLIME.get(), StrongholdSlimeRenderer::new);
         event.registerEntityRenderer(ModEntities.TOWER_SPIRIT.get(), TowerSpiritRenderer::new);
         event.registerEntityRenderer(ModEntities.SUNSET_ELF.get(), SunsetElfRenderer::new);
         event.registerEntityRenderer(ModEntities.DUSK_FROG.get(), FrogRenderer::new);

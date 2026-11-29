@@ -13,18 +13,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * 往指定的战利品表里「加」一样东西，产出仍由原表决定（不动原表的 JSON）。
- *
- * <p>用途场景：给别的模组的 Boss 战利品表追加一件材料。以暮色森林的冰雪女王为例，
- * 它的 {@code die()} 会走 {@code TFLootTables.entityDropsIntoContainer}，
- * 把实体战利品表 {@code twilightforest:entities/snow_queen} 直接 {@code fill} 进 Boss 箱；
- * 同时 {@code shouldDropLoot()} 在开箱模式下返回 {@code false}，脚下不掉落物。
- * 因此想让材料出现在箱子里，唯一正确的落点是**这张表**，不是死亡事件。</p>
- *
- * <p>参数全部由 JSON 给：{@code item}（物品 id）＋ {@code count}（数量，可选，默认 1）。
- * 对哪张表生效由 {@code conditions} 里的 {@code forge:loot_table_id} 决定。
- * 三段式（逻辑 / 序列化器 / 挂钩数据）缺一段就静默不生效，见
- * {@code registry/ModLootModifiers} 与 {@code data/forge/loot_modifiers/global_loot_modifiers.json}。</p>
+ * 在战利品条件匹配时追加指定物品，数量未指定时默认为 1。
  */
 public class AddItemModifier extends LootModifier {
 

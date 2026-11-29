@@ -1,4 +1,6 @@
 {
+  "entity.twilight_dusk.stronghold_slime": "Dungeon Slime",
+  "item.twilight_dusk.stronghold_slime_spawn_egg": "Dungeon Slime Spawn Egg",
   "entity.twilight_dusk.goblin_druid": "Goblin Druid",
   "item.twilight_dusk.goblin_druid_spawn_egg": "Goblin Druid Spawn Egg",
   "entity.twilight_dusk.tower_spirit": "Tower Spirit",
@@ -6,14 +8,11 @@
   "subtitles.twilight_dusk.tower_spirit.ambient": "Tower Spirit murmurs",
   "subtitles.twilight_dusk.tower_spirit.hurt": "Tower Spirit hurts",
   "subtitles.twilight_dusk.tower_spirit.death": "Tower Spirit dies",
-
   "structure.twilight_dusk.grave": "Graveyard",
   "structure.twilight_dusk.library": "Library",
   "structure.twilight_dusk.cave": "Cave",
-
   "entity.twilight_dusk.sunset_elf": "Sunset Elf",
   "item.twilight_dusk.sunset_elf_spawn_egg": "Sunset Elf Spawn Egg",
-
   "itemGroup.twilight_dusk": "Twilight: Dusk",
   "item.twilight_dusk.phantom_ingot": "Phantom Knight Ingot",
   "item.twilight_dusk.phantom_armor_plate": "Phantom Armor Plate",
@@ -82,5 +81,8 @@
   "tooltip.twilight_dusk.naga_curved_sword.desc": "§5- While held, §610%§5 chance to take §610%§5 less damage\n§5- Deals §610%§5 more damage while sprinting",
   "tooltip.twilight_dusk.tower_destroyer.desc": "§5- Mines towerwood blocks §61600%§5 faster",
   "twilight_dusk.flask.empty": "Empty",
-  "twilight_dusk.flask.empty_hint": "Right-click a potion onto this flask to fill it"
+  "twilight_dusk.flask.empty_hint": "Right-click a potion onto this flask to fill it",
+  "entity.twilight_dusk.small_black_carp": "Black Carp",
+  "entity.twilight_dusk.glow_cod": "Glowfish",
+  "entity.twilight_dusk.jellyfish": "Jellyfish"
 }

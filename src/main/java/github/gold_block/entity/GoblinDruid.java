@@ -21,7 +21,7 @@ import twilightforest.entity.projectile.NatureBolt;
 import twilightforest.init.TFSounds;
 import twilightforest.init.TFItems;
 
-/** A neutral, living stronghold goblin using Twilight Forest's druid spellcasting. */
+/** 会远程施法、受到攻击后才反击的哥布林德鲁伊。 */
 public class GoblinDruid extends SkeletonDruid {
     public GoblinDruid(EntityType<? extends GoblinDruid> type, Level level) {
         super(type, level);
@@ -45,8 +45,7 @@ public class GoblinDruid extends SkeletonDruid {
     @Override
     public void reassessWeaponGoal() {
         if (!level().isClientSide && getMainHandItem().getItem() instanceof HoeItem) {
-            // The skeleton constructor first installs melee AI while the hand is empty.
-            // It must not compete with the inherited druid's ranged goal after equipping a hoe.
+            // 持锄时移除近战和弓箭目标，保留远程施法目标。
             goalSelector.removeAllGoals(goal -> goal instanceof MeleeAttackGoal || goal instanceof RangedBowAttackGoal<?>);
         }
         super.reassessWeaponGoal();
@@ -60,7 +59,7 @@ public class GoblinDruid extends SkeletonDruid {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        // Upgrade the previous version's default weapon in existing worlds, too.
+        // 读档时将主手金锄替换为铁木锄，并保留物品数据。
         if (getMainHandItem().is(Items.GOLDEN_HOE)) {
             ItemStack replacement = new ItemStack(TFItems.IRONWOOD_HOE.get());
             if (getMainHandItem().hasTag()) replacement.setTag(getMainHandItem().getTag().copy());
@@ -70,8 +69,7 @@ public class GoblinDruid extends SkeletonDruid {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        // SkeletonDruid's step event aliases minecraft:entity.skeleton.step.
-        // Use the actual block's footsteps instead of the skeleton's bone rattle.
+        // 脚步音效取自脚下方块。
         SoundType sound = state.getSoundType(level(), pos, this);
         playSound(sound.getStepSound(), sound.getVolume() * 0.15F, sound.getPitch());
     }
@@ -82,11 +80,11 @@ public class GoblinDruid extends SkeletonDruid {
             super.performRangedAttack(target, power);
             return;
         }
-        // Reuse the actual TF projectile: its damage, poison and terrain rules remain in TF.
+        // 发射自然弹，伤害、中毒和地形效果由弹体处理。
         NatureBolt bolt = new NatureBolt(level(), this);
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
-        // Adapt the vanilla druid's fixed vertical offset to this smaller caster's release point.
+        // 用弹体的实际发射高度计算瞄准偏移。
         double dy = target.getY(0.3333333333333333D) - bolt.getY();
         bolt.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2D, dz, 0.6F, 6.0F);
         playSound(TFSounds.SKELETON_DRUID_SHOOT.get(), 1.0F,

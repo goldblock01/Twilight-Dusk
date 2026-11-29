@@ -37,33 +37,8 @@ import java.util.function.Function;
 /**
  * 允许元素使用任意角度旋转的几何模型。
  *
- * <p>原版 {@link BlockElement.Deserializer#getAngle} 只接受 0 / ±22.5 / ±45，但这个限制
- * <b>只存在于 JSON 反序列化阶段</b>；烘焙层 {@code FaceBakery} 接受任意角度，
- * 顶点变换本身就是通用的四元数旋转。因此这里自己解析元素、把完整欧拉角换算成矩阵，
- * 在 {@link BlockModel#bakeFace} 烘焙出四边形之后再对顶点与法线施加旋转，
- * 从而做到与 Blockbench 里看到的几何完全一致（不烘焙、不丢弃、不近似）。</p>
- *
- * <p>旋转顺序为 <b>ZYX</b>（R = Rz · Ry · Rx），与 Blockbench 元素的欧拉顺序一致。
- * 该顺序由模型自身的镜像对称性反推确定：按 ZYX 合成时对称元素镜像偏差 0.087，
- * 其余五种合成顺序最小为 1.34；同时刃片的 y 跨度与相邻刃片对齐误差 0.094，次优顺序为 2.58。</p>
- *
- * <p><b>适用范围</b>：仅用于 <b>item 模型</b>。item 烘焙时 {@link ModelState} 恒为 identity，
- * 元素矩阵与模型变换可交换；方块模型的 {@code ModelState} 带朝向旋转，会在
- * {@link BlockModel#bakeFace} 内部先施加，与本类的元素矩阵合成顺序相反。</p>
- *
- * <p>JSON 结构（顶层的 {@code elements} 不要写，原版会先按白名单解析它）：</p>
- * <pre>
- * {
- *   "loader": "twilight_dusk:free_rotation",
- *   "textures": { "0": "mod:item/tex", "particle": "#0" },
- *   "display": { ... },
- *   "free_elements": [
- *     { "from": [x,y,z], "to": [x,y,z], "inflate": 0.1, "shade": true,
- *       "rotation": { "origin": [x,y,z], "euler": [rx,ry,rz] },
- *       "faces": { "north": { "uv": [u1,v1,u2,v2], "texture": "#0" } } }
- *   ]
- * }
- * </pre>
+ * <p>加载 {@code free_elements} 中的物品模型元素，按 ZYX 顺序合成欧拉角，
+ * 在四边形烘焙后绕指定轴心旋转顶点与法线。此变换用于物品模型。</p>
  */
 public class FreeRotationModel extends SimpleUnbakedGeometry<FreeRotationModel> {
 

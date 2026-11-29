@@ -106,6 +106,10 @@ public class ModItems {
     public static final RegistryObject<Item> DRIED_TOWER_SPIRIT = ITEMS.register("dried_tower_spirit",
             () -> new BlockItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> STRONGHOLD_SLIME_SPAWN_EGG =
+            ITEMS.register("stronghold_slime_spawn_egg", () -> new ForgeSpawnEggItem(
+                    ModEntities.STRONGHOLD_SLIME, 0x526042, 0x262626, new Item.Properties()));
+
     public static final RegistryObject<Item> GOBLIN_DRUID_SPAWN_EGG = ITEMS.register("goblin_druid_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.GOBLIN_DRUID, 0x405124, 0x798047, new Item.Properties()));
 

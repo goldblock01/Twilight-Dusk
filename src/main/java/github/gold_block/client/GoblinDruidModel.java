@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import java.util.Set;
 import net.minecraft.world.entity.HumanoidArm;
 
-/** Approved Blockbench silhouette with articulated robe panels; one unit equals one texture pixel. */
+/** 哥布林德鲁伊的模型随肢体带动袍片，每个模型单位对应一个贴图像素。 */
 public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
     public GoblinDruidModel(ModelPart root) { super(root); }
 
@@ -41,10 +41,7 @@ public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
                 .texOffs(40, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(-2.0F, 16.0F, 0.0F));
         PartDefinition left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                 .texOffs(52, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(2.0F, 16.0F, 0.0F));
-        // Split the old rigid lower robe at the centre seam and attach each half to
-        // its leg. The hem now follows walking, retaliation and riding automatically.
-        // Disjoint face sets crop the original 8-pixel-wide atlas island exactly;
-        // no new texture, stretching or coplanar inner seam faces are needed.
+        // 两侧袍片分别随腿部关节运动，使用互不重叠的贴图区域。
         right_leg.addOrReplaceChild("robe", CubeListBuilder.create()
                 .texOffs(88, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F,
                         Set.of(Direction.NORTH, Direction.WEST, Direction.DOWN))

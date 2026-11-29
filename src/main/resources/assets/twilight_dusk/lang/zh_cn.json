@@ -1,4 +1,6 @@
 {
+  "entity.twilight_dusk.stronghold_slime": "地牢史莱姆",
+  "item.twilight_dusk.stronghold_slime_spawn_egg": "地牢史莱姆刷怪蛋",
   "entity.twilight_dusk.goblin_druid": "哥布林德鲁伊",
   "item.twilight_dusk.goblin_druid_spawn_egg": "哥布林德鲁伊刷怪蛋",
   "entity.twilight_dusk.tower_spirit": "高塔乐魂",
@@ -113,5 +115,8 @@
   "subtitles.twilight_dusk.block.dried_ghast.place": "失水高塔乐魂：放置",
   "subtitles.twilight_dusk.block.dried_ghast.place_in_water": "失水高塔乐魂：入水",
   "subtitles.twilight_dusk.block.dried_ghast.step": "失水高塔乐魂：脚步",
-  "subtitles.twilight_dusk.block.dried_ghast.transition": "失水高塔乐魂：阶段变化"
+  "subtitles.twilight_dusk.block.dried_ghast.transition": "失水高塔乐魂：阶段变化",
+  "entity.twilight_dusk.small_black_carp": "青鱼",
+  "entity.twilight_dusk.glow_cod": "荧光鱼",
+  "entity.twilight_dusk.jellyfish": "水母"
 }
