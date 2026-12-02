@@ -1,6 +1,0 @@
-{
-  "parent": "item/handheld",
-  "textures": {
-    "layer0": "twilight_dusk:item/naga_curved_sword"
-  }
-}
