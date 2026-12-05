@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
@@ -18,6 +19,7 @@ public class DeglusTrophyRenderer implements BlockEntityRenderer<DeglusTrophyBlo
     public static final ModelLayerLocation HEAD_LAYER = new ModelLayerLocation(
             TwilightDusk.prefix("deglus_trophy"), "head");
     private static final ResourceLocation HEAD_TEXTURE = TwilightDusk.prefix("textures/entity/deglus/deglus.png");
+    private static final ResourceLocation GLOW_TEXTURE = TwilightDusk.prefix("textures/entity/deglus/deglus_glow.png");
 
     private final ModelPart head;
 
@@ -40,6 +42,7 @@ public class DeglusTrophyRenderer implements BlockEntityRenderer<DeglusTrophyBlo
         poseStack.translate(0.0D, 0.25D, 0.0D);
         head.yRot = yRot * Mth.DEG_TO_RAD;
         head.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(HEAD_TEXTURE)), packedLight, packedOverlay);
+        head.render(poseStack, buffer.getBuffer(RenderType.eyes(GLOW_TEXTURE)), 15728640, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
 }

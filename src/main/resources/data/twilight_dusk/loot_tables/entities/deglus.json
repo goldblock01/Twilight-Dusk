@@ -2,11 +2,10 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "rolls": 1.0,
+      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "twilightforest:steeleaf_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -24,16 +23,11 @@
                 "max": 1.0
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1.0,
-      "entries": [
+          ],
+          "name": "twilightforest:steeleaf_ingot"
+        },
         {
           "type": "minecraft:item",
-          "name": "twilightforest:ironwood_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -51,16 +45,11 @@
                 "max": 1.0
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1.0,
-      "entries": [
+          ],
+          "name": "twilightforest:ironwood_ingot"
+        },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -78,16 +67,11 @@
                 "max": 1.0
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1.0,
-      "entries": [
+          ],
+          "name": "minecraft:bone"
+        },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glow_berries",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -105,18 +89,26 @@
                 "max": 1.0
               }
             }
-          ]
+          ],
+          "name": "minecraft:glow_berries"
         }
-      ]
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2.0,
+        "max": 4.0
+      }
     },
     {
-      "rolls": 1.0,
+      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "twilight_dusk:deglus_trophy"
         }
-      ]
+      ],
+      "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "twilight_dusk:entities/deglus"
 }
