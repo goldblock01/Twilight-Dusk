@@ -319,7 +319,35 @@ public class KnightSpearItem extends SwordItem {
         return true;
     }
 
-    private static List<Entity> sweep(LivingEntity attacker, AttackReach reach, Predicate<Entity> filter) {
+    public boolean mobStab(LivingEntity attacker, Entity target, float damage) {
+        if (!target.isPickable() || !target.isAlive() || target.isSpectator()) {
+            return false;
+        }
+        DamageSource source = attacker.damageSources().mobAttack(attacker);
+        Entity previousTarget = SUPPRESSED_KNOCKBACK_TARGET.get();
+        SUPPRESSED_KNOCKBACK_TARGET.set(target);
+        boolean hurt;
+        try {
+            hurt = target.hurt(source, damage);
+        } finally {
+            if (previousTarget == null) {
+                SUPPRESSED_KNOCKBACK_TARGET.remove();
+            } else {
+                SUPPRESSED_KNOCKBACK_TARGET.set(previousTarget);
+            }
+        }
+        if (!hurt) {
+            return false;
+        }
+        attacker.setLastHurtMob(target);
+        if (target instanceof LivingEntity livingTarget) {
+            float yaw = attacker.getYRot() * Mth.DEG_TO_RAD;
+            livingTarget.knockback(KNOCKBACK_BASE, Mth.sin(yaw), -Mth.cos(yaw));
+        }
+        return true;
+    }
+
+    public static List<Entity> sweep(LivingEntity attacker, AttackReach reach, Predicate<Entity> filter) {
         Level level = attacker.level();
         Vec3 look = attacker.getLookAngle();
         Vec3 eye = attacker.getEyePosition();

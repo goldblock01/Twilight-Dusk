@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "twilight_dusk:block/coronation_carpet"
+  }
+}

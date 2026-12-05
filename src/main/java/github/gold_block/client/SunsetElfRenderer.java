@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.allay.Allay;
 
-/** 沿用悦灵模型、动画和亮度，根据同步的外观编号选择贴图。 */
 public class SunsetElfRenderer extends AllayRenderer {
 
     private static final ResourceLocation[] TEXTURES = {

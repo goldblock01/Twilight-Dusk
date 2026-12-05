@@ -10,7 +10,6 @@ import twilightforest.entity.boss.Lich;
 
 @Mixin(Lich.class)
 public abstract class LichEquipmentMixin {
-    /** 阶段和分身状态读取完成后恢复专属武器。 */
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void twilight_dusk$restoreSword(CompoundTag tag, CallbackInfo ci) {
         LichEquipment.restore((Lich) (Object) this);

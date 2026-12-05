@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "harness",
+  "key": {
+    "S": {
+      "item": "twilightforest:naga_scale"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "LSL",
+    "S S",
+    "LSL"
+  ],
+  "result": {
+    "item": "twilight_dusk:naga_scale_harness",
+    "count": 1
+  }
+}

@@ -5,17 +5,17 @@ import github.gold_block.registry.ModSounds;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.AABB;
 
-/** 保存挽具颜色；装备与装卸由高塔乐魂自身处理。 */
 public class SpiritHarnessItem extends Item {
-    private final DyeColor color;
-    public SpiritHarnessItem(DyeColor color, Properties properties) { super(properties); this.color = color;
-        // 发射器直接给前方成年个体装备，复用同一装备槽与掉落规则。
+    private final String texture;
+
+    public SpiritHarnessItem(String texture, Properties properties) {
+        super(properties);
+        this.texture = texture;
         DispenserBlock.registerBehavior(this,
                 new DefaultDispenseItemBehavior() {
             @Override protected ItemStack execute(BlockSource source,
@@ -32,5 +32,6 @@ public class SpiritHarnessItem extends Item {
             }
         });
     }
-    public DyeColor color() { return color; }
+
+    public String texture() { return texture; }
 }

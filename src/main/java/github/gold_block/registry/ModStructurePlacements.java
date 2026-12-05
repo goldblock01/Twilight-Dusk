@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** 注册可供结构集 JSON 使用的候选位置分布规则。 */
 public class ModStructurePlacements {
 
     public static final DeferredRegister<StructurePlacementType<?>> STRUCTURE_PLACEMENTS =

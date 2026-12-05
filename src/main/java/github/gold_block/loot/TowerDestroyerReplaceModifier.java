@@ -18,7 +18,6 @@ public class TowerDestroyerReplaceModifier extends LootModifier {
     public static final Codec<TowerDestroyerReplaceModifier> CODEC =
             RecordCodecBuilder.create(inst -> LootModifier.codecStart(inst).apply(inst, TowerDestroyerReplaceModifier::new));
 
-    /** 塔钥匙被替换为高塔摧毁者的概率 */
     private static final float REPLACE_CHANCE = 0.5F;
 
     public TowerDestroyerReplaceModifier(LootItemCondition[] conditions) {
@@ -36,7 +35,6 @@ public class TowerDestroyerReplaceModifier extends LootModifier {
         return generatedLoot;
     }
 
-    /** 生成一把自带效率 IV、时运 II、耐久 III 的高塔摧毁者 */
     private static ItemStack createTowerDestroyer() {
         ItemStack stack = new ItemStack(ModItems.TOWER_DESTROYER.get());
         stack.enchant(Enchantments.BLOCK_EFFICIENCY, 4);

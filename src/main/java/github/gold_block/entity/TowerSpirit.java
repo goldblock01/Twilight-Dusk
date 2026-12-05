@@ -2,6 +2,7 @@ package github.gold_block.entity;
 
 import github.gold_block.item.SpiritHarnessItem;
 import github.gold_block.registry.ModEntities;
+import github.gold_block.registry.ModItems;
 import github.gold_block.registry.ModSounds;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -17,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -53,8 +55,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags;
+import twilightforest.world.registration.TFGenerationSettings;
 
-/** 高塔乐魂的年龄成长、飞行与四人挽具骑乘。 */
 public class TowerSpirit extends Animal {
     private static final TagKey<Block> AVOIDS =
             TagKey.create(Registries.BLOCK,
@@ -70,8 +73,8 @@ public class TowerSpirit extends Animal {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, 20.0)
-                .add(Attributes.FOLLOW_RANGE, 16.0).add(Attributes.FLYING_SPEED, 0.05)
+        return createMobAttributes().add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.FOLLOW_RANGE, 64.0).add(Attributes.FLYING_SPEED, 0.05)
                 .add(Attributes.MOVEMENT_SPEED, 0.05);
     }
 
@@ -105,7 +108,6 @@ public class TowerSpirit extends Animal {
     @Override protected void defineSynchedData() {
         super.defineSynchedData(); entityData.define(DATA_STILL, false);
     }
-    /** 年龄符号区分幼体与成年，缺省年龄为成年。 */
     @Override public AgeableMob getBreedOffspring(ServerLevel level,
             AgeableMob partner) { return ModEntities.TOWER_SPIRIT.get().create(level); }
     @Override public boolean canFallInLove() { return false; }
@@ -114,7 +116,7 @@ public class TowerSpirit extends Animal {
     }
     @Override public boolean canBreatheUnderwater() { return isBaby() || super.canBreatheUnderwater(); }
     @Override public EntityDimensions getDimensions(Pose pose) {
-        return EntityDimensions.scalable(isBaby() ? 0.95F : 4.0F, isBaby() ? 0.95F : 4.0F);
+        return EntityDimensions.scalable(isBaby() ? 0.95F : 4.0F, isBaby() ? 0.95F : 5.0F);
     }
     @Override protected float getStandingEyeHeight(Pose pose,
             EntityDimensions dimensions) { return dimensions.height * 0.65F; }
@@ -132,19 +134,29 @@ public class TowerSpirit extends Animal {
         this.moveControl = isBaby() ? new BabyMoveControl() : new SpiritMoveControl();
         refreshDimensions();
     }
-    /** 幼体在生物更新期间保持年龄，成长仅由砷铅铁块交互触发。 */
     @Override public void setAge(int age) {
         if (tickingAge && getAge() < 0) return;
         super.setAge(age);
     }
-    /** 普通食物与年龄加速接口不推进幼体成长。 */
     @Override public void ageUp(int seconds, boolean forced) { }
-    /** 用既有胸部装备槽承载挽具，复用装备同步与存档，完整保留物品数据。 */
     public boolean hasHarness() { return getItemBySlot(EquipmentSlot.CHEST).getItem()
             instanceof SpiritHarnessItem; }
-    public int getHarnessColor() {
+    private float harnessSpeedScale() {
+        ItemStack harness = getItemBySlot(EquipmentSlot.CHEST);
+        if (!(harness.getItem() instanceof SpiritHarnessItem)) return 1.0F;
+        BlockPos biomePos = blockPosition();
+        if (harness.is(ModItems.ALPHA_YETI_FUR_HARNESS.get())) {
+            return level().getBiome(biomePos).is(Tags.Biomes.IS_COLD) ? 1.25F : 1.0F;
+        }
+        if (harness.is(ModItems.NAGA_SCALE_HARNESS.get())) {
+            return level().dimension().equals(TFGenerationSettings.DIMENSION_KEY)
+                    || level().getBiome(biomePos).is(BiomeTags.IS_FOREST) ? 1.25F : 1.0F;
+        }
+        return 1.0F;
+    }
+    public String getHarnessTexture() {
         return hasHarness() ? ((SpiritHarnessItem)
-                getItemBySlot(EquipmentSlot.CHEST).getItem()).color().getId() : -1;
+                getItemBySlot(EquipmentSlot.CHEST).getItem()).texture() : "";
     }
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
@@ -194,7 +206,6 @@ public class TowerSpirit extends Animal {
         entityData.set(DATA_STILL, false);
         if (!level().isClientSide && first) playSound(ModSounds.SPIRIT_GOGGLES_DOWN.get(), 1, 1);
     }
-    /** 乘客离开时立即停止两侧运动，并进入头顶停留缓冲。 */
     @Override protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         stillTimeout = 10;
@@ -203,7 +214,6 @@ public class TowerSpirit extends Animal {
         if (!level().isClientSide && !isVehicle()) playSound(ModSounds.SPIRIT_GOGGLES_UP.get(), 1, 1);
     }
 
-    /** 停留时清空驾驶输入、惯性和导航目标，保留服务端位置校正。 */
     private void stopHoverMotion() {
         ascending = false;
         setXxa(0); setYya(0); setZza(0);
@@ -212,18 +222,15 @@ public class TowerSpirit extends Animal {
         moveControl.setWantedPosition(getX(), getY(), getZ(), 0);
     }
 
-    /** 停留状态同步到达时清除客户端剩余的移动状态。 */
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if (DATA_STILL.equals(key) && staysStill()) stopHoverMotion();
     }
-    /** 四个座位按身体朝向旋转，驾驶位始终为乘客列表的第一位。 */
     @Override protected void positionRider(Entity passenger,
             Entity.MoveFunction move) {
         int seat = getPassengers().indexOf(passenger);
         if (seat < 0) return;
         double[][] offsets = {{0, 1.7}, {-1.7, 0}, {0, -1.7}, {1.7, 0}};
-        // 超出标准座位的乘客置于中心，仍由乘客系统管理其生命周期。
         Vec3 offset = new Vec3(seat < offsets.length ? offsets[seat][0] : 0, 4.0,
                 seat < offsets.length ? offsets[seat][1] : 0).yRot(-getYRot() * Mth.DEG_TO_RAD);
         move.accept(passenger, getX() + offset.x, getY() + offset.y + passenger.getMyRidingOffset(), getZ() + offset.z);
@@ -235,7 +242,6 @@ public class TowerSpirit extends Animal {
     @Override public boolean canCollideWith(Entity other) {
         return !isBaby() && other instanceof Player && !isPassengerOfSameVehicle(other);
     }
-    /** 上升输入仅供本地驾驶计算使用，位置同步由原版座驾移动通道处理。 */
     public void setAscending(boolean ascending) { this.ascending = ascending; }
     @Override protected Vec3 getRiddenInput(Player player, Vec3 input) {
         float forward = player.zza;
@@ -253,7 +259,6 @@ public class TowerSpirit extends Animal {
 
     public boolean staysStill() { return entityData.get(DATA_STILL); }
 
-    /** 头顶站立者触发停留，已登乘者不重复触发停留。 */
     @Override
     public void aiStep() {
         tickingAge = true;
@@ -272,7 +277,6 @@ public class TowerSpirit extends Animal {
             this.getNavigation().stop();
             this.setYRot(this.getYRot() - wrapQuarterTurn(this.getYRot()));
         }
-        // 活动中心在脱离缓冲范围后重设，避免外力移动后持续返回旧位置。
         if (!this.isLeashed() && !this.isVehicle() && (!this.hasRestriction()
                 || !this.getRestrictCenter().closerThan(this.blockPosition(), 80))) {
             this.restrictTo(this.blockPosition(), 64);
@@ -295,7 +299,6 @@ public class TowerSpirit extends Animal {
         return wrapped;
     }
 
-    /** 飞行不承受重力和坠落伤害，速度按惯性逐步衰减。 */
     @Override
     public void travel(Vec3 input) {
         if (!isBaby() && staysStill()) {
@@ -304,7 +307,7 @@ public class TowerSpirit extends Animal {
             return;
         }
         if (this.isControlledByLocalInstance()) {
-            this.moveRelative((float) this.getAttributeValue(Attributes.FLYING_SPEED) * 5.0F / 3.0F, input);
+            this.moveRelative((float) this.getAttributeValue(Attributes.FLYING_SPEED) * 5.0F / 3.0F * harnessSpeedScale(), input);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(0.91));
         }
@@ -339,7 +342,6 @@ public class TowerSpirit extends Animal {
         this.moveControl = isBaby() ? new BabyMoveControl() : new SpiritMoveControl();
     }
 
-    /** 幼体优先跟随可见玩家，其次跟随成年同类，三格内停留。 */
     private class BabyFollowGoal extends Goal {
         private final boolean adult;
         private LivingEntity target;
@@ -377,7 +379,6 @@ public class TowerSpirit extends Animal {
         }
     }
 
-    /** 幼体沿三维寻路目标平滑加速，抵达或取消目标后消除输入并减速悬停。 */
     private class BabyMoveControl extends MoveControl {
         BabyMoveControl() { super(TowerSpirit.this); }
         @Override public void tick() {
@@ -401,20 +402,16 @@ public class TowerSpirit extends Animal {
         }
     }
 
-    /** 三种诱引物品共享判定，持任意一种均可吸引幼体和成年个体。 */
     private boolean isTemptingFood(ItemStack stack) {
         return stack.is(Items.SNOWBALL) || stack.is(twilightforest.init.TFItems.CARMINITE.get())
                 || stack.is(twilightforest.init.TFBlocks.CARMINITE_BLOCK.get().asItem());
     }
 
-    /** 成年坐骑的第三人称基础距离，随实体宽度放大。 */
     public double getPassengerCameraDistance() { return Math.max(8.0, getBbWidth() * 2.0); }
 
-    /** 雪球吸引直接驱动飞行，保持七格接近距离，不依赖地面寻路。 */
     private class SnowballTemptGoal extends Goal {
         private Player player;
         SnowballTemptGoal() { this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
-        /** 任一手持诱引食物即可生效，未装挽具时也接受挽具诱引。 */
         private boolean holdsSnowball(Player p) {
             return p.isAlive() && !p.isSpectator() && (isTemptingFood(p.getMainHandItem())
                     || isTemptingFood(p.getOffhandItem()) || !hasHarness()
@@ -444,7 +441,6 @@ public class TowerSpirit extends Animal {
         @Override public void stop() { this.player = null; }
     }
 
-    /** 每次最多尝试六十四个空中目标，优先靠近地面或墙面。 */
     private class WanderGoal extends Goal {
         WanderGoal() { this.setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
@@ -488,7 +484,6 @@ public class TowerSpirit extends Animal {
         }
     }
 
-    /** 按飞行速度周期加速，沿途检测体积碰撞并避开流体及危险方块。 */
     private class SpiritMoveControl extends MoveControl {
         private int floatDuration;
         SpiritMoveControl() { super(TowerSpirit.this); }
@@ -503,7 +498,6 @@ public class TowerSpirit extends Animal {
             AABB box = getBoundingBox();
             for (int i = 1; i <= Mth.ceil(delta.length()); i++) {
                 AABB next = box.move(step.scale(i));
-                // 路径只检查已加载区域内的碰撞与方块状态。
                 if (!level().hasChunksAt(BlockPos.containing(next.minX, next.minY, next.minZ),
                         BlockPos.containing(next.maxX, next.maxY, next.maxZ))) {
                     this.operation = Operation.WAIT; return;
@@ -517,7 +511,7 @@ public class TowerSpirit extends Animal {
                     }
                 }
             }
-            setDeltaMovement(getDeltaMovement().add(step.scale(getAttributeValue(Attributes.FLYING_SPEED) * 5 / 3)));
+            setDeltaMovement(getDeltaMovement().add(step.scale(getAttributeValue(Attributes.FLYING_SPEED) * 5 / 3 * harnessSpeedScale())));
             float yaw = -(float) Mth.atan2(delta.x, delta.z) * Mth.RAD_TO_DEG;
             setYRot(yaw);
             yBodyRot = yaw;

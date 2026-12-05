@@ -13,7 +13,8 @@ public interface PhantomEnchantRestriction extends IForgeItem {
 
     @Override
     default boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-        return !ForgeRegistries.ENCHANTMENTS.tags().getTag(ModTags.BANNED_ENCHANTS).contains(enchantment);
+        return IForgeItem.super.canApplyAtEnchantingTable(stack, enchantment)
+                && !ForgeRegistries.ENCHANTMENTS.tags().getTag(ModTags.BANNED_ENCHANTS).contains(enchantment);
     }
 
     @Override

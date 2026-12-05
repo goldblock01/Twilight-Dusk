@@ -15,7 +15,13 @@
     "GreaterFlaskItemMixin",
     "ItemTooltipMixin",
     "KnightPhantomMixin",
+    "PhantomSpearGuardMixin",
+    "PhantomWeaponSwitchMixin",
+    "PhantomSpearMoveMixin",
     "IceBlockMixin",
+    "CobwebSpeedMixin",
+    "HairpinArmorMixin",
+    "HairpinPlayerArmorMixin",
     "ServerAdvancementManagerMixin",
     "KnightArrowArmorMixin",
     "KnightArrowPlayerArmorMixin",
@@ -28,7 +34,13 @@
     "LichEquipmentSlotMixin",
     "LichEquipmentMixin",
     "LootPoolEntriesAccessor",
-    "TowerSpiritPrecisePositionMixin"
+    "TowerSpiritPrecisePositionMixin",
+    "LichTowerStructureMixin",
+    "StructurePiecesBuilderMixin",
+    "MagicMapInventoryTickMixin",
+    "SpawnerBlockEntityTypeMixin",
+    "LegacyLandmarkPlacementsMixin",
+    "ChunkGeneratorSurfaceMixin"
   ],
   "client": [
     "GuiGraphicsMixin",
@@ -40,7 +52,8 @@
     "SpearHandRenderMixin",
     "SpearThirdPersonItemMixin",
     "SpearPickMixin",
-    "TowerSpiritCameraMixin"
+    "TowerSpiritCameraMixin",
+    "TFMapDecorationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

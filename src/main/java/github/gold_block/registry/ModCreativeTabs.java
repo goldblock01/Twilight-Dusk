@@ -49,20 +49,10 @@ public class ModCreativeTabs {
                 output.accept(ModItems.FRIGID_MEDAL.get());
                 output.accept(ModItems.BLAZING_MEDAL.get());
                 output.accept(ModItems.KNIGHT_MEDAL.get());
-                if (TLItems.BOSS_CHEST.isPresent()) {
-                    output.accept(TLItems.BOSS_CHEST.get());
-                }
-                output.accept(TFBlocks.KEEPSAKE_CASKET.get().asItem());
                 output.accept(TFItems.BRITTLE_FLASK.get());
                 output.accept(TFItems.GREATER_FLASK.get());
-                output.accept(ModItems.GOBLIN_DRUID_SPAWN_EGG.get());
-                output.accept(ModItems.STRONGHOLD_SLIME_SPAWN_EGG.get());
-                output.accept(ModItems.TOWER_SPIRIT_SPAWN_EGG.get());
-                output.accept(ModItems.DRIED_TOWER_SPIRIT.get());
-                ModItems.SPIRIT_HARNESSES.values().forEach(harness -> output.accept(harness.get()));
-                output.accept(ModItems.SUNSET_ELF_SPAWN_EGG.get());
-                output.accept(ModItems.DUSK_FROG_SPAWN_EGG.get());
-                output.accept(ModItems.DUSK_FROGSPAWN.get());
+                output.accept(ModItems.ALPHA_YETI_FUR_HARNESS.get());
+                output.accept(ModItems.NAGA_SCALE_HARNESS.get());
                 output.accept(ModItems.DUSK_TADPOLE_BUCKET.get());
                 output.accept(ModItems.MAZE_GEL.get());
                 output.accept(ModItems.EXTREME_COLD_ICE_BONES.get());
@@ -74,6 +64,31 @@ public class ModCreativeTabs {
                         new EnchantmentInstance(Enchantments.BLOCK_EFFICIENCY, 4),
                         new EnchantmentInstance(Enchantments.BLOCK_FORTUNE, 2),
                         new EnchantmentInstance(Enchantments.UNBREAKING, 3));
+                output.accept(ModItems.WASTELAND_DESTROYER.get());
+                output.accept(ModItems.FORGED_STEEL.get());
+                output.accept(ModItems.SUNSET_CRYSTAL.get());
+                output.accept(ModItems.THORNY_HAIRPIN.get());
+                output.accept(ModItems.CRYSTAL_FLOWER_HAIRPIN.get());
+                if (TLItems.BOSS_CHEST.isPresent()) {
+                    output.accept(TLItems.BOSS_CHEST.get());
+                }
+                output.accept(TFBlocks.KEEPSAKE_CASKET.get().asItem());
+                output.accept(ModItems.TERRORCOTTA_ARCS.get());
+                output.accept(ModItems.TERRORCOTTA_CURVES.get());
+                output.accept(ModItems.TERRORCOTTA_LINES.get());
+                output.accept(ModItems.CORONATION_CARPET.get());
+                output.accept(ModItems.SINISTER_SPAWNER.get());
+                output.accept(ModItems.ROPE.get());
+                output.accept(ModItems.DRIED_TOWER_SPIRIT.get());
+                output.accept(ModItems.WILDMANCER_SPAWNER.get());
+                output.accept(ModItems.DEGLUS_TROPHY.get());
+                output.accept(ModItems.DUSK_FROGSPAWN.get());
+                output.accept(ModItems.DEGLUS_SPAWN_EGG.get());
+                output.accept(ModItems.STRONGHOLD_SLIME_SPAWN_EGG.get());
+                output.accept(ModItems.GOBLIN_DRUID_SPAWN_EGG.get());
+                output.accept(ModItems.TOWER_SPIRIT_SPAWN_EGG.get());
+                output.accept(ModItems.SUNSET_ELF_SPAWN_EGG.get());
+                output.accept(ModItems.DUSK_FROG_SPAWN_EGG.get());
             })
             .build());
 

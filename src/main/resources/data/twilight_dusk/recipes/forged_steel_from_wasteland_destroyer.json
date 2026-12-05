@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "twilight_dusk:wasteland_destroyer"
+  },
+  "result": {
+    "item": "twilight_dusk:forged_steel",
+    "count": 1
+  },
+  "experience": 5.0,
+  "cookingtime": 600
+}

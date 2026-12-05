@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "twilightforest:mazebreaker_pickaxe"
+  },
+  "result": {
+    "item": "twilight_dusk:forged_steel",
+    "count": 2
+  },
+  "experience": 5.0,
+  "cookingtime": 600
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "twilight_dusk:block/terrorcotta_arcs_special_x"
+    },
+    "axis=y": {
+      "model": "twilight_dusk:block/terrorcotta_arcs"
+    },
+    "axis=z": {
+      "model": "twilight_dusk:block/terrorcotta_arcs_special_z"
+    }
+  }
+}

@@ -33,7 +33,6 @@ public class ModLootModifiers {
     public static final RegistryObject<Codec<LichSwordModifier>> LICH_SWORD =
             LOOT_MODIFIERS.register("lich_sword", () -> LichSwordModifier.CODEC);
 
-    /** 通用「往表里加一件东西」；具体加什么、对哪张表生效都由 JSON 决定 */
     public static final RegistryObject<Codec<AddItemModifier>> ADD_ITEM =
             LOOT_MODIFIERS.register("add_item", () -> AddItemModifier.CODEC);
 }

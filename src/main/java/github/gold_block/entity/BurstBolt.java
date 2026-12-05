@@ -3,6 +3,9 @@ package github.gold_block.entity;
 import github.gold_block.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +20,10 @@ import java.util.List;
 
 public class BurstBolt extends TFThrowable {
 
-    private static final float EXPLOSION_POWER = 2.0F;
+    private static final float DIRECT_DAMAGE = 15.0F;
+    private static final float AREA_DAMAGE = 6.0F;
+    private static final double AREA_HALF_WIDTH = 2.5D;
+    private static final double AREA_HALF_HEIGHT = 1.5D;
 
     public BurstBolt(EntityType<? extends BurstBolt> type, Level level) {
         super(type, level);
@@ -44,7 +50,7 @@ public class BurstBolt extends TFThrowable {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        this.burst();
+        this.burst(null);
     }
 
     @Override
@@ -53,28 +59,44 @@ public class BurstBolt extends TFThrowable {
         if (result.getEntity() instanceof BurstBolt) {
             return;
         }
-        this.burst();
+        this.burst(result.getEntity());
     }
 
-    private void burst() {
+    private void burst(Entity hitEntity) {
         if (!(this.level() instanceof ServerLevel serverLevel)) {
             return;
         }
 
         Entity owner = this.getOwner();
-        AABB area = new AABB(this.getX() - 5.0D, this.getY() - 5.0D, this.getZ() - 5.0D,
+        Entity direct = hitEntity == owner ? null : hitEntity;
+        DamageSource source = serverLevel.damageSources().explosion(owner, this);
+
+        AABB dropArea = new AABB(this.getX() - 5.0D, this.getY() - 5.0D, this.getZ() - 5.0D,
                 this.getX() + 5.0D, this.getY() + 5.0D, this.getZ() + 5.0D);
-        List<ItemEntity> drops = serverLevel.getEntitiesOfClass(ItemEntity.class, area, drop -> !drop.isInvulnerable());
+        List<ItemEntity> drops = serverLevel.getEntitiesOfClass(ItemEntity.class, dropArea, drop -> !drop.isInvulnerable());
         for (ItemEntity drop : drops) {
             drop.setInvulnerable(true);
         }
 
-        serverLevel.explode(this, serverLevel.damageSources().explosion(owner, this), null,
-                this.getX(), this.getY(), this.getZ(), EXPLOSION_POWER, false, Level.ExplosionInteraction.NONE);
+        if (direct instanceof LivingEntity target && target.isAlive()) {
+            target.hurt(source, DIRECT_DAMAGE);
+        }
+
+        AABB area = new AABB(this.getX() - AREA_HALF_WIDTH, this.getY() - AREA_HALF_HEIGHT, this.getZ() - AREA_HALF_WIDTH,
+                this.getX() + AREA_HALF_WIDTH, this.getY() + AREA_HALF_HEIGHT, this.getZ() + AREA_HALF_WIDTH);
+        for (LivingEntity victim : serverLevel.getEntitiesOfClass(LivingEntity.class, area,
+                entity -> entity != owner && entity != direct && !entity.isSpectator() && entity.isAlive())) {
+            victim.hurt(source, AREA_DAMAGE);
+        }
 
         for (ItemEntity drop : drops) {
             drop.setInvulnerable(false);
         }
+
+        serverLevel.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS,
+                4.0F, (1.0F + (serverLevel.random.nextFloat() - serverLevel.random.nextFloat()) * 0.2F) * 0.7F);
+
         this.discard();
     }
 }

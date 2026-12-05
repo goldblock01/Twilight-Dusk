@@ -2,6 +2,7 @@ package github.gold_block.registry;
 
 import github.gold_block.TwilightDusk;
 import github.gold_block.item.BurstScepterItem;
+import github.gold_block.item.DeglusTrophyItem;
 import github.gold_block.item.FieryAxeItem;
 import github.gold_block.item.FieryScytheItem;
 import github.gold_block.item.FieryShovelItem;
@@ -18,6 +19,10 @@ import github.gold_block.item.PhantomSwordItem;
 import github.gold_block.item.SpiritHarnessItem;
 import github.gold_block.item.TimeWatchItem;
 import github.gold_block.item.TowerDestroyerItem;
+import github.gold_block.item.WastelandBladeItem;
+import github.gold_block.item.WastelandDestroyerItem;
+import github.gold_block.item.hairpin.CrystalFlowerHairpinItem;
+import github.gold_block.item.hairpin.ThornyHairpinItem;
 import github.gold_block.item.medal.BlazingMedalItem;
 import github.gold_block.item.medal.FrigidMedalItem;
 import github.gold_block.item.medal.KnightMedalItem;
@@ -25,12 +30,9 @@ import github.gold_block.item.medal.MedalItem;
 import github.gold_block.item.medal.TwilightMedalItem;
 import github.gold_block.util.FieryTier;
 import github.gold_block.util.PhantomTier;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
+import net.minecraft.ChatFormatting;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
@@ -63,7 +65,7 @@ public class ModItems {
             () -> new PhantomPickaxeItem(PHANTOM, 2, -2.8F, new Item.Properties().rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_AXE = ITEMS.register("phantom_axe",
-            () -> new PhantomAxeItem(PHANTOM, 8.0F, -3.0F, new Item.Properties().rarity(RARITY)));
+            () -> new PhantomAxeItem(PHANTOM, 7.0F, -3.0F, new Item.Properties().rarity(RARITY)));
 
     public static final RegistryObject<Item> FIERY_AXE = ITEMS.register("fiery_axe",
             () -> new FieryAxeItem(FIERY, 8.0F, -3.0F, new Item.Properties().fireResistant().rarity(RARITY)));
@@ -96,19 +98,57 @@ public class ModItems {
             () -> new MobBucketItem(() -> ModEntities.DUSK_TADPOLE.get(), () -> Fluids.WATER,
                     () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
 
-    public static final Map<DyeColor, RegistryObject<Item>> SPIRIT_HARNESSES = registerSpiritHarnesses();
-    private static Map<DyeColor, RegistryObject<Item>> registerSpiritHarnesses() {
-        var harnesses = new EnumMap<DyeColor, RegistryObject<Item>>(DyeColor.class);
-        for (var color : DyeColor.values()) harnesses.put(color,
-                ITEMS.register(color.getName() + "_harness", () -> new SpiritHarnessItem(color, new Item.Properties().stacksTo(1))));
-        return Collections.unmodifiableMap(harnesses);
-    }
+    public static final RegistryObject<Item> ALPHA_YETI_FUR_HARNESS = ITEMS.register("alpha_yeti_fur_harness",
+            () -> new SpiritHarnessItem("alpha_yeti_fur", new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> NAGA_SCALE_HARNESS = ITEMS.register("naga_scale_harness",
+            () -> new SpiritHarnessItem("naga_scale", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DRIED_TOWER_SPIRIT = ITEMS.register("dried_tower_spirit",
             () -> new BlockItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> STRONGHOLD_SLIME_SPAWN_EGG =
             ITEMS.register("stronghold_slime_spawn_egg", () -> new ForgeSpawnEggItem(
                     ModEntities.STRONGHOLD_SLIME, 0x526042, 0x262626, new Item.Properties()));
+
+    public static final RegistryObject<Item> WASTELAND_BLADE = ITEMS.register("wasteland_blade",
+            () -> new WastelandBladeItem(new Item.Properties().rarity(Rarity.EPIC)));
+
+    public static final RegistryObject<Item> WILDMANCER_SPAWNER = ITEMS.register("wildmancer_spawner",
+            () -> new BlockItem(ModBlocks.WILDMANCER_SPAWNER.get(), new Item.Properties()));
+
+    public static final Rarity TROPHY_RARITY = createTrophyRarity();
+
+    private static Rarity createTrophyRarity() {
+        try {
+            return Rarity.create("TWILIGHT_DUSK_TROPHY", ChatFormatting.DARK_GREEN);
+        } catch (Throwable t) {
+            return Rarity.EPIC;
+        }
+    }
+
+    public static final RegistryObject<Item> DEGLUS_TROPHY = ITEMS.register("deglus_trophy",
+            () -> new DeglusTrophyItem(ModBlocks.DEGLUS_TROPHY.get(), new Item.Properties().stacksTo(1).rarity(TROPHY_RARITY)));
+
+    public static final RegistryObject<Item> TERRORCOTTA_ARCS = ITEMS.register("terrorcotta_arcs",
+            () -> new BlockItem(ModBlocks.TERRORCOTTA_ARCS.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> TERRORCOTTA_CURVES = ITEMS.register("terrorcotta_curves",
+            () -> new BlockItem(ModBlocks.TERRORCOTTA_CURVES.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> TERRORCOTTA_LINES = ITEMS.register("terrorcotta_lines",
+            () -> new BlockItem(ModBlocks.TERRORCOTTA_LINES.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> CORONATION_CARPET = ITEMS.register("coronation_carpet",
+            () -> new BlockItem(ModBlocks.CORONATION_CARPET.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> SINISTER_SPAWNER = ITEMS.register("sinister_spawner",
+            () -> new BlockItem(ModBlocks.SINISTER_SPAWNER.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> ROPE = ITEMS.register("rope",
+            () -> new BlockItem(ModBlocks.ROPE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> DEGLUS_SPAWN_EGG = ITEMS.register("deglus_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.DEGLUS, 0x54622F, 0x2A3318, new Item.Properties()));
 
     public static final RegistryObject<Item> GOBLIN_DRUID_SPAWN_EGG = ITEMS.register("goblin_druid_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.GOBLIN_DRUID, 0x405124, 0x798047, new Item.Properties()));
@@ -166,4 +206,20 @@ public class ModItems {
 
     public static final RegistryObject<Item> TOWER_DESTROYER = ITEMS.register("tower_destroyer",
             () -> new TowerDestroyerItem(new Item.Properties().durability(1080).rarity(RARITY)));
+
+    public static final RegistryObject<Item> WASTELAND_DESTROYER = ITEMS.register("wasteland_destroyer",
+            () -> new WastelandDestroyerItem(new Item.Properties().durability(1080).rarity(RARITY)));
+
+    public static final RegistryObject<Item> FORGED_STEEL = ITEMS.register("forged_steel",
+            () -> new Item(new Item.Properties().rarity(RARITY)));
+
+    public static final RegistryObject<Item> SUNSET_CRYSTAL = ITEMS.register("sunset_crystal",
+            () -> new Item(new Item.Properties().rarity(RARITY)));
+
+    public static final RegistryObject<Item> THORNY_HAIRPIN = ITEMS.register("thorny_hairpin",
+            () -> new ThornyHairpinItem(new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final RegistryObject<Item> CRYSTAL_FLOWER_HAIRPIN = ITEMS.register("crystal_flower_hairpin",
+            () -> new CrystalFlowerHairpinItem(new Item.Properties().rarity(Rarity.RARE)));
+
 }

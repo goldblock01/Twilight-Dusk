@@ -8,7 +8,6 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** 读取本地驾驶者的上升按键；座驾位置沿用原版的驾驶同步。 */
 @Mod.EventBusSubscriber(modid = TwilightDusk.MODID, value = Dist.CLIENT)
 public final class SpiritRideInput {
     @SubscribeEvent public static void onClientTick(TickEvent.ClientTickEvent event) {

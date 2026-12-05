@@ -11,7 +11,6 @@ import net.minecraft.core.Direction;
 import java.util.Set;
 import net.minecraft.world.entity.HumanoidArm;
 
-/** 哥布林德鲁伊的模型随肢体带动袍片，每个模型单位对应一个贴图像素。 */
 public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
     public GoblinDruidModel(ModelPart root) { super(root); }
 
@@ -41,7 +40,6 @@ public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
                 .texOffs(40, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(-2.0F, 16.0F, 0.0F));
         PartDefinition left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                 .texOffs(52, 0).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(2.0F, 16.0F, 0.0F));
-        // 两侧袍片分别随腿部关节运动，使用互不重叠的贴图区域。
         right_leg.addOrReplaceChild("robe", CubeListBuilder.create()
                 .texOffs(88, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 7.0F, 4.0F,
                         Set.of(Direction.NORTH, Direction.WEST, Direction.DOWN))
@@ -60,7 +58,6 @@ public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
 
     @Override
     public void setupAnim(GoblinDruid mob, float swing, float amount, float age, float yaw, float pitch) {
-        // HumanoidModel's default animation rewrites joints to player proportions.
         head.yRot = yaw * Mth.DEG_TO_RAD;
         head.xRot = pitch * Mth.DEG_TO_RAD;
         rightLeg.xRot = Mth.cos(swing * 0.6662F) * 0.9F * amount;
@@ -82,7 +79,6 @@ public class GoblinDruidModel extends HumanoidModel<GoblinDruid> {
     @Override
     public void translateToHand(HumanoidArm side, PoseStack pose) {
         getArm(side).translateAndRotate(pose);
-        // Standard held-item layer expects a 12-pixel arm; this goblin has 8-pixel arms.
         pose.translate(0.0F, -4.0F / 16.0F, 0.0F);
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "twilight_dusk:item/alpha_yeti_fur_harness"
+  }
+}

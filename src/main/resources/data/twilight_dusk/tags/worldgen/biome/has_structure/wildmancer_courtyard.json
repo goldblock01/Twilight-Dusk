@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "twilightforest:forest",
+    "twilightforest:dense_forest",
+    "twilightforest:firefly_forest"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "twilight_dusk:item/naga_scale_harness"
+  }
+}

@@ -78,7 +78,6 @@ public class DuskFrog extends Frog {
                 || level.getRawBrightness(pos, 0) <= 4) {
             return false;
         }
-        // 自然刷新和新区块生成均排除迷宫完整包围盒，包含结构内部的空隙。
         if ((reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
                 && level instanceof ServerLevelAccessor serverLevel) {
             Structure labyrinth = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
@@ -89,7 +88,6 @@ public class DuskFrog extends Frog {
                 int chunkZ = pos.getZ() >> 4;
                 if (!region.hasChunk(chunkX, chunkZ)) return false;
                 var chunk = region.getChunk(chunkX, chunkZ);
-                // 结构起点可能在区域外；仅查缓存，无法核实的迷宫引用保守禁刷。
                 for (long reference : chunk.getReferencesForStructure(labyrinth)) {
                     net.minecraft.world.level.ChunkPos startPos = new net.minecraft.world.level.ChunkPos(reference);
                     var startChunk = region.getChunk(startPos.x, startPos.z,

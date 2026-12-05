@@ -12,7 +12,6 @@ import twilightforest.entity.boss.Lich;
 
 @Mixin(Mob.class)
 public abstract class LichEquipmentSlotMixin {
-    /** 在装备写入时替换金剑，覆盖近战启动与权杖切回武器两个入口。 */
     @Inject(method = "setItemSlot", at = @At("HEAD"), cancellable = true)
     private void twilight_dusk$lichSword(EquipmentSlot slot, ItemStack stack, CallbackInfo ci) {
         if ((Object) this instanceof Lich lich && LichEquipment.shouldReplace(lich, slot, stack)) {

@@ -34,7 +34,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import twilightforest.init.TFItems;
 
-/** 四阶段失水方块；含水只影响流体状态，阶段仅由喂食推进。 */
 public class DriedTowerSpiritBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
     public static final SoundType SOUNDS = new SoundType(
             1, 1, SoundEvents.EMPTY, SoundEvents.EMPTY, SoundEvents.EMPTY, SoundEvents.EMPTY, SoundEvents.EMPTY) {
@@ -83,12 +82,10 @@ public class DriedTowerSpiritBlock extends HorizontalDirectionalBlock implements
         if (!advance(server, pos, state)) return InteractionResult.FAIL;
         if (!player.getAbilities().instabuild) food.shrink(1);
         level.playSound(null, pos, ModSounds.DRIED_TRANSITION.get(), SoundSource.BLOCKS, 1, 1);
-        // 成功喂食时向周围客户端发送绿色成长粒子。
         server.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 15, 0.35, 0.35, 0.35, 0.02);
         return InteractionResult.CONSUME;
     }
-    /** 最后一次喂食须成功创建幼体后才移除方块；失败时保留材料与原阶段。 */
     public static boolean advance(ServerLevel level, BlockPos pos, BlockState state) {
         if (state.getValue(STAGE) < 3) return level.setBlock(pos, state.setValue(STAGE, state.getValue(STAGE) + 1), 3);
         var baby = ModEntities.TOWER_SPIRIT.get().create(level);

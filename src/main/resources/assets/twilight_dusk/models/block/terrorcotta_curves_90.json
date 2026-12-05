@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "twilight_dusk:block/terrorcotta_curves_a",
+    "east": "twilight_dusk:block/terrorcotta_curves_d",
+    "north": "twilight_dusk:block/terrorcotta_curves_c",
+    "particle": "twilight_dusk:block/terrorcotta_curves_a",
+    "south": "twilight_dusk:block/terrorcotta_curves_b",
+    "up": "twilight_dusk:block/terrorcotta_curves_b",
+    "west": "twilight_dusk:block/terrorcotta_curves_a"
+  }
+}

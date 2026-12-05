@@ -17,7 +17,6 @@ import java.util.List;
 public class MagicSwordItem extends SwordItem {
 
     public MagicSwordItem(Properties properties) {
-        // 玩家基础 1 + 铁材质 2 + 参数 4 = 7；基础攻速 4 - 2.3 = 1.7。
         super(Tiers.IRON, 4, -2.3F, properties);
     }
 

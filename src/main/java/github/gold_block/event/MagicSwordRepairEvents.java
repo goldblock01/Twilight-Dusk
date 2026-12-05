@@ -9,7 +9,6 @@ import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** 沿用霜镐的定量修复方式：每枚金锭恢复25耐久。 */
 @Mod.EventBusSubscriber(modid = TwilightDusk.MODID)
 public final class MagicSwordRepairEvents {
     private static final int REPAIR_PER_INGOT = 25;

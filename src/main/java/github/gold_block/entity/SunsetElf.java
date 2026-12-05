@@ -1,5 +1,6 @@
 package github.gold_block.entity;
 
+import github.gold_block.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,21 +10,28 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
-/** 使用悦灵的飞行、声音与自然回血行为，禁用物品交互的夕灵。 */
 public class SunsetElf extends Allay {
 
-    /** 在服务端和客户端之间同步外观编号。 */
     private static final EntityDataAccessor<Integer> DATA_VARIANT =
             SynchedEntityData.defineId(SunsetElf.class, EntityDataSerializers.INT);
     public static final int VARIANT_COUNT = 4;
+
+    private static final float CRYSTAL_CHANCE = 0.10F;
+    private static final int REGENERATION_TICKS = 200;
+    private static final long INTERACTION_COOLDOWN = 300L;
+
+    private long crystalReadyAt;
 
     public SunsetElf(EntityType<? extends SunsetElf> type, Level level) {
         super(type, level);
@@ -40,17 +48,35 @@ public class SunsetElf extends Allay {
         return this.entityData.get(DATA_VARIANT);
     }
 
-    /** 在可供动物生成的地表方块上方、亮度大于八的位置自然生成。 */
     public static boolean checkSunsetElfSpawnRules(EntityType<SunsetElf> type, LevelAccessor level,
                                                   MobSpawnType reason, BlockPos pos, RandomSource random) {
         return level.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON)
                 && level.getRawBrightness(pos, 0) > 8;
     }
 
-    /** 阻止给予、取回物品和紫水晶复制，不建立玩家跟随关系。 */
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        return InteractionResult.PASS;
+        if (!player.getItemInHand(hand).is(Items.AMETHYST_BLOCK)) {
+            return InteractionResult.PASS;
+        }
+        if (level().isClientSide) {
+            return InteractionResult.sidedSuccess(true);
+        }
+        long now = level().getGameTime();
+        if (now < this.crystalReadyAt) {
+            return InteractionResult.CONSUME;
+        }
+        this.crystalReadyAt = now + INTERACTION_COOLDOWN;
+        player.getItemInHand(hand).shrink(1);
+        if (this.random.nextFloat() < CRYSTAL_CHANCE) {
+            ItemStack reward = new ItemStack(ModItems.SUNSET_CRYSTAL.get());
+            if (!player.getInventory().add(reward)) {
+                spawnAtLocation(reward);
+            }
+        } else {
+            addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGENERATION_TICKS, 0));
+        }
+        return InteractionResult.sidedSuccess(false);
     }
 
     @Override
@@ -58,7 +84,6 @@ public class SunsetElf extends Allay {
         return false;
     }
 
-    /** 禁止物品传感器选中地面掉落物作为收集目标。 */
     @Override
     public boolean wantsToPickUp(ItemStack stack) {
         return false;
@@ -68,14 +93,17 @@ public class SunsetElf extends Allay {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Variant", this.getVariant());
+        tag.putLong("CrystalReadyAt", this.crystalReadyAt);
     }
 
-    /** 保存外观，并将外部 NBT 的编号限制在有效范围内。 */
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Variant", 99)) {
             this.entityData.set(DATA_VARIANT, Math.floorMod(tag.getInt("Variant"), VARIANT_COUNT));
+        }
+        if (tag.contains("CrystalReadyAt", 99)) {
+            this.crystalReadyAt = tag.getLong("CrystalReadyAt");
         }
     }
 }

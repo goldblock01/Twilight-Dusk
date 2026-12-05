@@ -19,7 +19,6 @@ public abstract class SpearPickMixin {
     @Shadow
     private Minecraft minecraft;
 
-    /** 执行已有距离查询后，仅对长矛应用原有最大距离规则。 */
     @WrapOperation(method = "pick", require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/player/LocalPlayer;getEntityReach()D"))
     private double twilightdusk$spearEntityReach(LocalPlayer player, Operation<Double> original) {
@@ -30,7 +29,6 @@ public abstract class SpearPickMixin {
         return reach;
     }
 
-    /** 原选取流程结束后，排除长矛最小攻击距离以内的目标。 */
     @Inject(method = "pick", at = @At("RETURN"), require = 0)
     private void twilightdusk$enforceSpearMinReach(CallbackInfo ci) {
         LocalPlayer player = this.minecraft.player;

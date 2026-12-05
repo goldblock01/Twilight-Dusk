@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "twilight_dusk:block/sinister_spawner"
+  }
+}

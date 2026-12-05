@@ -8,7 +8,6 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
-/** 乐魂内外双层身体与九条触须，两个年龄阶段共用几何比例。 */
 public class TowerSpiritModel extends HierarchicalModel<TowerSpirit> {
     private final ModelPart root;
     private final ModelPart[] tentacles = new ModelPart[9];

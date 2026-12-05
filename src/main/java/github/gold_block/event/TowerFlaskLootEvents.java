@@ -16,7 +16,6 @@ import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** 将空药水瓶加入巫妖塔酿造材料箱的普通药水抽选池。 */
 @Mod.EventBusSubscriber(modid = TwilightDusk.MODID)
 public final class TowerFlaskLootEvents {
     private static final ResourceLocation TOWER_ROOM = new ResourceLocation("twilightforest", "chests/tower_room");
@@ -28,12 +27,10 @@ public final class TowerFlaskLootEvents {
     public static void onLootTableLoad(LootTableLoadEvent event) {
         if (!TOWER_ROOM.equals(event.getName())) return;
         JsonObject table = GSON.toJsonTree(event.getTable()).getAsJsonObject();
-        // 其他数据修改可能移除原池；结构不匹配时退让，不阻断战利品加载。
         if (!table.has("pools") || !table.get("pools").isJsonArray()) {
             TwilightDusk.LOGGER.warn("No pools in {}: flask entries were not added", TOWER_ROOM);
             return;
         }
-        // 按内容定位药水池，保留表中其他奖励、条件与抽取次数。
         for (var element : table.getAsJsonArray("pools")) {
             if (!element.isJsonObject()) continue;
             JsonObject poolJson = element.getAsJsonObject();
@@ -54,7 +51,6 @@ public final class TowerFlaskLootEvents {
             }
             if (potions < 4 || !sword) continue;
             if (hasFlasks) return;
-            // 空瓶与同池的普通药水分别使用相同权重。
             if (!poolJson.has("name") || !poolJson.get("name").isJsonPrimitive()
                     || !poolJson.get("name").getAsJsonPrimitive().isString()) continue;
             LootPool pool = event.getTable().getPool(poolJson.get("name").getAsString());

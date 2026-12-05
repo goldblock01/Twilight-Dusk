@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rotated=false": {
+      "model": "twilight_dusk:block/terrorcotta_lines_0"
+    },
+    "rotated=true": {
+      "model": "twilight_dusk:block/terrorcotta_lines_90"
+    }
+  }
+}

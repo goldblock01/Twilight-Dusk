@@ -12,24 +12,27 @@ import net.minecraftforge.common.loot.LootModifier;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * 在战利品条件匹配时追加指定物品，数量未指定时默认为 1。
- */
 public class AddItemModifier extends LootModifier {
 
     public static final Codec<AddItemModifier> CODEC = RecordCodecBuilder.create(instance ->
             LootModifier.codecStart(instance).and(instance.group(
                     ForgeRegistries.ITEMS.getCodec().fieldOf("item").forGetter(AddItemModifier::item),
-                    Codec.INT.optionalFieldOf("count", 1).forGetter(AddItemModifier::count)
-            )).apply(instance, (conditions, item, count) -> new AddItemModifier(conditions, item, count)));
+                    Codec.INT.optionalFieldOf("count", 1).forGetter(AddItemModifier::count),
+                    Codec.INT.optionalFieldOf("count_max", 0).forGetter(AddItemModifier::countMax),
+                    Codec.BOOL.optionalFieldOf("looting", false).forGetter(AddItemModifier::looting)
+            )).apply(instance, AddItemModifier::new));
 
     private final Item item;
     private final int count;
+    private final int countMax;
+    private final boolean looting;
 
-    public AddItemModifier(LootItemCondition[] conditions, Item item, int count) {
+    public AddItemModifier(LootItemCondition[] conditions, Item item, int count, int countMax, boolean looting) {
         super(conditions);
         this.item = item;
         this.count = count;
+        this.countMax = countMax;
+        this.looting = looting;
     }
 
     public Item item() {
@@ -40,9 +43,24 @@ public class AddItemModifier extends LootModifier {
         return this.count;
     }
 
+    public int countMax() {
+        return this.countMax;
+    }
+
+    public boolean looting() {
+        return this.looting;
+    }
+
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        generatedLoot.add(new ItemStack(this.item, this.count));
+        int amount = this.count;
+        if (this.countMax > this.count) {
+            amount += context.getRandom().nextInt(this.countMax - this.count + 1);
+        }
+        if (this.looting) {
+            amount += context.getRandom().nextInt(context.getLootingModifier() + 1);
+        }
+        generatedLoot.add(new ItemStack(this.item, amount));
         return generatedLoot;
     }
 

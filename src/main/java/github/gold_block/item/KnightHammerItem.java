@@ -22,7 +22,6 @@ import java.util.List;
 public class KnightHammerItem extends SwordItem {
 
     public KnightHammerItem(Properties properties) {
-        // 玩家基础伤害 1 + 材质伤害 3 + 参数 6 = 10；基础攻速 4 - 3.1 = 0.9。
         super(TwilightItemTier.KNIGHTMETAL, 6, -3.1F, properties);
     }
 
@@ -34,13 +33,11 @@ public class KnightHammerItem extends SwordItem {
         return super.hurtEnemy(stack, target, attacker);
     }
 
-    /** 禁止在附魔台为战锤添加横扫之刃。 */
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return enchantment != Enchantments.SWEEPING_EDGE && super.canApplyAtEnchantingTable(stack, enchantment);
     }
 
-    /** 拒绝含有横扫之刃的附魔书。 */
     @Override
     public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
         return !EnchantmentHelper.getEnchantments(book).containsKey(Enchantments.SWEEPING_EDGE)

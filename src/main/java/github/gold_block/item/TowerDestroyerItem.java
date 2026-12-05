@@ -21,10 +21,8 @@ import java.util.List;
 
 public class TowerDestroyerItem extends AxeItem {
 
-    /** 塔木类方块标签，用于识别塔木木板 */
     private static final TagKey<Block> TOWERWOOD = BlockTags.create(new ResourceLocation("twilightforest", "towerwood"));
 
-    /** 挖掘塔木类方块时的速度倍率 */
     private static final float TOWERWOOD_SPEED_MULTIPLIER = 17.0F;
 
     public TowerDestroyerItem(Properties properties) {

@@ -1,0 +1,192 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_ne_cornerless"
+      },
+      "when": {
+        "north_east": "true",
+        "north": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_ne_none"
+      },
+      "when": {
+        "north": "false",
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_ne_horizontal"
+      },
+      "when": {
+        "north": "true",
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_ne_vertical"
+      },
+      "when": {
+        "north": "false",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_ne_corner"
+      },
+      "when": {
+        "north_east": "false",
+        "north": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_se_cornerless"
+      },
+      "when": {
+        "south_east": "true",
+        "south": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_se_none"
+      },
+      "when": {
+        "south": "false",
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_se_horizontal"
+      },
+      "when": {
+        "south": "true",
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_se_vertical"
+      },
+      "when": {
+        "south": "false",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_se_corner"
+      },
+      "when": {
+        "south_east": "false",
+        "south": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_sw_cornerless"
+      },
+      "when": {
+        "south_west": "true",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_sw_none"
+      },
+      "when": {
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_sw_horizontal"
+      },
+      "when": {
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_sw_vertical"
+      },
+      "when": {
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_sw_corner"
+      },
+      "when": {
+        "south_west": "false",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_nw_cornerless"
+      },
+      "when": {
+        "north_west": "true",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_nw_none"
+      },
+      "when": {
+        "north": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_nw_horizontal"
+      },
+      "when": {
+        "north": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_nw_vertical"
+      },
+      "when": {
+        "north": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "twilight_dusk:block/coronation_carpet_nw_corner"
+      },
+      "when": {
+        "north_west": "false",
+        "north": "true",
+        "west": "true"
+      }
+    }
+  ]
+}

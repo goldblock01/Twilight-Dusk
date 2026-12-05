@@ -1,0 +1,15 @@
+{
+  "name": "twilight_dusk:wildmancer_courtyard",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "twilight_dusk:wildmancer_courtyard/courtyard",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

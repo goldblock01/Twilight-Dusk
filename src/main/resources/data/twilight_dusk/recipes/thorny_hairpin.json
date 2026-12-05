@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BC",
+    "BAB",
+    "C  "
+  ],
+  "key": {
+    "A": {
+      "item": "twilightforest:thorn_rose"
+    },
+    "B": {
+      "item": "twilightforest:steeleaf_ingot"
+    },
+    "C": {
+      "tag": "twilight_dusk:thorns"
+    }
+  },
+  "result": {
+    "item": "twilight_dusk:thorny_hairpin",
+    "count": 1
+  }
+}

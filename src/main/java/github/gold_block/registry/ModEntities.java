@@ -2,6 +2,7 @@ package github.gold_block.registry;
 
 import github.gold_block.TwilightDusk;
 import github.gold_block.entity.BurstBolt;
+import github.gold_block.entity.Deglus;
 import github.gold_block.entity.GoblinDruid;
 import github.gold_block.entity.KnightArrow;
 import github.gold_block.entity.LakeFish;
@@ -10,6 +11,7 @@ import github.gold_block.entity.PhantomKnightArrow;
 import github.gold_block.entity.DuskFrog;
 import github.gold_block.entity.SunsetElf;
 import github.gold_block.entity.TowerSpirit;
+import github.gold_block.entity.WildmancerBolt;
 import github.gold_block.entity.DuskFrogAi;
 import github.gold_block.entity.DuskTadpole;
 import github.gold_block.entity.LoyalAbai;
@@ -33,6 +35,14 @@ public class ModEntities {
             DeferredRegister.create(Registries.FROG_VARIANT, TwilightDusk.MODID);
     public static final DeferredRegister<SensorType<?>> SENSORS =
             DeferredRegister.create(ForgeRegistries.SENSOR_TYPES, TwilightDusk.MODID);
+
+    public static final RegistryObject<EntityType<Deglus>> DEGLUS = ENTITY_TYPES.register("deglus",
+            () -> EntityType.Builder.of(Deglus::new, MobCategory.MONSTER)
+                    .sized(0.75F, 2.8875F).clientTrackingRange(10).build("deglus"));
+
+    public static final RegistryObject<EntityType<WildmancerBolt>> WILDMANCER_BOLT = ENTITY_TYPES.register("wildmancer_bolt",
+            () -> EntityType.Builder.<WildmancerBolt>of(WildmancerBolt::new, MobCategory.MISC)
+                    .sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(10).build("wildmancer_bolt"));
 
     public static final RegistryObject<EntityType<GoblinDruid>> GOBLIN_DRUID = ENTITY_TYPES.register("goblin_druid",
             () -> EntityType.Builder.of(GoblinDruid::new, MobCategory.MONSTER)
@@ -58,7 +68,7 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<TowerSpirit>> TOWER_SPIRIT = ENTITY_TYPES.register("tower_spirit",
             () -> EntityType.Builder.of(TowerSpirit::new, MobCategory.CREATURE)
-                    .sized(4.0F, 4.0F).clientTrackingRange(10).build("tower_spirit"));
+                    .sized(4.0F, 6.0F).clientTrackingRange(10).build("tower_spirit"));
 
     public static final RegistryObject<EntityType<SunsetElf>> SUNSET_ELF = ENTITY_TYPES.register("sunset_elf",
             () -> EntityType.Builder.of(SunsetElf::new, MobCategory.CREATURE)

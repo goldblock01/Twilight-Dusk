@@ -13,9 +13,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
 
-/** 按挽具原版布局绘制束带与护目镜，驾驶时将护目镜放下。 */
 public class SpiritHarnessLayer extends RenderLayer<TowerSpirit, TowerSpiritModel> {
     public static final net.minecraft.client.model.geom.ModelLayerLocation LAYER = new net.minecraft.client.model.geom.ModelLayerLocation(
             new ResourceLocation("twilight_dusk", "tower_spirit_harness"), "main");
@@ -34,7 +32,7 @@ public class SpiritHarnessLayer extends RenderLayer<TowerSpirit, TowerSpiritMode
         if (spirit.isBaby() || !spirit.hasHarness()) return;
         harness.setupAnim(spirit, swing, amount, age, yaw, pitch);
         ResourceLocation texture = new ResourceLocation("twilight_dusk", "textures/entity/harness/"
-                + DyeColor.byId(spirit.getHarnessColor()).getName() + "_harness.png");
+                + spirit.getHarnessTexture() + "_harness.png");
         harness.renderToBuffer(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(texture)), light,
                 OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
     }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BC",
+    "BAB",
+    "C  "
+  ],
+  "key": {
+    "A": {
+      "item": "twilight_dusk:sunset_crystal"
+    },
+    "B": {
+      "item": "twilightforest:steeleaf_ingot"
+    },
+    "C": {
+      "item": "twilightforest:liveroot"
+    }
+  },
+  "result": {
+    "item": "twilight_dusk:crystal_flower_hairpin",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "twilight_dusk:block/util/cube_column_rotationally_special_x",
+  "textures": {
+    "end": "twilight_dusk:block/terrorcotta_arcs_end",
+    "side_a": "twilight_dusk:block/terrorcotta_arcs_side_a",
+    "side_b": "twilight_dusk:block/terrorcotta_arcs_side_b"
+  }
+}

@@ -6,7 +6,6 @@ import github.gold_block.registry.ModTags;
 import github.gold_block.util.DerivedDamageSource;
 import github.gold_block.util.EventGuard;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -30,33 +29,43 @@ public final class MagicSwordEvents {
                 return;
             }
             DamageSource source = event.getSource();
-            // 减伤也处理追加的魔法伤害；只将攻击侧的转换排除在递归之外。
-            if (source.is(ModTags.MAGIC) && victim.getMainHandItem().is(ModItems.MAGIC_SWORD.get())) {
-                event.setAmount(event.getAmount() * (1.0F - MAGIC_DAMAGE_REDUCTION));
-            }
-            if (source instanceof DerivedDamageSource
-                    || !(source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK)
-                    || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO))
-                    || !(source.getDirectEntity() instanceof LivingEntity attacker)
-                    || attacker == victim || !attacker.getMainHandItem().is(ModItems.MAGIC_SWORD.get())) {
+            defence(event, victim, source);
+            if (source instanceof DerivedDamageSource) {
                 return;
             }
-            float converted = event.getAmount() * MAGIC_CONVERSION_RATIO;
-            if (converted <= 0.0F) {
-                return;
+            float converted = 0.0F;
+            if (source.getDirectEntity() instanceof LivingEntity attacker && attacker != victim
+                    && attacker.getMainHandItem().is(ModItems.MAGIC_SWORD.get())) {
+                converted = attack(event);
             }
-            // 从物理部分扣除同等数值，转换不会凭空多加一份伤害。
-            event.setAmount(event.getAmount() - converted);
-            DamageSource magic = new DerivedDamageSource(attacker.damageSources().indirectMagic(attacker, attacker));
-            int invulnerableTime = victim.invulnerableTime;
-            victim.invulnerableTime = 0;
-            try {
-                victim.hurt(magic, converted);
-            } finally {
-                if (victim.invulnerableTime < invulnerableTime) {
-                    victim.invulnerableTime = invulnerableTime;
-                }
-            }
+            settle(victim, source, converted);
         });
+    }
+
+    private static float attack(LivingHurtEvent event) {
+        float converted = event.getAmount() * MAGIC_CONVERSION_RATIO;
+        if (converted > 0.0F) {
+            event.setAmount(event.getAmount() - converted);
+        }
+        return converted;
+    }
+
+    private static void settle(LivingEntity victim, DamageSource source, float converted) {
+        if (converted <= 0.0F || !(source.getDirectEntity() instanceof LivingEntity attacker)) {
+            return;
+        }
+        DamageSource strike = new DerivedDamageSource(attacker.damageSources().indirectMagic(attacker, attacker));
+        int invulnerableTime = victim.invulnerableTime;
+        victim.invulnerableTime = 0;
+        victim.hurt(strike, converted);
+        if (victim.invulnerableTime < invulnerableTime) {
+            victim.invulnerableTime = invulnerableTime;
+        }
+    }
+
+    private static void defence(LivingHurtEvent event, LivingEntity victim, DamageSource source) {
+        if (source.is(ModTags.MAGIC) && victim.getMainHandItem().is(ModItems.MAGIC_SWORD.get())) {
+            event.setAmount(event.getAmount() * (1.0F - MAGIC_DAMAGE_REDUCTION));
+        }
     }
 }

@@ -31,7 +31,6 @@ public class LichSwordModifier extends LootModifier {
         sword.enchant(Enchantments.SMITE, 2);
         sword.enchant(Enchantments.UNBREAKING, 2);
         int remaining = Mth.nextInt(context.getRandom(), MIN_REMAINING_DURABILITY, MAX_REMAINING_DURABILITY);
-        // Damage 是已经损耗的耐久，需求给的是剩余耐久。
         sword.setDamageValue(sword.getMaxDamage() - remaining);
         generatedLoot.add(sword);
         return generatedLoot;

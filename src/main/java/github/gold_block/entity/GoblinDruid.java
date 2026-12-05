@@ -9,7 +9,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,11 +20,9 @@ import twilightforest.entity.projectile.NatureBolt;
 import twilightforest.init.TFSounds;
 import twilightforest.init.TFItems;
 
-/** 会远程施法、受到攻击后才反击的哥布林德鲁伊。 */
 public class GoblinDruid extends SkeletonDruid {
     public GoblinDruid(EntityType<? extends GoblinDruid> type, Level level) {
         super(type, level);
-        // Also equip /summon-created mobs, which do not always finalize spawning.
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(TFItems.IRONWOOD_HOE.get()));
     }
 
@@ -36,16 +33,12 @@ public class GoblinDruid extends SkeletonDruid {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        // Keep wandering and druid spellcasting, without undead sun avoidance.
         goalSelector.removeAllGoals(goal -> goal instanceof RestrictSunGoal || goal instanceof FleeSunGoal);
-        // Retain HurtByTargetGoal only: do not hunt players, golems or turtles on sight.
-        targetSelector.removeAllGoals(goal -> goal instanceof NearestAttackableTargetGoal<?>);
     }
 
     @Override
     public void reassessWeaponGoal() {
         if (!level().isClientSide && getMainHandItem().getItem() instanceof HoeItem) {
-            // 持锄时移除近战和弓箭目标，保留远程施法目标。
             goalSelector.removeAllGoals(goal -> goal instanceof MeleeAttackGoal || goal instanceof RangedBowAttackGoal<?>);
         }
         super.reassessWeaponGoal();
@@ -59,7 +52,6 @@ public class GoblinDruid extends SkeletonDruid {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        // 读档时将主手金锄替换为铁木锄，并保留物品数据。
         if (getMainHandItem().is(Items.GOLDEN_HOE)) {
             ItemStack replacement = new ItemStack(TFItems.IRONWOOD_HOE.get());
             if (getMainHandItem().hasTag()) replacement.setTag(getMainHandItem().getTag().copy());
@@ -69,7 +61,6 @@ public class GoblinDruid extends SkeletonDruid {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        // 脚步音效取自脚下方块。
         SoundType sound = state.getSoundType(level(), pos, this);
         playSound(sound.getStepSound(), sound.getVolume() * 0.15F, sound.getPitch());
     }
@@ -80,11 +71,9 @@ public class GoblinDruid extends SkeletonDruid {
             super.performRangedAttack(target, power);
             return;
         }
-        // 发射自然弹，伤害、中毒和地形效果由弹体处理。
         NatureBolt bolt = new NatureBolt(level(), this);
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
-        // 用弹体的实际发射高度计算瞄准偏移。
         double dy = target.getY(0.3333333333333333D) - bolt.getY();
         bolt.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2D, dz, 0.6F, 6.0F);
         playSound(TFSounds.SKELETON_DRUID_SHOOT.get(), 1.0F,
@@ -111,7 +100,6 @@ public class GoblinDruid extends SkeletonDruid {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        // The eyes are below the hat, about 18.5 pixels above the ground.
         return dimensions.height * (18.5F / 22.0F);
     }
 }

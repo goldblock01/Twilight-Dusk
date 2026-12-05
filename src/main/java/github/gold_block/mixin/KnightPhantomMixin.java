@@ -23,12 +23,16 @@ public abstract class KnightPhantomMixin {
 
     @Inject(method = "setNumber", at = @At("TAIL"), remap = false, require = 0)
     private void twilight_dusk$setNumber(int number, CallbackInfo ci) {
+        PhantomKnightEquipment.assignSpear((KnightPhantom) (Object) this);
         PhantomKnightEquipment.upgrade((KnightPhantom) (Object) this);
     }
 
     @Inject(method = "isSwordKnight", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private void twilight_dusk$isSwordKnight(CallbackInfoReturnable<Boolean> cir) {
         phantom(cir, ModItems.PHANTOM_SWORD);
+        if (!cir.getReturnValue() && PhantomKnightEquipment.isSpear(((KnightPhantom) (Object) this).getMainHandItem())) {
+            cir.setReturnValue(true);
+        }
     }
 
     @Inject(method = "isAxeKnight", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
