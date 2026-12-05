@@ -19,3 +19,29 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+SCOPE / DUAL LICENSING
+-------------------------------------------------------------------------------
+
+The MIT License above applies to the SOURCE CODE of this project, i.e. all
+Java sources, build scripts and data-definition text files authored for
+Twilight Dusk.
+
+It does NOT apply to the ASSETS of this project: textures, models, blockstates,
+sounds, language files, structure templates (.nbt) and any other non-code
+resource, including assets authored specifically for this project and assets
+derived from or referencing The Twilight Forest mod.
+
+Those assets are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International Public License
+(CC BY-NC-SA 4.0), which is the same license The Twilight Forest applies to
+its own assets. The full terms are reproduced in ASSET_LICENSE.
+
+Attribution: assets originating from The Twilight Forest remain the work of
+the Twilight Forest contributors (TeamTwilight). This project claims no
+ownership of them.
+
+Summary:
+    Source code  -> MIT License (see above)
+    Assets       -> CC BY-NC-SA 4.0 (see ASSET_LICENSE)

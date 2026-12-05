@@ -1,0 +1,55 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+===============================================================================
+
+This license applies to the ASSETS of Twilight Dusk, that is:
+
+  * textures (.png) and any other image or audio material
+  * blockstate, model and item model definitions (.json)
+  * language files and other localisation text
+  * structure templates (.nbt) and structure definition files
+  * any other non-code resource shipped with the mod
+
+It applies both to assets created specifically for Twilight Dusk and to assets
+that are derived from, or reference, assets of The Twilight Forest mod.
+
+The SOURCE CODE of Twilight Dusk is NOT covered by this license; it is licensed
+under the MIT License. See LICENSE.
+
+===============================================================================
+
+Twilight Dusk adopts the same asset license as The Twilight Forest:
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+
+The authoritative, complete legal text of this license is available at:
+
+    https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+A human-readable summary is available at:
+
+    https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+In short, you may share and adapt these assets, provided that you:
+
+  * Attribution (BY) - give appropriate credit to the creators, provide a
+    link to the license, and indicate if changes were made;
+  * NonCommercial (NC) - do not use the material for commercial purposes;
+  * ShareAlike (SA) - distribute your contributions under the same license
+    as the original if you remix, transform or build upon the material.
+
+No additional terms may be applied to the licensed assets. The license text
+linked above governs wherever this summary and the full text differ.
+
+===============================================================================
+
+Attribution notice for third-party material:
+
+Assets originating from The Twilight Forest are the work of the Twilight
+Forest contributors (TeamTwilight) and are used under their asset license.
+Twilight Dusk claims no ownership of those assets. The Twilight Forest
+project: https://github.com/TeamTwilight/twilightforest
+
+Where a Twilight Dusk asset references a resource location from The Twilight
+Forest (for example a texture named "twilightforest:block/..."), the resource
+itself is not redistributed by this project; only the reference is included.
