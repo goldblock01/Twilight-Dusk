@@ -90,7 +90,7 @@
   "item.twilight_dusk.crystal_flower_hairpin": "Crystal Flower Hairpin",
   "tooltip.twilight_dusk.sunset_crystal.desc": "§5- A gift from the Sunset Elf",
   "tooltip.twilight_dusk.forged_steel.desc": "§5- Smelted from destroyer tools in a blast furnace",
-  "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- Mines shears-compatible blocks §6100%§5 faster\n§5- Never slowed by cobwebs\n§5- Mines thorns and thorn roses §61600%§5 faster, dropping them intact",
+  "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- Mines shears-compatible blocks §6100%§5 faster\n§5- Never slowed by cobwebs\n§5- Mines thorns and thorn roses §61600%§5 faster, dropping them intact\n§5- Mines hedges §61600%§5 faster and takes no damage from them",
   "tooltip.twilight_dusk.thorny_hairpin.desc": "§5- §6+1§5 Armor\n§5- Returns §650%§5 of damage taken to the attacker\n§5- Grants §615%§5 armor penetration on attack",
   "tooltip.twilight_dusk.crystal_flower_hairpin.desc": "§5- §6+1§5 Armor\n§5- §6+2§5 Luck\n§5- Reduces magic damage taken by §640%\n§5- Increases magic damage dealt by §610%",
   "twilight_dusk.flask.empty": "Empty",

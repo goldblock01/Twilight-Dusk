@@ -30,7 +30,7 @@ public abstract class PhantomSpearMoveMixin {
     private static final KnightSpearItem.AttackReach REACH =
             new KnightSpearItem.AttackReach(0.5F, KnightSpearItem.MAX_REACH);
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     private KnightPhantom boss;
 

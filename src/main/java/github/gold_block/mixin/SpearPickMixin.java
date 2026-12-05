@@ -20,7 +20,7 @@ public abstract class SpearPickMixin {
     private Minecraft minecraft;
 
     @WrapOperation(method = "pick", require = 0, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/player/LocalPlayer;getEntityReach()D"))
+            target = "Lnet/minecraft/client/player/LocalPlayer;getEntityReach()D", remap = false))
     private double twilightdusk$spearEntityReach(LocalPlayer player, Operation<Double> original) {
         double reach = original.call(player);
         if (player.getMainHandItem().getItem() instanceof KnightSpearItem) {

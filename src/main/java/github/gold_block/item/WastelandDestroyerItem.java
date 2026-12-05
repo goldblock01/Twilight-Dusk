@@ -17,6 +17,7 @@ import java.util.List;
 public class WastelandDestroyerItem extends ShearsItem {
 
     private static final float THORNS_MULTIPLIER = 17.0F;
+    private static final float HEDGE_MULTIPLIER = 17.0F;
     private static final float TOOL_MULTIPLIER = 2.0F;
 
     public WastelandDestroyerItem(Properties properties) {
@@ -26,6 +27,10 @@ public class WastelandDestroyerItem extends ShearsItem {
     public static boolean isThorns(BlockState state) {
         return state.is(TFBlocks.BROWN_THORNS.get()) || state.is(TFBlocks.GREEN_THORNS.get())
                 || state.is(TFBlocks.BURNT_THORNS.get()) || state.is(TFBlocks.THORN_ROSE.get());
+    }
+
+    public static boolean isHedge(BlockState state) {
+        return state.is(TFBlocks.HEDGE.get());
     }
 
     public static boolean needsForcedDrop(BlockState state) {
@@ -43,6 +48,9 @@ public class WastelandDestroyerItem extends ShearsItem {
         float speed = super.getDestroySpeed(stack, state);
         if (isThorns(state)) {
             return speed * THORNS_MULTIPLIER;
+        }
+        if (isHedge(state)) {
+            return speed * HEDGE_MULTIPLIER;
         }
         return speed > 1.0F || isCorrectToolForDrops(state) ? speed * TOOL_MULTIPLIER : speed;
     }

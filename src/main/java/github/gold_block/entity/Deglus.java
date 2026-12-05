@@ -164,7 +164,7 @@ public class Deglus extends Monster {
     }
 
     public void beginMeleeWindup(LivingEntity target) {
-        this.swing(InteractionHand.OFF_HAND);
+        this.swing(InteractionHand.MAIN_HAND);
         this.pendingMeleeTarget = target;
         this.pendingMeleeTicks = MELEE_WINDUP_TICKS;
     }
@@ -172,7 +172,7 @@ public class Deglus extends Monster {
     @Override
     public void swing(InteractionHand hand) {
         super.swing(hand);
-        if (hand == InteractionHand.OFF_HAND && this.isPhaseTwo() && !this.isBusy()
+        if (hand == InteractionHand.MAIN_HAND && this.isPhaseTwo() && !this.isBusy()
                 && this.entityData.get(MELEE_TICKS) <= 0) {
             this.setMeleeTicks(16);
         }
@@ -288,13 +288,13 @@ public class Deglus extends Monster {
 
     private void updateHeldItem() {
         boolean holdSword = this.isPhaseTwo() && (!this.isBusy() || this.pendingMeleeTicks > 0);
-        ItemStack current = this.getOffhandItem();
+        ItemStack current = this.getMainHandItem();
         if (holdSword) {
             if (current.getItem() != ModItems.WASTELAND_BLADE.get()) {
-                this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ModItems.WASTELAND_BLADE.get()));
+                this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.WASTELAND_BLADE.get()));
             }
         } else if (!current.isEmpty()) {
-            this.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+            this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         }
     }
 
@@ -464,7 +464,7 @@ public class Deglus extends Monster {
         this.entityData.set(PHASE_TWO, tag.getBoolean("PhaseTwo"));
         this.summonCooldown = tag.getInt("SummonCooldown");
         if (this.isPhaseTwo()) {
-            this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(ModItems.WASTELAND_BLADE.get()));
+            this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.WASTELAND_BLADE.get()));
         }
     }
 

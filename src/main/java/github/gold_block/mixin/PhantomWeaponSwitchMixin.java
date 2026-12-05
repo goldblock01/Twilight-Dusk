@@ -14,7 +14,7 @@ import twilightforest.entity.boss.KnightPhantom;
 @Mixin(PhantomUpdateFormationAndMoveGoal.class)
 public abstract class PhantomWeaponSwitchMixin {
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     private KnightPhantom boss;
 

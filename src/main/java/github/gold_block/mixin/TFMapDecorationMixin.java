@@ -28,7 +28,7 @@ public class TFMapDecorationMixin {
     private static final float UV_V0 = 4.0F / 16.0F;
     private static final float UV_V1 = 11.0F / 16.0F;
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     int featureId;
 

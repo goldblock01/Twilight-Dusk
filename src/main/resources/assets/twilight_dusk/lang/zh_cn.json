@@ -91,7 +91,7 @@
   "item.twilight_dusk.crystal_flower_hairpin": "水晶花发簪",
   "tooltip.twilight_dusk.sunset_crystal.desc": "§5- 来自夕灵的馈赠",
   "tooltip.twilight_dusk.forged_steel.desc": "§5- 由破坏者工具在高炉中熔炼而成",
-  "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- 挖掘剪刀对应方块时提速 §6100%\n§5- 在蜘蛛网中不会被减速\n§5- 挖掘荆棘与荆棘玫瑰时提速 §61600%§5，并使其完整掉落",
+  "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- 挖掘剪刀对应方块时提速 §6100%\n§5- 在蜘蛛网中不会被减速\n§5- 挖掘荆棘与荆棘玫瑰时提速 §61600%§5，并使其完整掉落\n§5- 挖掘树篱时提速 §61600%§5，且不会被树篱刺伤",
   "tooltip.twilight_dusk.thorny_hairpin.desc": "§5- §6+1§5 点护甲值\n§5- 受到伤害时，将 §650%§5 的伤害返还给敌人\n§5- 攻击附带 §615%§5 护甲穿透",
   "tooltip.twilight_dusk.crystal_flower_hairpin.desc": "§5- §6+1§5 点护甲值\n§5- §6+2§5 点幸运值\n§5- 受到的魔法伤害降低 §640%\n§5- 造成的魔法伤害提升 §610%",
   "twilight_dusk.flask.empty": "空",

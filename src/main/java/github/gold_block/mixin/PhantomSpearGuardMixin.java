@@ -21,7 +21,7 @@ public abstract class PhantomSpearGuardMixin {
     private static final int THRUST_COOLDOWN_TICKS = 20;
     private static final double THRUST_RANGE = 2.0D;
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     private KnightPhantom boss;
 

@@ -23,7 +23,7 @@ import java.util.List;
 @Mixin(BrittleFlaskItem.class)
 public abstract class BrittleFlaskItemMixin {
 
-    @Shadow
+    @Shadow(remap = false)
     public abstract boolean canBreak();
 
     @Inject(method = "overrideOtherStackedOnMe", at = @At("HEAD"), cancellable = true, require = 0)

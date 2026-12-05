@@ -523,7 +523,7 @@ public class DeglusAnimations {
             .build();
 
     public static final AnimationDefinition MELEE = AnimationDefinition.Builder.withLength(0.8F)
-            .addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+            .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(80.0F, 15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.1F, KeyframeAnimations.degreeVec(50.0F, 25.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.18F, KeyframeAnimations.degreeVec(-5.0F, 40.0F, -18.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -534,7 +534,7 @@ public class DeglusAnimations {
                     new Keyframe(0.6F, KeyframeAnimations.degreeVec(78.0F, 15.0F, 1.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.8F, KeyframeAnimations.degreeVec(80.0F, 15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
             ))
-            .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+            .addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.25F, KeyframeAnimations.degreeVec(25.0F, -5.0F, 7.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.45F, KeyframeAnimations.degreeVec(-15.0F, 5.0F, -2.0F), AnimationChannel.Interpolations.CATMULLROM),

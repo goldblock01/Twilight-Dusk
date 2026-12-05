@@ -13,10 +13,13 @@ import java.util.EnumSet;
 public class DeglusCastGoal extends Goal {
 
     private static final int CAST_TIME = 20;
-    private static final int COOLDOWN = 25;
+    private static final int WINDUP_TICKS = 10;
+    private static final int COOLDOWN = 40;
 
     private final Deglus boss;
     private int strafeTicks;
+    private int castTicks;
+    private boolean fired;
     private boolean strafeLeft;
 
     public DeglusCastGoal(Deglus boss) {
@@ -41,6 +44,8 @@ public class DeglusCastGoal extends Goal {
     @Override
     public void start() {
         this.boss.setCastTicks(CAST_TIME);
+        this.castTicks = 0;
+        this.fired = false;
         this.strafeTicks = 0;
     }
 
@@ -70,9 +75,11 @@ public class DeglusCastGoal extends Goal {
         }
 
         if (this.boss.isCasting()) {
+            this.castTicks++;
             this.boss.decrementCastTicks();
-            if (!this.boss.isCasting()) {
+            if (!this.fired && this.castTicks >= WINDUP_TICKS) {
                 this.fire(target);
+                this.fired = true;
             }
         } else if (this.boss.castCooldown <= 0) {
             this.boss.setCastTicks(CAST_TIME);

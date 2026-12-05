@@ -21,11 +21,10 @@ public class DeglusRenderer extends MobRenderer<Deglus, DeglusModel> {
 
     public DeglusRenderer(EntityRendererProvider.Context context) {
         super(context, new DeglusModel(context.bakeLayer(LAYER)), 0.6F);
-        this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this,
-                net.minecraft.client.renderer.RenderType::eyes) {
+        this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this) {
             @Override
-            public ResourceLocation getTextureLocation(Deglus entity) {
-                return GLOW_TEXTURE;
+            public net.minecraft.client.renderer.RenderType renderType() {
+                return net.minecraft.client.renderer.RenderType.eyes(GLOW_TEXTURE);
             }
         });
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
