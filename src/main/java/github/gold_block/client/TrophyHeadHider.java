@@ -5,12 +5,14 @@ import github.gold_block.compat.curios.DeglusCuriosCompat;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import github.gold_block.registry.ModItems;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -47,6 +49,9 @@ public final class TrophyHeadHider {
     }
 
     private static boolean wearsTrophy(LivingEntity entity) {
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.DEGLUS_TROPHY.get())) {
+            return true;
+        }
         return ModList.get().isLoaded("curios") && DeglusCuriosCompat.isEquipped(entity);
     }
 }

@@ -21,7 +21,7 @@ public class TFMapDecorationMixin {
     private static final RenderType COURTYARD_ICON = RenderType.text(
             new ResourceLocation("twilight_dusk", "textures/gui/mapicons_wildmancer_courtyard.png"));
 
-    private static final float ICON_WIDTH = 14.0F;
+    private static final float ICON_WIDTH = 8.0F;
     private static final float ICON_HEIGHT = ICON_WIDTH * 7.0F / 10.0F;
     private static final float UV_U0 = 3.0F / 16.0F;
     private static final float UV_U1 = 13.0F / 16.0F;

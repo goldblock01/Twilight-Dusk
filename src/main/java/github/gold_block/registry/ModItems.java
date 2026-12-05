@@ -110,6 +110,18 @@ public class ModItems {
             ITEMS.register("stronghold_slime_spawn_egg", () -> new ForgeSpawnEggItem(
                     ModEntities.STRONGHOLD_SLIME, 0x526042, 0x262626, new Item.Properties()));
 
+    public static final RegistryObject<Item> SMALL_BLACK_CARP_SPAWN_EGG =
+            ITEMS.register("small_black_carp_spawn_egg", () -> new ForgeSpawnEggItem(
+                    ModEntities.SMALL_BLACK_CARP, 0x507070, 0xF0F0D0, new Item.Properties()));
+
+    public static final RegistryObject<Item> GLOW_COD_SPAWN_EGG =
+            ITEMS.register("glow_cod_spawn_egg", () -> new ForgeSpawnEggItem(
+                    ModEntities.GLOW_COD, 0x107070, 0x70D0B0, new Item.Properties()));
+
+    public static final RegistryObject<Item> JELLYFISH_SPAWN_EGG =
+            ITEMS.register("jellyfish_spawn_egg", () -> new ForgeSpawnEggItem(
+                    ModEntities.JELLYFISH, 0x7070D0, 0xD070D0, new Item.Properties()));
+
     public static final RegistryObject<Item> WASTELAND_BLADE = ITEMS.register("wasteland_blade",
             () -> new WastelandBladeItem(new Item.Properties().rarity(Rarity.EPIC)));
 

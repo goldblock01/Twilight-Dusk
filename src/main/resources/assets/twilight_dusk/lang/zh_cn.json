@@ -1,6 +1,9 @@
 {
   "entity.twilight_dusk.stronghold_slime": "地牢史莱姆",
   "item.twilight_dusk.stronghold_slime_spawn_egg": "地牢史莱姆刷怪蛋",
+  "item.twilight_dusk.small_black_carp_spawn_egg": "青鱼刷怪蛋",
+  "item.twilight_dusk.glow_cod_spawn_egg": "荧光鱼刷怪蛋",
+  "item.twilight_dusk.jellyfish_spawn_egg": "水母刷怪蛋",
   "entity.twilight_dusk.goblin_druid": "哥布林德鲁伊",
   "item.twilight_dusk.goblin_druid_spawn_egg": "哥布林德鲁伊刷怪蛋",
   "entity.twilight_dusk.tower_spirit": "砷铅铁善灵",
@@ -125,7 +128,7 @@
   "block.twilight_dusk.rope": "绳索",
   "effect.twilight_dusk.corrosion": "腐蚀",
   "tooltip.twilight_dusk.wasteland_blade.desc": "§5- 荒芜法师的佩刃",
-  "item.twilight_dusk.alpha_yeti_fur_harness": "雪怪首领皮毛挽具",
+  "item.twilight_dusk.alpha_yeti_fur_harness": "雪怪首领毛皮挽具",
   "item.twilight_dusk.naga_scale_harness": "娜迦鳞片挽具",
   "entity.twilight_dusk.small_black_carp": "青鱼",
   "entity.twilight_dusk.glow_cod": "荧光鱼",

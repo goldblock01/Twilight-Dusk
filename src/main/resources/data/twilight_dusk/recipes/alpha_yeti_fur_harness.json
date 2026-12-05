@@ -6,14 +6,17 @@
     "F": {
       "item": "twilightforest:alpha_yeti_fur"
     },
+    "A": {
+      "item": "twilightforest:arctic_fur"
+    },
     "L": {
       "item": "minecraft:leather"
     }
   },
   "pattern": [
-    "FLF",
+    "ALA",
     "F F",
-    "FLF"
+    "ALA"
   ],
   "result": {
     "item": "twilight_dusk:alpha_yeti_fur_harness",

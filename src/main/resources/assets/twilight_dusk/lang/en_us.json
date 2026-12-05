@@ -1,6 +1,9 @@
 {
   "entity.twilight_dusk.stronghold_slime": "Dungeon Slime",
   "item.twilight_dusk.stronghold_slime_spawn_egg": "Dungeon Slime Spawn Egg",
+  "item.twilight_dusk.small_black_carp_spawn_egg": "Black Carp Spawn Egg",
+  "item.twilight_dusk.glow_cod_spawn_egg": "Glowfish Spawn Egg",
+  "item.twilight_dusk.jellyfish_spawn_egg": "Jellyfish Spawn Egg",
   "entity.twilight_dusk.goblin_druid": "Goblin Druid",
   "item.twilight_dusk.goblin_druid_spawn_egg": "Goblin Druid Spawn Egg",
   "entity.twilight_dusk.tower_spirit": "Happy Carminite Ghastling",

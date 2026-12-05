@@ -138,8 +138,9 @@ public class DeglusModel extends HierarchicalModel<Deglus> implements ArmedModel
     @Override
     public void setupAnim(Deglus entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root.getAllParts().forEach(ModelPart::resetPose);
-        this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
-        this.head.xRot = headPitch * Mth.DEG_TO_RAD;
+        if (!entity.isDeadOrDying()) {
+            this.animateHeadLookTarget(netHeadYaw, headPitch);
+        }
         boolean holdStaff = !entity.isPhaseTwo() || entity.isBusy();
         if (!holdStaff) {
             this.rightArm.xRot = 0.0F;
@@ -149,7 +150,7 @@ public class DeglusModel extends HierarchicalModel<Deglus> implements ArmedModel
             this.rightPauldron.yRot = 0.0F;
             this.rightPauldron.zRot = 0.0F;
         }
-        this.animate(entity.idleAnimationState, DeglusAnimations.IDLE, ageInTicks);
+        this.animate(entity.idleAnimationState, DeglusAnimations.ALERT, ageInTicks);
         if (this.riding) {
             this.rightLeg.xRot = -1.4137167F;
             this.rightLeg.yRot = ((float) Math.PI / 10F);
@@ -157,12 +158,12 @@ public class DeglusModel extends HierarchicalModel<Deglus> implements ArmedModel
             this.leftLeg.xRot = -1.4137167F;
             this.leftLeg.yRot = (-(float) Math.PI / 10F);
             this.leftLeg.zRot = -0.07853982F;
-        } else if (entity.isBusy()) {
-            this.cape.xRot = 0.1745F + Mth.abs(Mth.cos(limbSwing * 0.6662F) * 0.7F * limbSwingAmount);
-            this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount * 0.5F;
-            this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount * 0.5F;
         } else {
-            this.animateWalk(DeglusAnimations.WALK, limbSwing, limbSwingAmount, 2.5F, 20.0F);
+            if (!entity.isIdleOrNoAnimation()) {
+                this.animateWalk(entity, limbSwing, limbSwingAmount);
+            } else {
+                this.animateWalk(DeglusAnimations.WALK, limbSwing, limbSwingAmount, 2.5F, 20.0F);
+            }
         }
         if (!holdStaff && !this.riding && !entity.isBusy()) {
             this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 0.8F * limbSwingAmount;
@@ -170,11 +171,22 @@ public class DeglusModel extends HierarchicalModel<Deglus> implements ArmedModel
             this.rightArm.zRot = 0.0F;
             this.leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 0.8F * limbSwingAmount;
         }
-        this.animate(entity.attackAnimationState, DeglusAnimations.ATTACK, ageInTicks);
+        this.animate(entity.attackAnimationState, DeglusAnimations.ATTACK, ageInTicks, entity.getAttackSpeed());
         this.animate(entity.summonAnimationState, DeglusAnimations.SUMMON, ageInTicks);
         this.animate(entity.spellAnimationState, DeglusAnimations.SPELL, ageInTicks);
         this.animate(entity.meleeAnimationState, DeglusAnimations.MELEE, ageInTicks);
         this.staff.visible = holdStaff;
+    }
+
+    private void animateWalk(Deglus entity, float limbSwing, float limbSwingAmount) {
+        this.cape.xRot = 0.1745F + Mth.abs(Mth.cos(limbSwing * 0.6662F) * 0.7F * limbSwingAmount);
+        this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount * 0.5F;
+        this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount * 0.5F;
+    }
+
+    private void animateHeadLookTarget(float netHeadYaw, float headPitch) {
+        this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
+        this.head.xRot = headPitch * ((float) Math.PI / 180F);
     }
 
     @Override

@@ -17,7 +17,7 @@ public class DeglusTrophyRenderer implements BlockEntityRenderer<DeglusTrophyBlo
 
     public static final ModelLayerLocation HEAD_LAYER = new ModelLayerLocation(
             TwilightDusk.prefix("deglus_trophy"), "head");
-    private static final ResourceLocation HEAD_TEXTURE = TwilightDusk.prefix("textures/entity/deglus.png");
+    private static final ResourceLocation HEAD_TEXTURE = TwilightDusk.prefix("textures/entity/deglus/deglus.png");
 
     private final ModelPart head;
 

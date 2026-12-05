@@ -85,6 +85,9 @@ public class ModCreativeTabs {
                 output.accept(ModItems.DUSK_FROGSPAWN.get());
                 output.accept(ModItems.DEGLUS_SPAWN_EGG.get());
                 output.accept(ModItems.STRONGHOLD_SLIME_SPAWN_EGG.get());
+                output.accept(ModItems.SMALL_BLACK_CARP_SPAWN_EGG.get());
+                output.accept(ModItems.GLOW_COD_SPAWN_EGG.get());
+                output.accept(ModItems.JELLYFISH_SPAWN_EGG.get());
                 output.accept(ModItems.GOBLIN_DRUID_SPAWN_EGG.get());
                 output.accept(ModItems.TOWER_SPIRIT_SPAWN_EGG.get());
                 output.accept(ModItems.SUNSET_ELF_SPAWN_EGG.get());

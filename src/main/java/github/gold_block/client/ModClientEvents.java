@@ -85,5 +85,5 @@ public class ModClientEvents {
     private static final ResourceLocation BURST_BOLT_TEXTURE =
             new ResourceLocation(TwilightDusk.MODID, "textures/entity/burst_bolt.png");
     private static final ResourceLocation WILDMANCER_BOLT_TEXTURE =
-            new ResourceLocation(TwilightDusk.MODID, "textures/entity/wildmancer_bolt.png");
+            new ResourceLocation(TwilightDusk.MODID, "textures/entity/deglus/wildmancer_bolt.png");
 }

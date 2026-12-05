@@ -13,12 +13,21 @@ public class DeglusRenderer extends MobRenderer<Deglus, DeglusModel> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             new ResourceLocation(TwilightDusk.MODID, "deglus"), "main");
     private static final ResourceLocation TEXTURE = new ResourceLocation(
-            TwilightDusk.MODID, "textures/entity/deglus.png");
+            TwilightDusk.MODID, "textures/entity/deglus/deglus.png");
     private static final ResourceLocation MARBLE_TEXTURE = new ResourceLocation(
-            TwilightDusk.MODID, "textures/entity/marble.png");
+            TwilightDusk.MODID, "textures/entity/deglus/marble.png");
+    private static final ResourceLocation GLOW_TEXTURE = new ResourceLocation(
+            TwilightDusk.MODID, "textures/entity/deglus/deglus_glow.png");
 
     public DeglusRenderer(EntityRendererProvider.Context context) {
         super(context, new DeglusModel(context.bakeLayer(LAYER)), 0.6F);
+        this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this,
+                net.minecraft.client.renderer.RenderType::eyes) {
+            @Override
+            public ResourceLocation getTextureLocation(Deglus entity) {
+                return GLOW_TEXTURE;
+            }
+        });
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
     }
 

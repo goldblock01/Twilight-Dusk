@@ -186,6 +186,14 @@ public class Deglus extends Monster {
         return this.isCasting() || this.isSummoning() || this.entityData.get(SPELL_TICKS) > 0;
     }
 
+    public boolean isIdleOrNoAnimation() {
+        return !this.isBusy() && this.entityData.get(MELEE_TICKS) <= 0;
+    }
+
+    public float getAttackSpeed() {
+        return 1.0F;
+    }
+
     public int summonCap() {
         return this.isPhaseTwo() ? 8 : 12;
     }
