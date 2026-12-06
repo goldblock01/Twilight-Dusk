@@ -1,0 +1,17 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "twilight_dusk:item/phantom_knight_spear"
+  },
+  "base": {
+    "parent": "twilight_dusk:item/phantom_knight_spear_inventory"
+  },
+  "perspectives": {
+    "firstperson_righthand": { "parent": "twilight_dusk:item/phantom_knight_spear_in_hand_vertical" },
+    "firstperson_lefthand": { "parent": "twilight_dusk:item/phantom_knight_spear_in_hand_vertical" },
+    "thirdperson_righthand": { "parent": "twilight_dusk:item/phantom_knight_spear_in_hand_vertical" },
+    "thirdperson_lefthand": { "parent": "twilight_dusk:item/phantom_knight_spear_in_hand_vertical" },
+    "head": { "parent": "twilight_dusk:item/phantom_knight_spear_in_hand_vertical" }
+  }
+}

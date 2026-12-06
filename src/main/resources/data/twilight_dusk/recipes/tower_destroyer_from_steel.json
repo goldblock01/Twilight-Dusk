@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA ",
+    "AB ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "twilight_dusk:refined_steel"
+    },
+    "B": {
+      "item": "twilight_dusk:forged_steel"
+    }
+  },
+  "result": {
+    "item": "twilight_dusk:tower_destroyer",
+    "count": 1
+  }
+}

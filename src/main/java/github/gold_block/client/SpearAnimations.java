@@ -3,23 +3,19 @@ package github.gold_block.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import github.gold_block.item.KnightSpearItem;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
 public final class SpearAnimations {
-
     public static final int HIT_FEEDBACK_TICKS = 10;
-
     private static final float DEG_TO_RAD = (float) (Math.PI / 180.0);
-    private static final float RAD_TO_DEG = 180.0F / (float) Math.PI;
-
+    private static final float RAD_TO_DEG = 180.0F / (float)Math.PI;
     private static final Map<UUID, Integer> LAST_KINETIC_HIT = new HashMap<>();
 
     private SpearAnimations() {
@@ -120,39 +116,46 @@ public final class SpearAnimations {
                 0.0F, 0.0F, 0.125F);
     }
 
-    public static void thirdPersonHandUse(ModelPart arm, ModelPart head, boolean rightArm, InteractionHand armHand,
-                                          KnightSpearItem.ChargeProfile profile, float ticksUsingItem,
-                                          boolean usingItem, InteractionHand useItemHand,
-                                          boolean fallFlying, float swimAmount) {
+    public static void thirdPersonHandUse(
+        ModelPart arm,
+        ModelPart head,
+        boolean rightArm,
+        InteractionHand armHand,
+        KnightSpearItem.ChargeProfile profile,
+        float ticksUsingItem,
+        boolean usingItem,
+        InteractionHand useItemHand,
+        boolean fallFlying,
+        float swimAmount
+    ) {
         int sign = rightArm ? 1 : -1;
-        float headYRot = DEG_TO_RAD * Mth.clamp(RAD_TO_DEG * head.yRot, -180.0F, 180.0F);
-        float headXRot = DEG_TO_RAD * Mth.clamp(RAD_TO_DEG * head.xRot, -180.0F, 180.0F);
-        arm.yRot = -0.1F * sign + headYRot;
-        arm.xRot = (float) (-Math.PI / 2) + headXRot + 0.8F;
+        arm.xRot = arm.xRot * 0.5F - (float) (Math.PI / 10);
+        arm.yRot = 0.0F;
         if (fallFlying || swimAmount > 0.0F) {
             arm.xRot -= 0.9599311F;
         }
-        arm.yRot = DEG_TO_RAD * Mth.clamp(RAD_TO_DEG * arm.yRot, -60.0F, 60.0F);
-        arm.xRot = DEG_TO_RAD * Mth.clamp(RAD_TO_DEG * arm.xRot, -120.0F, 30.0F);
 
-        if (ticksUsingItem <= 0.0F) {
-            return;
+        arm.yRot = (float) (Math.PI / 180.0) * Mth.clamp((180.0F / (float)Math.PI) * arm.yRot, -60.0F, 60.0F);
+        arm.xRot = (float) (Math.PI / 180.0) * Mth.clamp((180.0F / (float)Math.PI) * arm.xRot, -120.0F, 30.0F);
+        if (!(ticksUsingItem <= 0.0F)) {
+            if (!usingItem || useItemHand == armHand) {
+                if (profile != null) {
+                    SpearAnimations.Params params = SpearAnimations.Params.of(profile, ticksUsingItem);
+                    arm.yRot = arm.yRot + -sign * params.swayScaleFast() * (float) (Math.PI / 180.0) * params.swayIntensity();
+                    arm.zRot = arm.zRot + -sign * params.swayScaleSlow() * (float) (Math.PI / 180.0) * params.swayIntensity() * 0.5F;
+                    arm.xRot = arm.xRot
+                        + (float) (Math.PI / 180.0)
+                            * (
+                                -40.0F * params.raiseProgressStart()
+                                    + 30.0F * params.raiseProgressMiddle()
+                                    - 20.0F * params.raiseProgressEnd()
+                                    + 20.0F * params.lowerProgress()
+                                    + 10.0F * params.raiseBackProgress()
+                                    + 0.6F * params.swayScaleSlow() * params.swayIntensity()
+                            );
+                }
+            }
         }
-        if (usingItem && useItemHand != armHand) {
-            return;
-        }
-        if (profile == null) {
-            return;
-        }
-        Params params = Params.of(profile, ticksUsingItem);
-        arm.yRot += (float) (-sign) * params.swayScaleFast() * DEG_TO_RAD * params.swayIntensity();
-        arm.zRot += (float) (-sign) * params.swayScaleSlow() * DEG_TO_RAD * params.swayIntensity() * 0.5F;
-        arm.xRot += DEG_TO_RAD * (-40.0F * params.raiseProgressStart()
-                + 30.0F * params.raiseProgressMiddle()
-                - 20.0F * params.raiseProgressEnd()
-                + 20.0F * params.lowerProgress()
-                + 10.0F * params.raiseBackProgress()
-                + 0.6F * params.swayScaleSlow() * params.swayIntensity());
     }
 
     public static float inQuad(float x) {
@@ -213,11 +216,18 @@ public final class SpearAnimations {
                 : (float) (Math.pow(2.0D, -20.0D * x + 10.0D) * sin / 2.0D + 1.0D);
     }
 
-    public record Params(float raiseProgress, float raiseProgressStart, float raiseProgressMiddle,
-                         float raiseProgressEnd, float swayProgress, float lowerProgress,
-                         float raiseBackProgress, float swayIntensity,
-                         float swayScaleSlow, float swayScaleFast) {
-
+    public record Params(
+        float raiseProgress,
+        float raiseProgressStart,
+        float raiseProgressMiddle,
+        float raiseProgressEnd,
+        float swayProgress,
+        float lowerProgress,
+        float raiseBackProgress,
+        float swayIntensity,
+        float swayScaleSlow,
+        float swayScaleFast
+    ) {
         public static Params of(KnightSpearItem.ChargeProfile profile, float ticksUsingItem) {
             int delay = profile.delayTicks();
             int dismountEnd = profile.dismountTicks() + delay;

@@ -66,6 +66,7 @@ public class ModCreativeTabs {
                         new EnchantmentInstance(Enchantments.UNBREAKING, 3));
                 output.accept(ModItems.WASTELAND_DESTROYER.get());
                 output.accept(ModItems.FORGED_STEEL.get());
+                output.accept(ModItems.REFINED_STEEL.get());
                 output.accept(ModItems.SUNSET_CRYSTAL.get());
                 output.accept(ModItems.THORNY_HAIRPIN.get());
                 output.accept(ModItems.CRYSTAL_FLOWER_HAIRPIN.get());

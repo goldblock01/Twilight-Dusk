@@ -1,0 +1,30 @@
+{
+  "type": "twilightdelight:scepter_duplicate",
+  "category": "equipment",
+  "group": "",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "S": {
+      "item": "twilight_dusk:burst_scepter"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    },
+    "W": {
+      "item": "twilightdelight:witchcraft_bone"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "TST",
+    "PWP"
+  ],
+  "result": {
+    "item": "twilight_dusk:burst_scepter"
+  }
+}

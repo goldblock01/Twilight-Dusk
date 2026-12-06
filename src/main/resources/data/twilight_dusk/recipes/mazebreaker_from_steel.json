@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    " B ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "twilight_dusk:refined_steel"
+    },
+    "B": {
+      "item": "twilight_dusk:forged_steel"
+    }
+  },
+  "result": {
+    "item": "twilightforest:mazebreaker_pickaxe",
+    "count": 1
+  }
+}

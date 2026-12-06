@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -25,6 +26,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity.MoveFunction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -33,10 +35,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -45,26 +49,34 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags.Biomes;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.registries.ForgeRegistries;
+import twilightforest.init.TFBlocks;
+import twilightforest.init.TFItems;
 import twilightforest.world.registration.TFGenerationSettings;
 
 public class TowerSpirit extends Animal {
-    private static final TagKey<Block> AVOIDS =
-            TagKey.create(Registries.BLOCK,
-                    new ResourceLocation("twilight_dusk", "tower_spirit_avoids"));
+    private static final TagKey<Block> AVOIDS = TagKey.create(Registries.BLOCK, new ResourceLocation("twilight_dusk", "tower_spirit_avoids"));
+    private static final TagKey<Item> HARNESSES = TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "harnesses"));
     private int stillTimeout;
     private boolean ascending;
     private boolean tickingAge;
+    private static final EntityDataAccessor<Boolean> DATA_STILL = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.BOOLEAN);
 
     public TowerSpirit(EntityType<? extends TowerSpirit> type, Level level) {
         super(type, level);
@@ -72,10 +84,12 @@ public class TowerSpirit extends Animal {
         this.setNoGravity(true);
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, 30.0)
-                .add(Attributes.FOLLOW_RANGE, 64.0).add(Attributes.FLYING_SPEED, 0.05)
-                .add(Attributes.MOVEMENT_SPEED, 0.05);
+    public static Builder createAttributes() {
+        return createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30.0)
+            .add(Attributes.FOLLOW_RANGE, 64.0)
+            .add(Attributes.FLYING_SPEED, 0.1)
+            .add(Attributes.MOVEMENT_SPEED, 0.1);
     }
 
     @Override
@@ -103,44 +117,56 @@ public class TowerSpirit extends Animal {
         this.goalSelector.addGoal(5, new WanderGoal());
     }
 
-    private static final EntityDataAccessor<Boolean> DATA_STILL =
-            SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.BOOLEAN);
     @Override protected void defineSynchedData() {
         super.defineSynchedData(); entityData.define(DATA_STILL, false);
     }
+
     @Override public AgeableMob getBreedOffspring(ServerLevel level,
             AgeableMob partner) { return ModEntities.TOWER_SPIRIT.get().create(level); }
+
     @Override public boolean canFallInLove() { return false; }
+
     @Override public boolean isFood(ItemStack stack) {
         return false;
     }
+
     @Override public boolean canBreatheUnderwater() { return isBaby() || super.canBreatheUnderwater(); }
+
     @Override public EntityDimensions getDimensions(Pose pose) {
         return EntityDimensions.scalable(isBaby() ? 0.95F : 4.0F, isBaby() ? 0.95F : 5.0F);
     }
+
     @Override protected float getStandingEyeHeight(Pose pose,
             EntityDimensions dimensions) { return dimensions.height * 0.65F; }
+
     @Override protected Component getTypeName() {
         return Component.translatable(isBaby()
                 ? "entity.twilight_dusk.tower_ghastling" : "entity.twilight_dusk.tower_spirit");
     }
+
     @Override protected PathNavigation createNavigation(Level level) {
         var navigation = new FlyingPathNavigation(this, level);
         navigation.setCanOpenDoors(false); navigation.setCanFloat(true); navigation.setCanPassDoors(true);
         return navigation;
     }
+
     @Override protected void ageBoundaryReached() {
         super.ageBoundaryReached();
         this.moveControl = isBaby() ? new BabyMoveControl() : new SpiritMoveControl();
         refreshDimensions();
     }
+
     @Override public void setAge(int age) {
         if (tickingAge && getAge() < 0) return;
         super.setAge(age);
     }
+
     @Override public void ageUp(int seconds, boolean forced) { }
-    public boolean hasHarness() { return getItemBySlot(EquipmentSlot.CHEST).getItem()
-            instanceof SpiritHarnessItem; }
+
+    public boolean hasHarness() {
+        return this.getItemBySlot(EquipmentSlot.CHEST).is(HARNESSES);
+    }
+
     private float harnessSpeedScale() {
         ItemStack harness = getItemBySlot(EquipmentSlot.CHEST);
         if (!(harness.getItem() instanceof SpiritHarnessItem)) return 1.0F;
@@ -154,58 +180,83 @@ public class TowerSpirit extends Animal {
         }
         return 1.0F;
     }
-    public String getHarnessTexture() {
-        return hasHarness() ? ((SpiritHarnessItem)
-                getItemBySlot(EquipmentSlot.CHEST).getItem()).texture() : "";
+
+    public ResourceLocation getHarnessTexture() {
+        ItemStack harness = this.getItemBySlot(EquipmentSlot.CHEST);
+        if (!this.hasHarness()) {
+            return null;
+        } else if (harness.getItem() instanceof SpiritHarnessItem spiritHarness) {
+            return new ResourceLocation("twilight_dusk", "textures/entity/harness/" + spiritHarness.texture() + "_harness.png");
+        } else {
+            ResourceLocation id = ForgeRegistries.ITEMS.getKey(harness.getItem());
+            return id == null ? null : new ResourceLocation("minecraft", "textures/entity/ghast/harness/" + id.getPath() + ".png");
+        }
     }
-    @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        var stack = player.getItemInHand(hand);
-        if (isBaby() && stack.is(twilightforest.init.TFBlocks.CARMINITE_BLOCK.get().asItem())) {
-            if (level() instanceof ServerLevel server) {
-                setAge(0);
-                if (!player.getAbilities().instabuild) stack.shrink(1);
-                server.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
-                        getX(), getY() + getBbHeight() / 2, getZ(), 15, 0.5, 0.5, 0.5, 0.02);
+
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (this.isBaby() && stack.is(((Block)TFBlocks.CARMINITE_BLOCK.get()).asItem())) {
+            if (this.level() instanceof ServerLevel server) {
+                this.setAge(0);
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+
+                server.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() / 2.0F, this.getZ(), 15, 0.5, 0.5, 0.5, 0.02);
             }
-            return InteractionResult.sidedSuccess(level().isClientSide);
-        }
-        if (!isBaby() && stack.getItem() instanceof SpiritHarnessItem && !hasHarness()) {
-            if (!level().isClientSide) {
-                setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
-                setDropChance(EquipmentSlot.CHEST, 2.0F);
-                if (!player.getAbilities().instabuild) stack.shrink(1);
-                playSound(ModSounds.SPIRIT_HARNESS_EQUIP.get(), 1, 1);
+
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        } else if (!this.isBaby() && stack.is(HARNESSES) && !this.hasHarness()) {
+            if (!this.level().isClientSide) {
+                this.setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
+                this.setDropChance(EquipmentSlot.CHEST, 2.0F);
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+
+                this.playSound((SoundEvent)ModSounds.SPIRIT_HARNESS_EQUIP.get(), 1.0F, 1.0F);
             }
-            return InteractionResult.sidedSuccess(level().isClientSide);
-        }
-        if (!isBaby() && hasHarness() && stack.is(Items.SHEARS)) {
-            if (isVehicle()) return InteractionResult.PASS;
-            if (!level().isClientSide) {
-                spawnAtLocation(getItemBySlot(EquipmentSlot.CHEST));
-                setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
-                stack.hurtAndBreak(1, player, owner -> owner.broadcastBreakEvent(hand));
-                playSound(ModSounds.SPIRIT_HARNESS_UNEQUIP.get(), 1, 1);
+
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        } else if (!this.isBaby() && this.hasHarness() && stack.is(Items.SHEARS)) {
+            if (this.isVehicle()) {
+                return InteractionResult.PASS;
+            } else {
+                if (!this.level().isClientSide) {
+                    this.spawnAtLocation(this.getItemBySlot(EquipmentSlot.CHEST));
+                    this.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+                    stack.hurtAndBreak(1, player, owner -> owner.broadcastBreakEvent(hand));
+                    this.playSound((SoundEvent)ModSounds.SPIRIT_HARNESS_UNEQUIP.get(), 1.0F, 1.0F);
+                }
+
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
-            return InteractionResult.sidedSuccess(level().isClientSide);
+        } else if (!this.isBaby() && this.hasHarness() && !player.isSecondaryUseActive() && this.canAddPassenger(player)) {
+            if (!this.level().isClientSide) {
+                player.startRiding(this);
+            }
+
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        } else {
+            return super.mobInteract(player, hand);
         }
-        if (!isBaby() && hasHarness() && !player.isSecondaryUseActive() && canAddPassenger(player)) {
-            if (!level().isClientSide) player.startRiding(this);
-            return InteractionResult.sidedSuccess(level().isClientSide);
-        }
-        return super.mobInteract(player, hand);
     }
+
     @Override protected boolean canAddPassenger(Entity passenger) {
         return !isBaby() && hasHarness() && passenger instanceof Player && getPassengers().size() < 4;
     }
+
     @Override public LivingEntity getControllingPassenger() {
         return hasHarness() && !isBaby() && !staysStill() && getFirstPassenger() instanceof Player player ? player : null;
     }
+
     @Override protected void addPassenger(Entity passenger) {
         boolean first = !isVehicle(); super.addPassenger(passenger);
         stillTimeout = 0;
         entityData.set(DATA_STILL, false);
         if (!level().isClientSide && first) playSound(ModSounds.SPIRIT_GOGGLES_DOWN.get(), 1, 1);
     }
+
     @Override protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         stillTimeout = 10;
@@ -226,23 +277,29 @@ public class TowerSpirit extends Animal {
         super.onSyncedDataUpdated(key);
         if (DATA_STILL.equals(key) && staysStill()) stopHoverMotion();
     }
-    @Override protected void positionRider(Entity passenger,
-            Entity.MoveFunction move) {
-        int seat = getPassengers().indexOf(passenger);
-        if (seat < 0) return;
-        double[][] offsets = {{0, 1.7}, {-1.7, 0}, {0, -1.7}, {1.7, 0}};
-        Vec3 offset = new Vec3(seat < offsets.length ? offsets[seat][0] : 0, 4.0,
-                seat < offsets.length ? offsets[seat][1] : 0).yRot(-getYRot() * Mth.DEG_TO_RAD);
-        move.accept(passenger, getX() + offset.x, getY() + offset.y + passenger.getMyRidingOffset(), getZ() + offset.z);
+
+    protected void positionRider(Entity passenger, MoveFunction move) {
+        int seat = this.getPassengers().indexOf(passenger);
+        if (seat >= 0) {
+            double[][] offsets = new double[][]{{0.0, 1.7}, {-1.7, 0.0}, {0.0, -1.7}, {1.7, 0.0}};
+            Vec3 offset = new Vec3(seat < offsets.length ? offsets[seat][0] : 0.0, 4.0, seat < offsets.length ? offsets[seat][1] : 0.0)
+                .yRot(-this.getYRot() * (float) (Math.PI / 180.0));
+            move.accept(passenger, this.getX() + offset.x, this.getY() + offset.y + passenger.getMyRidingOffset(), this.getZ() + offset.z);
+        }
     }
+
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         return new Vec3(getX(), getY() + getBbHeight() + 0.05, getZ());
     }
+
     @Override public boolean canBeCollidedWith() { return !isBaby() && isAlive(); }
+
     @Override public boolean canCollideWith(Entity other) {
         return !isBaby() && other instanceof Player && !isPassengerOfSameVehicle(other);
     }
+
     public void setAscending(boolean ascending) { this.ascending = ascending; }
+
     @Override protected Vec3 getRiddenInput(Player player, Vec3 input) {
         float forward = player.zza;
         float pitch = player.getXRot() * Mth.DEG_TO_RAD;
@@ -251,7 +308,9 @@ public class TowerSpirit extends Animal {
         return new Vec3(player.xxa, vertical, Math.cos(pitch) * multiplier)
                 .scale(3.9F * getAttributeValue(Attributes.MOVEMENT_SPEED));
     }
+
     @Override protected float getRiddenSpeed(Player player) { return (float) getAttributeValue(Attributes.FLYING_SPEED) * 5 / 3; }
+
     @Override protected void tickRidden(Player player, Vec3 input) {
         float yaw = getYRot() + Mth.wrapDegrees(player.getYRot() - getYRot()) * 0.08F;
         setRot(yaw, player.getXRot() * 0.5F); yBodyRot = yaw; yHeadRot = yaw;
@@ -315,14 +374,23 @@ public class TowerSpirit extends Animal {
     }
 
     @Override protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) { }
+
     @Override public boolean onClimbable() { return false; }
+
     @Override protected SoundEvent getAmbientSound() { return isBaby() ? ModSounds.GHASTLING_AMBIENT.get() : ModSounds.TOWER_SPIRIT_AMBIENT.get(); }
+
     @Override protected SoundEvent getHurtSound(DamageSource source) { return isBaby() ? ModSounds.GHASTLING_HURT.get() : ModSounds.TOWER_SPIRIT_HURT.get(); }
+
     @Override protected SoundEvent getDeathSound() { return isBaby() ? ModSounds.GHASTLING_DEATH.get() : ModSounds.TOWER_SPIRIT_DEATH.get(); }
+
     @Override public SoundSource getSoundSource() { return SoundSource.NEUTRAL; }
+
     @Override public float getVoicePitch() { return 1.0F; }
+
     @Override protected boolean shouldStayCloseToLeashHolder() { return false; }
+
     @Override public boolean removeWhenFarAway(double distance) { return false; }
+
     @Override public int getMaxSpawnClusterSize() { return 1; }
 
     @Override
@@ -342,13 +410,22 @@ public class TowerSpirit extends Animal {
         this.moveControl = isBaby() ? new BabyMoveControl() : new SpiritMoveControl();
     }
 
+    private boolean isTemptingFood(ItemStack stack) {
+        return stack.is(Items.SNOWBALL) || stack.is(twilightforest.init.TFItems.CARMINITE.get())
+                || stack.is(twilightforest.init.TFBlocks.CARMINITE_BLOCK.get().asItem());
+    }
+
+    public double getPassengerCameraDistance() { return Math.max(8.0, getBbWidth() * 2.0); }
+
     private class BabyFollowGoal extends Goal {
         private final boolean adult;
         private LivingEntity target;
+
         BabyFollowGoal(boolean adult) {
             this.adult = adult;
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
+
         @Override public boolean canUse() {
             if (!isBaby() || isLeashed() || isPassenger()) return false;
             var box = getBoundingBox().inflate(16);
@@ -363,16 +440,19 @@ public class TowerSpirit extends Animal {
                             .stream().min(Comparator.comparingDouble(TowerSpirit.this::distanceToSqr)).orElse(null);
             return target != null && distanceToSqr(target) > 9;
         }
+
         @Override public boolean canContinueToUse() {
             return isBaby() && !isLeashed() && !isPassenger() && target != null && target.isAlive()
                     && (!(target instanceof Player player) || !player.isSpectator())
                     && distanceToSqr(target) > 9 && distanceToSqr(target) <= 256
                     && getSensing().hasLineOfSight(target);
         }
+
         @Override public void tick() {
             getLookControl().setLookAt(target, 10, 40);
             getNavigation().moveTo(target, 1.1);
         }
+
         @Override public void stop() {
             target = null;
             getNavigation().stop();
@@ -381,6 +461,7 @@ public class TowerSpirit extends Animal {
 
     private class BabyMoveControl extends MoveControl {
         BabyMoveControl() { super(TowerSpirit.this); }
+
         @Override public void tick() {
             setXxa(0); setYya(0); setZza(0);
             if (operation != Operation.MOVE_TO || isPassenger()) {
@@ -402,22 +483,18 @@ public class TowerSpirit extends Animal {
         }
     }
 
-    private boolean isTemptingFood(ItemStack stack) {
-        return stack.is(Items.SNOWBALL) || stack.is(twilightforest.init.TFItems.CARMINITE.get())
-                || stack.is(twilightforest.init.TFBlocks.CARMINITE_BLOCK.get().asItem());
-    }
-
-    public double getPassengerCameraDistance() { return Math.max(8.0, getBbWidth() * 2.0); }
-
     private class SnowballTemptGoal extends Goal {
         private Player player;
+
         SnowballTemptGoal() { this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+
         private boolean holdsSnowball(Player p) {
             return p.isAlive() && !p.isSpectator() && (isTemptingFood(p.getMainHandItem())
                     || isTemptingFood(p.getOffhandItem()) || !hasHarness()
                     && (p.getMainHandItem().getItem() instanceof SpiritHarnessItem
                     || p.getOffhandItem().getItem() instanceof SpiritHarnessItem));
         }
+
         @Override public boolean canUse() {
             if (isBaby() || isVehicle() || staysStill()) return false;
             this.player = level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(16), this::holdsSnowball)
@@ -425,10 +502,12 @@ public class TowerSpirit extends Animal {
                     .min(Comparator.comparingDouble(p -> distanceToSqr(p))).orElse(null);
             return this.player != null;
         }
+
         @Override public boolean canContinueToUse() {
             return !isBaby() && !isVehicle() && !staysStill() && this.player != null && this.player.isAlive()
                     && this.holdsSnowball(this.player) && distanceToSqr(this.player) <= 256;
         }
+
         @Override public void tick() {
             getLookControl().setLookAt(this.player, 10, 40);
             if (distanceToSqr(this.player) > 49) {
@@ -438,11 +517,50 @@ public class TowerSpirit extends Animal {
                 moveControl.setWantedPosition(getX(), getY(), getZ(), 1);
             }
         }
+
         @Override public void stop() { this.player = null; }
+    }
+
+    private class SpiritMoveControl extends MoveControl {
+        private int floatDuration;
+
+        SpiritMoveControl() { super(TowerSpirit.this); }
+
+        @Override public void tick() {
+            if (isVehicle() || staysStill()) { this.operation = Operation.WAIT; setDeltaMovement(Vec3.ZERO); return; }
+            if (this.operation != Operation.MOVE_TO || this.floatDuration-- > 0) return;
+            this.floatDuration += random.nextInt(5) + 2;
+            Vec3 delta = new Vec3(this.wantedX - getX(), this.wantedY - getY(), this.wantedZ - getZ());
+            if (delta.lengthSqr() < 1) { this.operation = Operation.WAIT; return; }
+            if (delta.lengthSqr() > 4096) { this.operation = Operation.WAIT; return; }
+            Vec3 step = delta.normalize();
+            AABB box = getBoundingBox();
+            for (int i = 1; i <= Mth.ceil(delta.length()); i++) {
+                AABB next = box.move(step.scale(i));
+                if (!level().hasChunksAt(BlockPos.containing(next.minX, next.minY, next.minZ),
+                        BlockPos.containing(next.maxX, next.maxY, next.maxZ))) {
+                    this.operation = Operation.WAIT; return;
+                }
+                if (!level().noCollision(TowerSpirit.this, next)) { this.operation = Operation.WAIT; return; }
+                for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(next.minX, next.minY, next.minZ),
+                        BlockPos.containing(next.maxX, next.maxY, next.maxZ))) {
+                    var state = level().getBlockState(pos);
+                    if (!state.getFluidState().isEmpty() || state.is(AVOIDS)) {
+                        this.operation = Operation.WAIT; return;
+                    }
+                }
+            }
+            setDeltaMovement(getDeltaMovement().add(step.scale(getAttributeValue(Attributes.FLYING_SPEED) * 5 / 3 * harnessSpeedScale())));
+            float yaw = -(float) Mth.atan2(delta.x, delta.z) * Mth.RAD_TO_DEG;
+            setYRot(yaw);
+            yBodyRot = yaw;
+            yHeadRot = yaw;
+        }
     }
 
     private class WanderGoal extends Goal {
         WanderGoal() { this.setFlags(EnumSet.of(Flag.MOVE)); }
+
         @Override public boolean canUse() {
             if (isBaby() || isVehicle() || staysStill()) return false;
             if (!moveControl.hasWanted()) return true;
@@ -450,7 +568,9 @@ public class TowerSpirit extends Animal {
                     .distanceToSqr(position());
             return distance < 1 || distance > 3600;
         }
+
         @Override public boolean canContinueToUse() { return false; }
+
         @Override public void start() {
             Vec3 target = position();
             for (int i = 0; i < 64; i++) {
@@ -481,41 +601,6 @@ public class TowerSpirit extends Animal {
                 target = new Vec3(target.x, getY() - Math.abs(getY() - target.y), target.z);
             }
             moveControl.setWantedPosition(target.x, target.y, target.z, 1);
-        }
-    }
-
-    private class SpiritMoveControl extends MoveControl {
-        private int floatDuration;
-        SpiritMoveControl() { super(TowerSpirit.this); }
-        @Override public void tick() {
-            if (isVehicle() || staysStill()) { this.operation = Operation.WAIT; setDeltaMovement(Vec3.ZERO); return; }
-            if (this.operation != Operation.MOVE_TO || this.floatDuration-- > 0) return;
-            this.floatDuration += random.nextInt(5) + 2;
-            Vec3 delta = new Vec3(this.wantedX - getX(), this.wantedY - getY(), this.wantedZ - getZ());
-            if (delta.lengthSqr() < 1) { this.operation = Operation.WAIT; return; }
-            if (delta.lengthSqr() > 4096) { this.operation = Operation.WAIT; return; }
-            Vec3 step = delta.normalize();
-            AABB box = getBoundingBox();
-            for (int i = 1; i <= Mth.ceil(delta.length()); i++) {
-                AABB next = box.move(step.scale(i));
-                if (!level().hasChunksAt(BlockPos.containing(next.minX, next.minY, next.minZ),
-                        BlockPos.containing(next.maxX, next.maxY, next.maxZ))) {
-                    this.operation = Operation.WAIT; return;
-                }
-                if (!level().noCollision(TowerSpirit.this, next)) { this.operation = Operation.WAIT; return; }
-                for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(next.minX, next.minY, next.minZ),
-                        BlockPos.containing(next.maxX, next.maxY, next.maxZ))) {
-                    var state = level().getBlockState(pos);
-                    if (!state.getFluidState().isEmpty() || state.is(AVOIDS)) {
-                        this.operation = Operation.WAIT; return;
-                    }
-                }
-            }
-            setDeltaMovement(getDeltaMovement().add(step.scale(getAttributeValue(Attributes.FLYING_SPEED) * 5 / 3 * harnessSpeedScale())));
-            float yaw = -(float) Mth.atan2(delta.x, delta.z) * Mth.RAD_TO_DEG;
-            setYRot(yaw);
-            yBodyRot = yaw;
-            yHeadRot = yaw;
         }
     }
 }

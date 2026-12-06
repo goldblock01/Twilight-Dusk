@@ -1,0 +1,7 @@
+{
+  "parent": "twilight_dusk:item/spear_in_hand_vertical",
+  "textures": {
+    "layer0": "twilight_dusk:item/phantom_knight_spear_handheld_vertical",
+    "particle": "twilight_dusk:item/phantom_knight_spear"
+  }
+}

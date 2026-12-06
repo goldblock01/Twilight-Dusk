@@ -7,9 +7,13 @@ import github.gold_block.registry.ModEntities;
 import github.gold_block.registry.ModItems;
 import github.gold_block.registry.ModTags;
 import github.gold_block.twilightlootr.impl.BossChestHandler;
-import net.minecraft.core.registries.BuiltInRegistries;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,6 +25,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent.BossBarColor;
+import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -36,6 +42,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -45,51 +52,41 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.event.ForgeEventFactory;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TFConfig;
+import twilightforest.advancements.TFAdvancements;
+import twilightforest.entity.monster.SkeletonDruid;
 import twilightforest.init.TFEntities;
 
-import java.util.List;
-
 public class Deglus extends Monster {
-
     public static final String SUMMON_TAG = "TwilightDuskSummon";
-    private static final EntityDataAccessor<Boolean> PHASE_TWO =
-            SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> CAST_TICKS =
-            SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> SUMMON_TICKS =
-            SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> SPELL_TICKS =
-            SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> MELEE_TICKS =
-            SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
-
+    private final List<ServerPlayer> hurtBy = new ArrayList<>();
+    private static final EntityDataAccessor<Boolean> PHASE_TWO = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> CAST_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SUMMON_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SPELL_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> MELEE_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
     private static final int MELEE_WINDUP_TICKS = 5;
-    private static final double MELEE_STRIKE_REACH_SQR = 9.0D;
-
+    private static final double MELEE_STRIKE_REACH_SQR = 9.0;
     @Nullable
     private LivingEntity pendingMeleeTarget;
     private int pendingMeleeTicks;
-
-    private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(),
-            BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10);
-
+    private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossBarColor.GREEN, BossBarOverlay.NOTCHED_10);
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState summonAnimationState = new AnimationState();
     public final AnimationState spellAnimationState = new AnimationState();
     public final AnimationState meleeAnimationState = new AnimationState();
-
     public int castCooldown;
     public int summonCooldown;
 
@@ -361,11 +358,16 @@ public class Deglus extends Monster {
         return !TFConfig.COMMON_CONFIG.bossDropChests.get();
     }
 
-    @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        if (this.level() instanceof ServerLevel level && TFConfig.COMMON_CONFIG.bossDropChests.get()) {
-            BossChestHandler.placeBossChest(level, this.chestPos(level), this, cause);
+        if (this.level() instanceof ServerLevel level) {
+            for (ServerPlayer player : this.hurtBy) {
+                TFAdvancements.HURT_BOSS.trigger(player, this);
+            }
+
+            if ((Boolean)TFConfig.COMMON_CONFIG.bossDropChests.get()) {
+                BossChestHandler.placeBossChest(level, this.chestPos(level), this, cause);
+            }
         }
     }
 
@@ -377,13 +379,17 @@ public class Deglus extends Monster {
         return pos;
     }
 
-    @Override
     public boolean hurt(DamageSource source, float amount) {
         float multiplier = this.resistance(source);
         boolean hurt = super.hurt(source, amount * multiplier);
+        if (hurt && source.getEntity() instanceof ServerPlayer player && !this.hurtBy.contains(player)) {
+            this.hurtBy.add(player);
+        }
+
         if (hurt && this.isPhaseTwo() && !this.level().isClientSide() && this.random.nextFloat() < 0.2F) {
             this.teleportNearTarget();
         }
+
         return hurt;
     }
 
@@ -445,8 +451,7 @@ public class Deglus extends Monster {
         this.bossEvent.removePlayer(player);
     }
 
-    @Override
-    public void setCustomName(@Nullable net.minecraft.network.chat.Component name) {
+    public void setCustomName(@Nullable Component name) {
         super.setCustomName(name);
         this.bossEvent.setName(this.getDisplayName());
     }

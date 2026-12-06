@@ -1,0 +1,73 @@
+{
+  "parent": "twilightforest:progress_naga",
+  "criteria": {
+    "kill_deglus": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "twilight_dusk:deglus"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    },
+    "trophy": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "twilight_dusk:deglus_trophy"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "was_in_fight": {
+      "conditions": {
+        "hurt_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "twilight_dusk:deglus"
+            }
+          }
+        ]
+      },
+      "trigger": "twilightforest:hurt_boss"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.twilight_dusk.another_necromancer.desc",
+      "with": [
+        {
+          "translate": "entity.twilight_dusk.deglus"
+        }
+      ]
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "twilight_dusk:deglus_trophy"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.twilight_dusk.another_necromancer"
+    }
+  },
+  "requirements": [
+    [
+      "kill_deglus",
+      "trophy",
+      "was_in_fight"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

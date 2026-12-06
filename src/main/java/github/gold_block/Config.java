@@ -34,6 +34,13 @@ public final class Config {
                     "true        ＝ 真正换成幻影骑士矛，掉落与拾取都是该物品。")
             .define("phantom_knight_spear_upgrade", false);
 
+    public static final ForgeConfigSpec.BooleanValue SPEAR_VERTICAL_MODEL = BUILDER
+            .comment("长矛在手持 / 第三人称 / 头戴场景是否使用矛尖朝上的竖直模型。",
+                    "false（默认）＝ 使用原本的倾斜贴图与变换；",
+                    "true        ＝ 使用矛尖朝上的竖直贴图与变换。",
+                    "物品栏图标不受影响；改动需要重新启动游戏才会重新烘焙模型。")
+            .define("spear_vertical_model", false);
+
     public static final ForgeConfigSpec.BooleanValue SCEPTER_RETEXTURE = BUILDER
             .define("scepter_retexture", true);
 
@@ -69,7 +76,7 @@ public final class Config {
     private static final List<ForgeConfigSpec.ConfigValue<?>> OPTIONS =
             List.of(TWILIGHT_LOOTR_ENABLED, FIX_WEATHER_COMMAND, PHANTOM_KNIGHT_TOOLS, SCEPTER_RETEXTURE,
                     SCEPTER_3D_GUI, SCEPTER_3D_WORLD, PHANTOM_KNIGHT_SPEAR_RETEXTURE, PHANTOM_KNIGHT_SPEAR_UPGRADE,
-                    DEGLUS_MAX_HEALTH, DEGLUS_ATTACK_DAMAGE, DEGLUS_SPELL_DAMAGE);
+                    SPEAR_VERTICAL_MODEL, DEGLUS_MAX_HEALTH, DEGLUS_ATTACK_DAMAGE, DEGLUS_SPELL_DAMAGE);
 
     private static final Path FILE =
             FMLPaths.CONFIGDIR.get().resolve(TwilightDusk.MODID + "-common.toml");
@@ -97,6 +104,10 @@ public final class Config {
 
     public static boolean phantomKnightSpearUpgrade() {
         return read(PHANTOM_KNIGHT_SPEAR_UPGRADE);
+    }
+
+    public static boolean spearVerticalModel() {
+        return read(SPEAR_VERTICAL_MODEL);
     }
 
     public static boolean scepterRetexture() {

@@ -1,5 +1,6 @@
 package github.gold_block.item;
 
+import github.gold_block.compat.VanillaBackportCompat;
 import github.gold_block.registry.ModSounds;
 import github.gold_block.util.Tooltips;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
@@ -148,6 +149,10 @@ public class KnightSpearItem extends SwordItem {
             hit |= this.stab(player, target, damage, true, true, false);
         }
         player.resetAttackStrengthTicker();
+        if (player.level() instanceof ServerLevel serverLevel) {
+            VanillaBackportCompat.doPostPiercingAttack(serverLevel, player);
+        }
+
         if (hit) {
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                     ModSounds.SPEAR_HIT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);

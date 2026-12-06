@@ -3,6 +3,7 @@ package github.gold_block.registry;
 import github.gold_block.TwilightDusk;
 import github.gold_block.item.BurstScepterItem;
 import github.gold_block.item.DeglusTrophyItem;
+import github.gold_block.item.DriedTowerSpiritItem;
 import github.gold_block.item.FieryAxeItem;
 import github.gold_block.item.FieryScytheItem;
 import github.gold_block.item.FieryShovelItem;
@@ -104,7 +105,7 @@ public class ModItems {
     public static final RegistryObject<Item> NAGA_SCALE_HARNESS = ITEMS.register("naga_scale_harness",
             () -> new SpiritHarnessItem("naga_scale", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DRIED_TOWER_SPIRIT = ITEMS.register("dried_tower_spirit",
-            () -> new BlockItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties()));
+            () -> new DriedTowerSpiritItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> STRONGHOLD_SLIME_SPAWN_EGG =
             ITEMS.register("stronghold_slime_spawn_egg", () -> new ForgeSpawnEggItem(
@@ -222,8 +223,11 @@ public class ModItems {
     public static final RegistryObject<Item> WASTELAND_DESTROYER = ITEMS.register("wasteland_destroyer",
             () -> new WastelandDestroyerItem(new Item.Properties().durability(1080).rarity(RARITY)));
 
-    public static final RegistryObject<Item> FORGED_STEEL = ITEMS.register("forged_steel",
+    public static final RegistryObject<Item> REFINED_STEEL = ITEMS.register("refined_steel",
             () -> new Item(new Item.Properties().rarity(RARITY)));
+
+    public static final RegistryObject<Item> FORGED_STEEL = ITEMS.register("forged_steel",
+            () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> SUNSET_CRYSTAL = ITEMS.register("sunset_crystal",
             () -> new Item(new Item.Properties().rarity(RARITY)));

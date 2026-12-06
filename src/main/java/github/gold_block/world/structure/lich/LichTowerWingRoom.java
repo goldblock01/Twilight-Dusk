@@ -66,7 +66,7 @@ public final class LichTowerWingRoom extends LichJigsawPiece implements PieceBea
 	public LichTowerWingRoom(StructurePieceSerializationContext ctx, CompoundTag compoundTag) {
 		super(LichPieceTypes.LICH_WING_ROOM.get(), compoundTag, ctx, readSettings(compoundTag));
 
-		LichTowerUtil.addDefaultProcessors(this.placeSettings.addProcessor(LichTowerUtil.getRoomSpawnerProcessor()));
+		LichTowerUtil.addDefaultProcessors(this.placeSettings);
 
 		this.roomSize = compoundTag.getInt("room_size");
 		this.generateGround = compoundTag.getBoolean("gen_ground");
@@ -79,7 +79,7 @@ public final class LichTowerWingRoom extends LichJigsawPiece implements PieceBea
 	public LichTowerWingRoom(StructureTemplateManager structureManager, int genDepth, JigsawPlaceContext jigsawContext, ResourceLocation roomId, int roomSize, boolean generateGround, boolean canGenerateLadder, RandomSource random) {
 		super(LichPieceTypes.LICH_WING_ROOM.get(), genDepth, structureManager, roomId, jigsawContext);
 
-		LichTowerUtil.addDefaultProcessors(this.placeSettings.addProcessor(LichTowerUtil.getRoomSpawnerProcessor()));
+		LichTowerUtil.addDefaultProcessors(this.placeSettings);
 
 		this.roomSize = roomSize;
 		this.generateGround = generateGround;
@@ -579,7 +579,14 @@ public final class LichTowerWingRoom extends LichJigsawPiece implements PieceBea
 	}
 
 	private void putSinisterSpawner(BlockPos pos, WorldGenLevel level, RandomSource random, String[] parameters) {
-		this.putSpawner(pos, level, random, parameters);
+		level.setBlock(pos, ModBlocks.SINISTER_SPAWNER.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+		this.configureBaseSpawner(pos, level, random, parameters);
+		if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner
+				&& parameters.length >= 3 && StringUtils.isNumeric(parameters[2])) {
+			CompoundTag spawnerTag = spawner.getSpawner().save(new CompoundTag());
+			spawnerTag.putShort("SpawnRange", (short) Mth.clamp(Integer.parseInt(parameters[2]), 1, 16));
+			spawner.getSpawner().load(null, pos, spawnerTag);
+		}
 	}
 
 	private void configureBaseSpawner(BlockPos pos, WorldGenLevel level, RandomSource random, String[] parameters) {

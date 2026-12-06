@@ -35,12 +35,12 @@ public class WastelandDestroyerItem extends ShearsItem {
 
     public static boolean needsForcedDrop(BlockState state) {
         return state.is(TFBlocks.BROWN_THORNS.get()) || state.is(TFBlocks.GREEN_THORNS.get())
-                || state.is(TFBlocks.BURNT_THORNS.get());
+                || state.is(TFBlocks.BURNT_THORNS.get()) || isHedge(state);
     }
 
     @Override
     public boolean isCorrectToolForDrops(BlockState state) {
-        return super.isCorrectToolForDrops(state) || isThorns(state);
+        return super.isCorrectToolForDrops(state) || isThorns(state) || isHedge(state);
     }
 
     @Override
