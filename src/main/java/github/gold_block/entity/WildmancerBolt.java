@@ -5,6 +5,7 @@ import github.gold_block.registry.ModEffects;
 import github.gold_block.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,6 +22,9 @@ import twilightforest.entity.projectile.TFThrowable;
 public class WildmancerBolt extends TFThrowable {
 
     private static final int EFFECT_TICKS = 100;
+    private static final int MAX_LIFETIME_TICKS = 100;
+
+    private boolean loadedFromSave;
 
     public WildmancerBolt(EntityType<? extends WildmancerBolt> type, Level level) {
         super(type, level);
@@ -32,10 +36,20 @@ public class WildmancerBolt extends TFThrowable {
 
     @Override
     public void tick() {
+        if (!this.level().isClientSide() && (this.loadedFromSave || this.tickCount >= MAX_LIFETIME_TICKS)) {
+            this.discard();
+            return;
+        }
         super.tick();
-        if (this.level().isClientSide()) {
+        if (this.level().isClientSide() && !this.isRemoved()) {
             this.makeTrail(ParticleTypes.HAPPY_VILLAGER, 1);
         }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.loadedFromSave = true;
     }
 
     @Override

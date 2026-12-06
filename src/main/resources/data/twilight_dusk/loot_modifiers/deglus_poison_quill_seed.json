@@ -4,14 +4,9 @@
     {
       "condition": "forge:loot_table_id",
       "loot_table_id": "twilight_dusk:entities/deglus"
-    },
-    {
-      "condition": "forge:mod_loaded",
-      "modid": "goety"
     }
   ],
   "item": "goety:poison_quill_seed",
   "count": 2,
-  "count_max": 5,
-  "looting": true
+  "count_max": 5
 }

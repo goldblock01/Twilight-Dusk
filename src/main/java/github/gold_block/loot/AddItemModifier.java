@@ -3,6 +3,7 @@ package github.gold_block.loot;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -16,18 +17,18 @@ public class AddItemModifier extends LootModifier {
 
     public static final Codec<AddItemModifier> CODEC = RecordCodecBuilder.create(instance ->
             LootModifier.codecStart(instance).and(instance.group(
-                    ForgeRegistries.ITEMS.getCodec().fieldOf("item").forGetter(AddItemModifier::item),
+                    ResourceLocation.CODEC.fieldOf("item").forGetter(AddItemModifier::item),
                     Codec.INT.optionalFieldOf("count", 1).forGetter(AddItemModifier::count),
                     Codec.INT.optionalFieldOf("count_max", 0).forGetter(AddItemModifier::countMax),
                     Codec.BOOL.optionalFieldOf("looting", false).forGetter(AddItemModifier::looting)
             )).apply(instance, AddItemModifier::new));
 
-    private final Item item;
+    private final ResourceLocation item;
     private final int count;
     private final int countMax;
     private final boolean looting;
 
-    public AddItemModifier(LootItemCondition[] conditions, Item item, int count, int countMax, boolean looting) {
+    public AddItemModifier(LootItemCondition[] conditions, ResourceLocation item, int count, int countMax, boolean looting) {
         super(conditions);
         this.item = item;
         this.count = count;
@@ -35,7 +36,7 @@ public class AddItemModifier extends LootModifier {
         this.looting = looting;
     }
 
-    public Item item() {
+    public ResourceLocation item() {
         return this.item;
     }
 
@@ -53,6 +54,10 @@ public class AddItemModifier extends LootModifier {
 
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
+        if (!ForgeRegistries.ITEMS.containsKey(this.item)) {
+            return generatedLoot;
+        }
+        Item registeredItem = ForgeRegistries.ITEMS.getValue(this.item);
         int amount = this.count;
         if (this.countMax > this.count) {
             amount += context.getRandom().nextInt(this.countMax - this.count + 1);
@@ -60,7 +65,7 @@ public class AddItemModifier extends LootModifier {
         if (this.looting) {
             amount += context.getRandom().nextInt(context.getLootingModifier() + 1);
         }
-        generatedLoot.add(new ItemStack(this.item, amount));
+        generatedLoot.add(new ItemStack(registeredItem, amount));
         return generatedLoot;
     }
 

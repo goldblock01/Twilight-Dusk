@@ -6,6 +6,7 @@ import github.gold_block.registry.ModItems;
 import github.gold_block.twilightlootr.block.entity.TFLootrBossChestBlockEntity;
 import github.gold_block.twilightlootr.init.TLBlocks;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +15,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
@@ -22,8 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TFConfig;
 import twilightforest.block.TFChestBlock;
@@ -49,33 +47,29 @@ public final class BossChestHandler {
         BlockState chest = lootr
                 ? TLBlocks.BOSS_CHEST.get().defaultBlockState()
                 : TFBlocks.TWILIGHT_OAK_CHEST.get().defaultBlockState();
-        if (!serverLevel.setBlock(pos, chest, Block.UPDATE_ALL)) {
-            for (ItemStack stack : stacks) {
-                Block.popResource(serverLevel, pos.above(), stack);
+        if (serverLevel.setBlock(pos, chest, Block.UPDATE_ALL)
+                && serverLevel.getBlockEntity(pos) instanceof Container container
+                && (!lootr || container instanceof TFLootrBossChestBlockEntity)) {
+            RandomSource random = serverLevel.getRandom();
+            int size = container.getContainerSize();
+            List<ItemStack> spread = splitStacksRandomly(stacks, size, random);
+            int stored = Math.min(size, spread.size());
+            if (lootr && container instanceof TFLootrBossChestBlockEntity bossChest) {
+                bossChest.setBossItems(NonNullList.of(ItemStack.EMPTY, spread.subList(0, stored).toArray(new ItemStack[0])));
+            } else {
+                ObjectArrayList<Integer> slots = new ObjectArrayList<>(size);
+                for (int slot = 0; slot < size; slot++) {
+                    slots.add(slot);
+                }
+                Util.shuffle(slots, random);
+                for (int i = 0; i < stored; i++) {
+                    container.setItem(slots.get(i), spread.get(i));
+                }
+                container.setChanged();
             }
-            return;
+            stacks = new ObjectArrayList<>(spread.subList(stored, spread.size()));
         }
-        int slots = 27;
-        if (serverLevel.getBlockEntity(pos) instanceof Container container) {
-            slots = container.getContainerSize();
-        }
-        List<ItemStack> spread = splitStacksRandomly(stacks, serverLevel.getRandom());
-        if (spread.size() > slots) {
-            spread.subList(slots, spread.size()).clear();
-        }
-        if (lootr) {
-            if (serverLevel.getBlockEntity(pos) instanceof TFLootrBossChestBlockEntity bossChest) {
-                bossChest.setBossItems(NonNullList.of(ItemStack.EMPTY, spread.toArray(new ItemStack[0])));
-                return;
-            }
-        } else if (serverLevel.getBlockEntity(pos) instanceof Container container) {
-            for (int i = 0; i < spread.size() && i < container.getContainerSize(); i++) {
-                container.setItem(i, spread.get(i));
-            }
-            container.setChanged();
-            return;
-        }
-        for (ItemStack stack : spread) {
+        for (ItemStack stack : stacks) {
             Block.popResource(serverLevel, pos.above(), stack);
         }
     }
@@ -83,37 +77,24 @@ public final class BossChestHandler {
     private static ObjectArrayList<ItemStack> rollBossLoot(ServerLevel serverLevel, LivingEntity boss, DamageSource cause) {
         LootTable table = serverLevel.getServer().getLootData().getLootTable(boss.getLootTable());
         LootParams params = TFLootTables.createLootParams(boss, true, cause).create(LootContextParamSets.ENTITY);
-        ObjectArrayList<ItemStack> stacks = table.getRandomItems(params);
-        if (ModList.get().isLoaded("goety")) {
-            Item scroll = ForgeRegistries.ITEMS.getValue(new ResourceLocation("goety", "floral_scroll"));
-            if (scroll != null) {
-                stacks.removeIf(stack -> stack.is(scroll));
-                stacks.add(new ItemStack(scroll));
-            }
-        }
-        return stacks;
+        return table.getRandomItems(params);
     }
 
-    private static List<ItemStack> splitStacksRandomly(List<ItemStack> stacks, RandomSource random) {
-        List<ItemStack> out = new ArrayList<>();
+    private static List<ItemStack> splitStacksRandomly(List<ItemStack> stacks, int slots, RandomSource random) {
+        List<ItemStack> spread = new ArrayList<>();
+        int extraSlots = Math.max(0, slots - stacks.size());
         for (ItemStack stack : stacks) {
-            int count = stack.getCount();
-            if (count <= 1) {
-                out.add(stack.copy());
-                continue;
+            ItemStack remaining = stack.copy();
+            int maxSplits = Math.min(extraSlots, Math.min(4, remaining.getCount() - 1));
+            int splits = maxSplits > 0 ? 1 + random.nextInt(maxSplits) : 0;
+            for (int left = splits; left > 0; left--) {
+                int count = 1 + random.nextInt(remaining.getCount() - left);
+                spread.add(remaining.split(count));
             }
-            int pieces = 2 + random.nextInt(Math.min(4, count - 1));
-            int remaining = count;
-            for (int i = 0; i < pieces; i++) {
-                int left = pieces - i - 1;
-                int take = (left == 0 || remaining == left) ? 1 : 1 + random.nextInt(remaining - left);
-                ItemStack part = stack.copy();
-                part.setCount(take);
-                out.add(part);
-                remaining -= take;
-            }
+            spread.add(remaining);
+            extraSlots -= splits;
         }
-        return out;
+        return spread;
     }
 
     public static boolean convertExistingChest(ServerLevel serverLevel, BlockPos pos, BlockState before,

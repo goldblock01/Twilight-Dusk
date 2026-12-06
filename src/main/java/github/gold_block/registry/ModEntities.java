@@ -42,7 +42,7 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<WildmancerBolt>> WILDMANCER_BOLT = ENTITY_TYPES.register("wildmancer_bolt",
             () -> EntityType.Builder.<WildmancerBolt>of(WildmancerBolt::new, MobCategory.MISC)
-                    .sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(10).build("wildmancer_bolt"));
+                    .sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(10).noSave().build("wildmancer_bolt"));
 
     public static final RegistryObject<EntityType<GoblinDruid>> GOBLIN_DRUID = ENTITY_TYPES.register("goblin_druid",
             () -> EntityType.Builder.of(GoblinDruid::new, MobCategory.MONSTER)
