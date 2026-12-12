@@ -1,11 +1,14 @@
 package github.gold_block.client;
 
 import github.gold_block.TwilightDusk;
+import github.gold_block.client.particle.AcidDropletParticle;
+import github.gold_block.client.particle.SpellCloudParticle;
 import github.gold_block.item.flask.FlaskBehavior;
 import github.gold_block.item.flask.FlaskTooltip;
 import github.gold_block.registry.ModBlockEntities;
 import github.gold_block.registry.ModBlocks;
 import github.gold_block.registry.ModEntities;
+import github.gold_block.registry.ModParticles;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.FrogRenderer;
@@ -14,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,11 +32,16 @@ import twilightforest.init.TFItems;
 public class ModClientEvents {
 
     @SubscribeEvent
+    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.SPELL_CLOUD.get(), SpellCloudParticle.ColorProvider::new);
+        event.registerSpriteSet(ModParticles.ACID_DROPLET.get(), AcidDropletParticle.Provider::new);
+    }
+
+    @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GoblinDruidRenderer.LAYER, GoblinDruidModel::createBodyLayer);
         event.registerLayerDefinition(DeglusRenderer.LAYER, DeglusModel::createBodyLayer);
         event.registerLayerDefinition(TowerSpiritRenderer.LAYER, TowerSpiritModel::createBodyLayer);
-        event.registerLayerDefinition(TowerSpiritRenderer.BABY_LAYER, TowerSpiritModel::createBabyBodyLayer);
         event.registerLayerDefinition(SpiritHarnessLayer.LAYER, SpiritHarnessLayer::createLayer);
         event.registerLayerDefinition(DeglusTrophyRenderer.HEAD_LAYER, DeglusTrophyModel::createHeadLayer);
     }
@@ -54,6 +63,8 @@ public class ModClientEvents {
         event.registerEntityRenderer(ModEntities.LOYAL_ABAI.get(), LoyalAbaiRenderer::new);
         event.registerEntityRenderer(ModEntities.BURST_BOLT.get(),
                 ctx -> new CustomProjectileTextureRenderer(ctx, BURST_BOLT_TEXTURE));
+        event.registerEntityRenderer(ModEntities.SPIRIT_FIREBALL.get(), SpiritFireballRenderer::new);
+        event.registerEntityRenderer(ModEntities.ACID_RAIN_CLOUD.get(), AcidRainCloudRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DEGLUS_TROPHY.get(), DeglusTrophyRenderer::new);
     }
 

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "twilight_dusk:deglus",
+    "twilight_dusk:goblin_druid",
+    "twilightforest:skeleton_druid",
+    "twilightforest:hedge_spider",
+    "minecraft:cave_spider"
+  ]
+}

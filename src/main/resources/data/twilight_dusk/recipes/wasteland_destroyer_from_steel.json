@@ -16,6 +16,7 @@
   },
   "result": {
     "item": "twilight_dusk:wasteland_destroyer",
-    "count": 1
+    "count": 1,
+    "nbt": "{Enchantments:[{id:\"minecraft:efficiency\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:2s}]}"
   }
 }

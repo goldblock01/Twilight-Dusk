@@ -22,9 +22,11 @@ import net.minecraftforge.common.world.PieceBeardifierModifier;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.MagicPainting;
 import twilightforest.init.TFEntities;
+import twilightforest.init.custom.MagicPaintingVariants;
 import github.gold_block.world.structure.lich.JigsawPlaceContext;
 import github.gold_block.world.structure.lich.JigsawRecord;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 public class LichTowerMagicGallery extends LichJigsawPiece implements PieceBeardifierModifier {
@@ -114,20 +116,20 @@ public class LichTowerMagicGallery extends LichJigsawPiece implements PieceBeard
 			Direction direction = this.placeSettings.getRotation().rotate(Direction.SOUTH);
 			String variant = variantForGallery(this.templateName);
 
-			if (variant != null) {
-				Optional<MagicPainting> created = MagicPainting.create(level.getLevel(), pos, direction);
-				if (created.isPresent()) {
-					MagicPainting galleryPainting = created.get();
-					galleryPainting.setVariant(variant);
-
-					if (galleryPainting.survives()) {
-						level.addFreshEntityWithPassengers(galleryPainting);
-						return;
-					}
-				}
+			if (variant == null) {
+				var reg = level.registryAccess().registryOrThrow(MagicPaintingVariants.REGISTRY_KEY);
+				var keys = new ArrayList<>(reg.keySet());
+				if (!keys.isEmpty())
+					variant = reg.getKey(reg.get(keys.get(random.nextInt(keys.size())))).toString();
 			}
 
-			MagicPainting.create(level.getLevel(), pos, direction).ifPresent(level::addFreshEntityWithPassengers);
+			MagicPainting galleryPainting = TFEntities.MAGIC_PAINTING.get().create(level.getLevel());
+			if (galleryPainting != null && variant != null) {
+				LichTowerUtil.setHangingDirection(galleryPainting, direction);
+				galleryPainting.setVariant(variant);
+				galleryPainting.moveTo(pos, galleryPainting.getYRot(), galleryPainting.getXRot());
+				level.addFreshEntityWithPassengers(galleryPainting);
+			}
 		} else {
 			LichBossRoom.placePainting(label, pos, level, random, chunkBounds, this.placeSettings.getRotation(), 2, 1);
 		}

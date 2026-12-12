@@ -46,8 +46,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            10,
+            10
           ],
           "texture": "#north"
         },
@@ -55,8 +55,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            10,
+            10
           ],
           "texture": "#east"
         },
@@ -64,8 +64,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            10,
+            10
           ],
           "texture": "#south"
         },
@@ -73,8 +73,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            10,
+            10
           ],
           "texture": "#west"
         },
@@ -82,18 +82,18 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            10,
+            10
           ],
           "rotation": 180,
           "texture": "#top"
         },
         "down": {
           "uv": [
-            16,
+            10,
             0,
             0,
-            16
+            10
           ],
           "texture": "#bottom",
           "cullface": "down"
@@ -156,8 +156,7 @@
             3.5,
             2
           ],
-          "texture": "#tentacles",
-          "cullface": "west"
+          "texture": "#tentacles"
         },
         "up": {
           "uv": [
@@ -238,8 +237,7 @@
             3.5,
             4
           ],
-          "texture": "#tentacles",
-          "cullface": "west"
+          "texture": "#tentacles"
         },
         "up": {
           "uv": [
@@ -302,8 +300,7 @@
             2.5,
             8
           ],
-          "texture": "#tentacles",
-          "cullface": "east"
+          "texture": "#tentacles"
         },
         "south": {
           "uv": [
@@ -384,8 +381,7 @@
             2.5,
             6
           ],
-          "texture": "#tentacles",
-          "cullface": "east"
+          "texture": "#tentacles"
         },
         "south": {
           "uv": [
@@ -475,8 +471,7 @@
             7.5,
             3
           ],
-          "texture": "#tentacles",
-          "cullface": "south"
+          "texture": "#tentacles"
         },
         "west": {
           "uv": [
@@ -557,8 +552,7 @@
             7.5,
             1.5
           ],
-          "texture": "#tentacles",
-          "cullface": "south"
+          "texture": "#tentacles"
         },
         "west": {
           "uv": [

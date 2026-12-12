@@ -340,17 +340,25 @@ public final class LichTowerUtil {
 		return (int) Math.round(weightedSum / totalWeight);
 	}
 
+	public static void setHangingDirection(net.minecraft.world.entity.decoration.HangingEntity entity, Direction direction) {
+		try {
+			net.minecraftforge.fml.util.ObfuscationReflectionHelper
+				.findMethod(net.minecraft.world.entity.decoration.HangingEntity.class, "setDirection", Direction.class)
+				.invoke(entity, direction);
+		} catch (ReflectiveOperationException ignored) {
+		}
+	}
+
 	public static boolean tryHangPainting(WorldGenLevel level, BlockPos pos, Direction direction, @Nullable ResourceKey<PaintingVariant> variant) {
 		if (variant == null) return false;
 
-		java.util.Optional<Painting> created = Painting.create(level.getLevel(), pos, direction);
-		if (created.isEmpty()) return false;
+		Painting painting = EntityType.PAINTING.create(level.getLevel());
+		if (painting == null) return false;
 
-		Painting painting = created.get();
 		Holder.Reference<PaintingVariant> holder = level.registryAccess().registryOrThrow(Registries.PAINTING_VARIANT).getHolderOrThrow(variant);
+		setHangingDirection(painting, direction);
 		painting.setVariant(holder);
-
-		if (!painting.survives()) return false;
+		painting.moveTo(pos, painting.getYRot(), painting.getXRot());
 
 		return level.addFreshEntity(painting);
 	}

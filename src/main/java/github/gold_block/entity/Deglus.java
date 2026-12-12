@@ -76,17 +76,25 @@ public class Deglus extends Monster {
     private static final EntityDataAccessor<Integer> SUMMON_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPELL_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MELEE_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ACID_RAIN_TICKS = SynchedEntityData.defineId(Deglus.class, EntityDataSerializers.INT);
     private static final int MELEE_WINDUP_TICKS = 5;
     private static final double MELEE_STRIKE_REACH_SQR = 9.0;
+    private static final int ACID_RAIN_ANIMATION_TICKS = 50;
+    private static final int ACID_RAIN_SPAWN_TICK = 20;
     @Nullable
     private LivingEntity pendingMeleeTarget;
     private int pendingMeleeTicks;
+    private double pendingCloudX;
+    private double pendingCloudY;
+    private double pendingCloudZ;
+    private boolean acidRainSpawned;
     private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossBarColor.GREEN, BossBarOverlay.NOTCHED_10);
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState summonAnimationState = new AnimationState();
     public final AnimationState spellAnimationState = new AnimationState();
     public final AnimationState meleeAnimationState = new AnimationState();
+    public final AnimationState acidRainAnimationState = new AnimationState();
     public int castCooldown;
     public int summonCooldown;
 
@@ -117,6 +125,7 @@ public class Deglus extends Monster {
         this.entityData.define(SUMMON_TICKS, 0);
         this.entityData.define(SPELL_TICKS, 0);
         this.entityData.define(MELEE_TICKS, 0);
+        this.entityData.define(ACID_RAIN_TICKS, 0);
     }
 
     @Override
@@ -160,6 +169,44 @@ public class Deglus extends Monster {
         this.entityData.set(MELEE_TICKS, ticks);
     }
 
+    public void setAcidRainTicks(int ticks) {
+        this.entityData.set(ACID_RAIN_TICKS, ticks);
+    }
+
+    public boolean isCastingAcidRain() {
+        return this.entityData.get(ACID_RAIN_TICKS) > 0;
+    }
+
+    public void beginAcidRain(double x, double y, double z) {
+        this.setAcidRainTicks(ACID_RAIN_ANIMATION_TICKS);
+        this.pendingCloudX = x;
+        this.pendingCloudY = y;
+        this.pendingCloudZ = z;
+        this.acidRainSpawned = false;
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                goetySound("prepare_summon", SoundEvents.EVOKER_PREPARE_SUMMON),
+                SoundSource.HOSTILE, 1.2F, 0.9F);
+    }
+
+    private void spawnAcidRainCloud() {
+        this.acidRainSpawned = true;
+        Level level = this.level();
+        AcidRainCloud cloud = new AcidRainCloud(level, this.pendingCloudX, this.pendingCloudY, this.pendingCloudZ, this);
+        level.addFreshEntity(cloud);
+        if (level instanceof ServerLevel serverLevel) {
+            for (int i = 0; i < 12; ++i) {
+                serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                        this.pendingCloudX + (this.getRandom().nextDouble() - 0.5D) * 3.0D,
+                        this.pendingCloudY - this.getRandom().nextDouble() * 2.0D,
+                        this.pendingCloudZ + (this.getRandom().nextDouble() - 0.5D) * 3.0D,
+                        1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+        }
+        level.playSound(null, this.pendingCloudX, this.pendingCloudY, this.pendingCloudZ,
+                goetySound("necromancer_summon", SoundEvents.EVOKER_CAST_SPELL),
+                SoundSource.HOSTILE, 1.4F, 0.7F);
+    }
+
     public void beginMeleeWindup(LivingEntity target) {
         this.swing(InteractionHand.MAIN_HAND);
         this.pendingMeleeTarget = target;
@@ -180,7 +227,7 @@ public class Deglus extends Monster {
     }
 
     public boolean isBusy() {
-        return this.isCasting() || this.isSummoning() || this.entityData.get(SPELL_TICKS) > 0;
+        return this.isCasting() || this.isSummoning() || this.entityData.get(SPELL_TICKS) > 0 || this.isCastingAcidRain();
     }
 
     public boolean isIdleOrNoAnimation() {
@@ -192,7 +239,7 @@ public class Deglus extends Monster {
     }
 
     public int summonCap() {
-        return this.isPhaseTwo() ? 8 : 12;
+        return 7;
     }
 
     public int countSummons() {
@@ -217,6 +264,7 @@ public class Deglus extends Monster {
             this.summonAnimationState.animateWhen(this.isSummoning(), this.tickCount);
             this.spellAnimationState.animateWhen(this.entityData.get(SPELL_TICKS) > 0, this.tickCount);
             this.meleeAnimationState.animateWhen(this.entityData.get(MELEE_TICKS) > 0, this.tickCount);
+            this.acidRainAnimationState.animateWhen(this.isCastingAcidRain(), this.tickCount);
             if (this.tickCount % 4 == 0 && this.isSummoning()) {
                 this.level().addParticle(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
                         this.getX() + (this.random.nextDouble() - 0.5D) * 2.0D,
@@ -237,6 +285,13 @@ public class Deglus extends Monster {
         }
         if (this.entityData.get(MELEE_TICKS) > 0) {
             this.setMeleeTicks(this.entityData.get(MELEE_TICKS) - 1);
+        }
+        if (this.entityData.get(ACID_RAIN_TICKS) > 0) {
+            int remaining = this.entityData.get(ACID_RAIN_TICKS) - 1;
+            this.setAcidRainTicks(remaining);
+            if (!this.acidRainSpawned && remaining <= ACID_RAIN_SPAWN_TICK) {
+                this.spawnAcidRainCloud();
+            }
         }
         if (this.pendingMeleeTicks > 0) {
             this.pendingMeleeTicks--;
@@ -296,7 +351,7 @@ public class Deglus extends Monster {
     }
 
     private void finishSummon() {
-        int total = 2 + this.random.nextInt(2);
+        int total = Math.min(2 + this.random.nextInt(2), Math.max(0, this.summonCap() - this.countSummons()));
         for (int i = 0; i < total; i++) {
             Mob mob = this.randomSummon();
             if (mob != null) {
@@ -304,8 +359,10 @@ public class Deglus extends Monster {
             }
         }
         this.summonCooldown = 300;
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                goetySound("necromancer_summon", SoundEvents.WITHER_SKELETON_AMBIENT), SoundSource.HOSTILE, 1.6F, 0.9F);
+        if (total > 0) {
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                    goetySound("necromancer_summon", SoundEvents.WITHER_SKELETON_AMBIENT), SoundSource.HOSTILE, 1.6F, 0.9F);
+        }
     }
 
     private Mob randomSummon() {

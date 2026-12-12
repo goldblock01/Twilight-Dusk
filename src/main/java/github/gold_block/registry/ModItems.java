@@ -218,10 +218,10 @@ public class ModItems {
             () -> new KnightHammerItem(new Item.Properties().rarity(RARITY)));
 
     public static final RegistryObject<Item> TOWER_DESTROYER = ITEMS.register("tower_destroyer",
-            () -> new TowerDestroyerItem(new Item.Properties().durability(1080).rarity(RARITY)));
+            () -> new TowerDestroyerItem(new Item.Properties().durability(1080).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> WASTELAND_DESTROYER = ITEMS.register("wasteland_destroyer",
-            () -> new WastelandDestroyerItem(new Item.Properties().durability(1080).rarity(RARITY)));
+            () -> new WastelandDestroyerItem(new Item.Properties().durability(1080).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> REFINED_STEEL = ITEMS.register("refined_steel",
             () -> new Item(new Item.Properties().rarity(RARITY)));

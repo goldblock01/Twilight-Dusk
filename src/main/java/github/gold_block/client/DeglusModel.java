@@ -1,6 +1,7 @@
 package github.gold_block.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import github.gold_block.client.animation.AcidRainAnimation;
 import github.gold_block.client.animation.DeglusAnimations;
 import github.gold_block.entity.Deglus;
 import net.minecraft.client.model.ArmedModel;
@@ -175,6 +176,7 @@ public class DeglusModel extends HierarchicalModel<Deglus> implements ArmedModel
         this.animate(entity.summonAnimationState, DeglusAnimations.SUMMON, ageInTicks);
         this.animate(entity.spellAnimationState, DeglusAnimations.SPELL, ageInTicks);
         this.animate(entity.meleeAnimationState, DeglusAnimations.MELEE, ageInTicks);
+        this.animate(entity.acidRainAnimationState, AcidRainAnimation.ACID_RAIN, ageInTicks);
         this.staff.visible = holdStaff;
     }
 

@@ -1,5 +1,6 @@
 package github.gold_block.entity;
 
+import github.gold_block.item.BurstScepterItem;
 import github.gold_block.item.SpiritHarnessItem;
 import github.gold_block.registry.ModEntities;
 import github.gold_block.registry.ModItems;
@@ -53,9 +54,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome.Precipitation;
+import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,6 +81,8 @@ public class TowerSpirit extends Animal {
     private boolean ascending;
     private boolean tickingAge;
     private static final EntityDataAccessor<Boolean> DATA_STILL = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> DATA_CHARGE = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.INT);
+    private int fireCooldown;
 
     public TowerSpirit(EntityType<? extends TowerSpirit> type, Level level) {
         super(type, level);
@@ -117,8 +123,12 @@ public class TowerSpirit extends Animal {
         this.goalSelector.addGoal(5, new WanderGoal());
     }
 
+    private static final EntityDataAccessor<Boolean> DATA_SCEPTER_FED =
+            SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.BOOLEAN);
     @Override protected void defineSynchedData() {
         super.defineSynchedData(); entityData.define(DATA_STILL, false);
+        entityData.define(DATA_SCEPTER_FED, false);
+        entityData.define(DATA_CHARGE, 0);
     }
 
     @Override public AgeableMob getBreedOffspring(ServerLevel level,
@@ -133,7 +143,7 @@ public class TowerSpirit extends Animal {
     @Override public boolean canBreatheUnderwater() { return isBaby() || super.canBreatheUnderwater(); }
 
     @Override public EntityDimensions getDimensions(Pose pose) {
-        return EntityDimensions.scalable(isBaby() ? 0.95F : 4.0F, isBaby() ? 0.95F : 5.0F);
+        return EntityDimensions.scalable(isBaby() ? 0.95F : 4.0F, isBaby() ? 0.95F : 4.0F);
     }
 
     @Override protected float getStandingEyeHeight(Pose pose,
@@ -204,17 +214,22 @@ public class TowerSpirit extends Animal {
 
                 server.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() / 2.0F, this.getZ(), 15, 0.5, 0.5, 0.5, 0.02);
             }
-
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
-        } else if (!this.isBaby() && stack.is(HARNESSES) && !this.hasHarness()) {
-            if (!this.level().isClientSide) {
-                this.setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
-                this.setDropChance(EquipmentSlot.CHEST, 2.0F);
-                if (!player.getAbilities().instabuild) {
-                    stack.shrink(1);
-                }
-
-                this.playSound((SoundEvent)ModSounds.SPIRIT_HARNESS_EQUIP.get(), 1.0F, 1.0F);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (!isBaby() && !hasScepter() && stack.getItem() instanceof BurstScepterItem) {
+            if (!level().isClientSide) {
+                entityData.set(DATA_SCEPTER_FED, true);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                playSound(ModSounds.SPIRIT_GOGGLES_UP.get(), 1.0F, 1.0F);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (!isBaby() && stack.is(HARNESSES) && !hasHarness()) {
+            if (!level().isClientSide) {
+                setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
+                setDropChance(EquipmentSlot.CHEST, 2.0F);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                playSound(ModSounds.SPIRIT_HARNESS_EQUIP.get(), 1, 1);
             }
 
             return InteractionResult.sidedSuccess(this.level().isClientSide);
@@ -281,8 +296,8 @@ public class TowerSpirit extends Animal {
     protected void positionRider(Entity passenger, MoveFunction move) {
         int seat = this.getPassengers().indexOf(passenger);
         if (seat >= 0) {
-            double[][] offsets = new double[][]{{0.0, 1.7}, {-1.7, 0.0}, {0.0, -1.7}, {1.7, 0.0}};
-            Vec3 offset = new Vec3(seat < offsets.length ? offsets[seat][0] : 0.0, 4.0, seat < offsets.length ? offsets[seat][1] : 0.0)
+            double[][] offsets = new double[][]{{0.0, 1.8}, {-1.8, 0.0}, {0.0, -1.8}, {1.8, 0.0}};
+            Vec3 offset = new Vec3(seat < offsets.length ? offsets[seat][0] : 0.0, 3.75, seat < offsets.length ? offsets[seat][1] : 0.0)
                 .yRot(-this.getYRot() * (float) (Math.PI / 180.0));
             move.accept(passenger, this.getX() + offset.x, this.getY() + offset.y + passenger.getMyRidingOffset(), this.getZ() + offset.z);
         }
@@ -296,6 +311,63 @@ public class TowerSpirit extends Animal {
 
     @Override public boolean canCollideWith(Entity other) {
         return !isBaby() && other instanceof Player && !isPassengerOfSameVehicle(other);
+    }
+    @Override public boolean hurt(DamageSource source, float amount) {
+        if (source.getEntity() != null && getPassengers().contains(source.getEntity())) return false;
+        return super.hurt(source, amount);
+    }
+    public boolean hasScepter() { return entityData.get(DATA_SCEPTER_FED); }
+    public boolean isCharging() { return entityData.get(DATA_CHARGE) > 0; }
+
+    public void fire(Player player, float yaw, float pitch) {
+        if (isBaby() || !hasScepter() || fireCooldown > 0 || !isVehicle()) {
+            return;
+        }
+        if (player.getRootVehicle() != this) {
+            return;
+        }
+        float pitchRad = pitch * Mth.DEG_TO_RAD;
+        float yawRad = yaw * Mth.DEG_TO_RAD;
+        Vec3 look = new Vec3(-Mth.sin(yawRad) * Mth.cos(pitchRad),
+                -Mth.sin(pitchRad), Mth.cos(yawRad) * Mth.cos(pitchRad));
+        Vec3 eye = player.getEyePosition();
+        Vec3 far = eye.add(look.scale(64.0D));
+        Vec3 target;
+        LivingEntity aimed = findAimedEntity(player, eye, far);
+        if (aimed != null) {
+            target = aimed.getBoundingBox().getCenter();
+        } else {
+            HitResult hit = level().clip(new ClipContext(eye, far,
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            target = hit.getType() == HitResult.Type.MISS ? far : hit.getLocation();
+        }
+        Vec3 mouth = new Vec3(getX() + look.x * 4.0D, getY(0.5D) + 0.5D, getZ() + look.z * 4.0D);
+        if (target.distanceToSqr(mouth) < 4.0D) target = eye.add(look.scale(24.0D));
+        Vec3 direction = target.subtract(mouth).normalize();
+        SpiritFireball fireball = new SpiritFireball(level(), player, direction);
+        fireball.setPos(mouth);
+        level().addFreshEntity(fireball);
+        playSound(net.minecraft.sounds.SoundEvents.GHAST_SHOOT, 2.0F, 1.0F);
+        entityData.set(DATA_CHARGE, 12);
+        fireCooldown = 40;
+    }
+
+    private LivingEntity findAimedEntity(Player player, Vec3 eye, Vec3 far) {
+        AABB search = player.getBoundingBox().expandTowards(far.subtract(eye)).inflate(1.0D);
+        LivingEntity best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (LivingEntity entity : level().getEntitiesOfClass(LivingEntity.class, search,
+                e -> e != player && e != this && e.isAlive() && !e.isSpectator())) {
+            Vec3 hit = entity.getBoundingBox().inflate(0.3D).clip(eye, far).orElse(null);
+            if (hit != null) {
+                double dist = eye.distanceToSqr(hit);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = entity;
+                }
+            }
+        }
+        return best;
     }
 
     public void setAscending(boolean ascending) { this.ascending = ascending; }
@@ -323,6 +395,8 @@ public class TowerSpirit extends Animal {
         tickingAge = true;
         try { super.aiStep(); } finally { tickingAge = false; }
         if (this.level().isClientSide) return;
+        if (this.fireCooldown > 0) this.fireCooldown--;
+        if (entityData.get(DATA_CHARGE) > 0) entityData.set(DATA_CHARGE, entityData.get(DATA_CHARGE) - 1);
         if (this.stillTimeout > 0 && this.tickCount > 60) this.stillTimeout--;
         AABB box = this.getBoundingBox();
         AABB above = new AABB(box.minX - 1, box.maxY, box.minZ - 1,
@@ -397,6 +471,7 @@ public class TowerSpirit extends Animal {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("StillTimeout", this.stillTimeout);
+        tag.putBoolean("ScepterFed", this.hasScepter());
         if (this.hasRestriction()) tag.putLong("WanderCenter", this.getRestrictCenter().asLong());
     }
 
@@ -404,6 +479,7 @@ public class TowerSpirit extends Animal {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.stillTimeout = Mth.clamp(tag.getInt("StillTimeout"), 0, 10);
+        entityData.set(DATA_SCEPTER_FED, tag.getBoolean("ScepterFed"));
         if (tag.contains("WanderCenter")) this.restrictTo(BlockPos.of(tag.getLong("WanderCenter")), 64);
         this.setNoGravity(true);
         entityData.set(DATA_STILL, this.stillTimeout > 0);

@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "twilight_dusk:deglus_trophy"
+    }
+  ],
+  "result": [
+    {
+      "item": "minecraft:skeleton_skull"
+    },
+    {
+      "count": 2,
+      "item": "twilightdelight:antler"
+    },
+    {
+      "item": "twilight_dusk:twilight_medal"
+    },
+    {
+      "chance": 0.5,
+      "item": "twilightforest:moon_dial"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

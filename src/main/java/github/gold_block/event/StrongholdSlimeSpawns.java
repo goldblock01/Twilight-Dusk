@@ -66,7 +66,7 @@ public final class StrongholdSlimeSpawns {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.MONITOR)
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void trackJoin(EntityJoinLevelEvent event) {
         if (DIAGNOSTICS && !event.getLevel().isClientSide() && event.getEntity() instanceof StrongholdSlime slime) {
             CompoundTag data = slime.getPersistentData();

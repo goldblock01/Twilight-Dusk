@@ -36,6 +36,7 @@ public final class CourtyardMapMarkers {
         for (int cx = minCX; cx <= maxCX; cx += 16) {
             for (int cz = minCZ; cz <= maxCZ; cz += 16) {
                 if (LegacyLandmarkPlacements.pickLandmarkForChunk(cx, cz, level) != TFLandmark.QUEST_ISLAND) continue;
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) continue;
 
                 BlockPos center = CourtyardLandmark.nearestCenter(cx, cz);
                 if (!LegacyLandmarkPlacements.blockIsInLandmarkCenter(center.getX(), center.getZ())) continue;

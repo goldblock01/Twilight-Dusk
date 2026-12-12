@@ -1,11 +1,13 @@
 package github.gold_block.registry;
 
 import github.gold_block.TwilightDusk;
+import github.gold_block.entity.AcidRainCloud;
 import github.gold_block.entity.BurstBolt;
 import github.gold_block.entity.Deglus;
 import github.gold_block.entity.GoblinDruid;
 import github.gold_block.entity.KnightArrow;
 import github.gold_block.entity.LakeFish;
+import github.gold_block.entity.SpiritFireball;
 import github.gold_block.entity.StrongholdSlime;
 import github.gold_block.entity.PhantomKnightArrow;
 import github.gold_block.entity.DuskFrog;
@@ -44,6 +46,10 @@ public class ModEntities {
             () -> EntityType.Builder.<WildmancerBolt>of(WildmancerBolt::new, MobCategory.MISC)
                     .sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(10).noSave().build("wildmancer_bolt"));
 
+    public static final RegistryObject<EntityType<AcidRainCloud>> ACID_RAIN_CLOUD = ENTITY_TYPES.register("acid_rain_cloud",
+            () -> EntityType.Builder.<AcidRainCloud>of(AcidRainCloud::new, MobCategory.MISC)
+                    .sized(6.0F, 0.5F).clientTrackingRange(16).updateInterval(10).noSave().build("acid_rain_cloud"));
+
     public static final RegistryObject<EntityType<GoblinDruid>> GOBLIN_DRUID = ENTITY_TYPES.register("goblin_druid",
             () -> EntityType.Builder.of(GoblinDruid::new, MobCategory.MONSTER)
                     .sized(0.75F, 1.375F).clientTrackingRange(8).build("goblin_druid"));
@@ -68,7 +74,7 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<TowerSpirit>> TOWER_SPIRIT = ENTITY_TYPES.register("tower_spirit",
             () -> EntityType.Builder.of(TowerSpirit::new, MobCategory.CREATURE)
-                    .sized(4.0F, 6.0F).clientTrackingRange(10).build("tower_spirit"));
+                    .sized(4.0F, 4.0F).clientTrackingRange(10).build("tower_spirit"));
 
     public static final RegistryObject<EntityType<SunsetElf>> SUNSET_ELF = ENTITY_TYPES.register("sunset_elf",
             () -> EntityType.Builder.of(SunsetElf::new, MobCategory.CREATURE)
@@ -93,6 +99,10 @@ public class ModEntities {
     public static final RegistryObject<EntityType<BurstBolt>> BURST_BOLT = ENTITY_TYPES.register("burst_bolt",
             () -> EntityType.Builder.<BurstBolt>of(BurstBolt::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("burst_bolt"));
+
+    public static final RegistryObject<EntityType<SpiritFireball>> SPIRIT_FIREBALL = ENTITY_TYPES.register("spirit_fireball",
+            () -> EntityType.Builder.<SpiritFireball>of(SpiritFireball::new, MobCategory.MISC)
+                    .sized(0.3125F, 0.3125F).clientTrackingRange(4).updateInterval(10).build("spirit_fireball"));
 
     public static final RegistryObject<EntityType<LoyalAbai>> LOYAL_ABAI = ENTITY_TYPES.register("loyal_abai",
             () -> EntityType.Builder.of(LoyalAbai::new, MobCategory.MONSTER)

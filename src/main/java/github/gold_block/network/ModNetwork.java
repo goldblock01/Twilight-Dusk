@@ -27,40 +27,40 @@ public class ModNetwork {
         .simpleChannel();
 
     public static void register() {
-        CHANNEL.messageBuilder(ModNetwork.SpearJabPacket.class, 0, NetworkDirection.PLAY_TO_SERVER)
-            .encoder(ModNetwork.SpearJabPacket::encode)
-            .decoder(ModNetwork.SpearJabPacket::decode)
-            .consumerMainThread(ModNetwork.SpearJabPacket::handle)
-            .add();
-        CHANNEL.messageBuilder(ModNetwork.CourtyardForceFieldPacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
-            .encoder(ModNetwork.CourtyardForceFieldPacket::encode)
-            .decoder(ModNetwork.CourtyardForceFieldPacket::decode)
-            .consumerMainThread(ModNetwork.CourtyardForceFieldPacket::handle)
-            .add();
+        CHANNEL.messageBuilder(SpearJabPacket.class, 0, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SpearJabPacket::encode)
+                .decoder(SpearJabPacket::decode)
+                .consumerMainThread(SpearJabPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(CourtyardForceFieldPacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(CourtyardForceFieldPacket::encode)
+                .decoder(CourtyardForceFieldPacket::decode)
+                .consumerMainThread(CourtyardForceFieldPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(SpiritFirePacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SpiritFirePacket::encode)
+                .decoder(SpiritFirePacket::decode)
+                .consumerMainThread(SpiritFirePacket::handle)
+                .add();
     }
 
-    public record CourtyardForceFieldPacket(boolean active, BoundingBox box) {
-        public static void encode(ModNetwork.CourtyardForceFieldPacket packet, FriendlyByteBuf buf) {
-            buf.writeBoolean(packet.active);
-            if (packet.active && packet.box != null) {
-                buf.writeInt(packet.box.minX());
-                buf.writeInt(packet.box.minY());
-                buf.writeInt(packet.box.minZ());
-                buf.writeInt(packet.box.maxX());
-                buf.writeInt(packet.box.maxY());
-                buf.writeInt(packet.box.maxZ());
+    public record SpiritFirePacket(float yaw, float pitch) {
+
+        public static void encode(SpiritFirePacket packet, FriendlyByteBuf buf) {
+            buf.writeFloat(packet.yaw);
+            buf.writeFloat(packet.pitch);
+        }
+
+        public static SpiritFirePacket decode(FriendlyByteBuf buf) {
+            return new SpiritFirePacket(buf.readFloat(), buf.readFloat());
+        }
+
+        public static void handle(SpiritFirePacket packet, Supplier<NetworkEvent.Context> context) {
+            NetworkEvent.Context ctx = context.get();
+            ServerPlayer player = ctx.getSender();
+            if (player != null && player.getVehicle() instanceof github.gold_block.entity.TowerSpirit spirit) {
+                spirit.fire(player, packet.yaw(), packet.pitch());
             }
-        }
-
-        public static ModNetwork.CourtyardForceFieldPacket decode(FriendlyByteBuf buf) {
-            boolean active = buf.readBoolean();
-            BoundingBox box = active ? new BoundingBox(buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt()) : null;
-            return new ModNetwork.CourtyardForceFieldPacket(active, box);
-        }
-
-        public static void handle(ModNetwork.CourtyardForceFieldPacket packet, Supplier<Context> context) {
-            Context ctx = context.get();
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CourtyardForceFieldClient.set(packet.active, packet.box));
             ctx.setPacketHandled(true);
         }
     }
@@ -85,6 +85,35 @@ public class ModNetwork {
                 }
             }
 
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public record CourtyardForceFieldPacket(boolean active, BoundingBox box) {
+
+        public static void encode(CourtyardForceFieldPacket packet, FriendlyByteBuf buf) {
+            buf.writeBoolean(packet.active);
+            if (packet.active && packet.box != null) {
+                buf.writeInt(packet.box.minX());
+                buf.writeInt(packet.box.minY());
+                buf.writeInt(packet.box.minZ());
+                buf.writeInt(packet.box.maxX());
+                buf.writeInt(packet.box.maxY());
+                buf.writeInt(packet.box.maxZ());
+            }
+        }
+
+        public static CourtyardForceFieldPacket decode(FriendlyByteBuf buf) {
+            boolean active = buf.readBoolean();
+            BoundingBox box = active ? new BoundingBox(buf.readInt(), buf.readInt(), buf.readInt(),
+                    buf.readInt(), buf.readInt(), buf.readInt()) : null;
+            return new CourtyardForceFieldPacket(active, box);
+        }
+
+        public static void handle(CourtyardForceFieldPacket packet, Supplier<NetworkEvent.Context> context) {
+            NetworkEvent.Context ctx = context.get();
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    CourtyardForceFieldClient.set(packet.active, packet.box));
             ctx.setPacketHandled(true);
         }
     }

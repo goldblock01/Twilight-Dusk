@@ -67,5 +67,7 @@ public class BurstScepterItem extends Item {
         super.appendHoverText(stack, level, tooltip, flag);
         tooltip.add(Component.translatable("item.twilightforest.scepter.desc",
                 stack.getMaxDamage() - stack.getDamageValue()).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.twilight_dusk.burst_scepter.desc")
+                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }
 }

@@ -16,6 +16,7 @@
   },
   "result": {
     "item": "twilight_dusk:tower_destroyer",
-    "count": 1
+    "count": 1,
+    "nbt": "{Enchantments:[{id:\"minecraft:efficiency\",lvl:4s},{id:\"minecraft:fortune\",lvl:2s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
   }
 }

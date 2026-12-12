@@ -15,4 +15,5 @@ public class ModEffects {
     public static final RegistryObject<MobEffect> DIZZINESS = MOB_EFFECTS.register("dizziness", DizzinessEffect::new);
 
     public static final RegistryObject<MobEffect> CORROSION = MOB_EFFECTS.register("corrosion", CorrosionEffect::new);
+
 }

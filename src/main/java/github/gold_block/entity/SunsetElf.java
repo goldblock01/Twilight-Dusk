@@ -2,6 +2,7 @@ package github.gold_block.entity;
 
 import github.gold_block.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -52,6 +53,19 @@ public class SunsetElf extends Allay {
                                                   MobSpawnType reason, BlockPos pos, RandomSource random) {
         return level.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON)
                 && level.getRawBrightness(pos, 0) > 8;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.level().isClientSide && this.tickCount % 4 == 0) {
+            for (int i = 0; i < 2; i++) {
+                double px = this.getX() + (this.random.nextDouble() - 0.5D) * this.getBbWidth();
+                double py = this.getY() + this.random.nextDouble() * this.getBbHeight();
+                double pz = this.getZ() + (this.random.nextDouble() - 0.5D) * this.getBbWidth();
+                this.level().addParticle(ParticleTypes.END_ROD, px, py, pz, 0.0D, 0.02D, 0.0D);
+            }
+        }
     }
 
     @Override

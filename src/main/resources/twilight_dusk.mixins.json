@@ -50,6 +50,7 @@
     "SpearSwingAnimationMixin",
     "SpearChargeArmMixin",
     "MinecraftSpearAttackMixin",
+    "MinecraftSpiritFireMixin",
     "SpearHandRenderMixin",
     "SpearThirdPersonItemMixin",
     "SpearPickMixin",

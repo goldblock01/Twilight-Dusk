@@ -64,7 +64,9 @@ public class ModCreativeTabs {
                         new EnchantmentInstance(Enchantments.BLOCK_EFFICIENCY, 4),
                         new EnchantmentInstance(Enchantments.BLOCK_FORTUNE, 2),
                         new EnchantmentInstance(Enchantments.UNBREAKING, 3));
-                output.accept(ModItems.WASTELAND_DESTROYER.get());
+                acceptEnchanted(output, ModItems.WASTELAND_DESTROYER.get(),
+                        new EnchantmentInstance(Enchantments.BLOCK_EFFICIENCY, 3),
+                        new EnchantmentInstance(Enchantments.UNBREAKING, 2));
                 output.accept(ModItems.FORGED_STEEL.get());
                 output.accept(ModItems.REFINED_STEEL.get());
                 output.accept(ModItems.SUNSET_CRYSTAL.get());

@@ -9,6 +9,7 @@ import github.gold_block.registry.ModEntities;
 import github.gold_block.registry.ModEffects;
 import github.gold_block.registry.ModItems;
 import github.gold_block.registry.ModLootModifiers;
+import github.gold_block.registry.ModParticles;
 import github.gold_block.registry.ModSounds;
 import github.gold_block.registry.ModStructurePieces;
 import github.gold_block.registry.ModStructurePlacements;
@@ -37,6 +38,7 @@ public class TwilightDusk {
 
         ModItems.ITEMS.register(modEventBus);
         ModEffects.MOB_EFFECTS.register(modEventBus);
+        ModParticles.PARTICLE_TYPES.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModEntities.ENTITY_TYPES.register(modEventBus);
