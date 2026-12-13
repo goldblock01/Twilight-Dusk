@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:slime_ball",
+          "name": "twilight_dusk:maze_gel",
           "functions": [
             {
               "function": "minecraft:looting_enchant",

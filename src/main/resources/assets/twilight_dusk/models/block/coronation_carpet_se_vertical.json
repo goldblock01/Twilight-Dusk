@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "tex": "twilight_dusk:block/coronation_carpet_vertical",
-    "side": "twilight_dusk:block/coronation_carpet",
-    "particle": "twilight_dusk:block/coronation_carpet"
+    "tex": "twilight_dusk:block/coronation_carpet/coronation_carpet_vertical",
+    "side": "twilight_dusk:block/coronation_carpet/coronation_carpet",
+    "particle": "twilight_dusk:block/coronation_carpet/coronation_carpet"
   },
   "elements": [
     {

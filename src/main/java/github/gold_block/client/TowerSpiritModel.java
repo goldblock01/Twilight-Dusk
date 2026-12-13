@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -63,25 +64,18 @@ public class TowerSpiritModel extends HierarchicalModel<TowerSpirit> {
         }
     }
 
-    private static void initReflectFields() throws ReflectiveOperationException {
+    private static void initReflectFields() {
         if (cubesField != null) {
             return;
         }
-        try {
-            cubesField = ModelPart.class.getDeclaredField("cubes");
-            polygonsField = ModelPart.Cube.class.getDeclaredField("polygons");
-            Class<?> polygon = Class.forName("net.minecraft.client.model.geom.ModelPart$Polygon");
-            normalField = polygon.getDeclaredField("normal");
-            verticesField = polygon.getDeclaredField("vertices");
-            Class<?> vertex = Class.forName("net.minecraft.client.model.geom.ModelPart$Vertex");
-            uField = vertex.getDeclaredField("u");
-            vField = vertex.getDeclaredField("v");
-        } catch (NoSuchFieldException e) {
-            throw new IllegalStateException(e);
-        }
-        for (Field field : new Field[]{cubesField, polygonsField, normalField, verticesField, uField, vField}) {
-            field.setAccessible(true);
-        }
+        cubesField = ObfuscationReflectionHelper.findField(ModelPart.class, "cubes");
+        polygonsField = ObfuscationReflectionHelper.findField(ModelPart.Cube.class, "polygons");
+        Class<?> polygon = polygonsField.getType().getComponentType();
+        normalField = ObfuscationReflectionHelper.findField(polygon, "normal");
+        verticesField = ObfuscationReflectionHelper.findField(polygon, "vertices");
+        Class<?> vertex = verticesField.getType().getComponentType();
+        uField = ObfuscationReflectionHelper.findField(vertex, "u");
+        vField = ObfuscationReflectionHelper.findField(vertex, "v");
     }
 
     public static LayerDefinition createBodyLayer() { return createBodyLayer(true); }

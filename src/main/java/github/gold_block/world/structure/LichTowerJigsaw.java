@@ -479,7 +479,6 @@ public final class LichTowerJigsaw {
             }
             prior = segment;
             priorOffset = above.pos;
-            priorOrientation = above.orientation;
             mobBridge = mobBridge == 0 ? random.nextIntBetweenInclusive(2, 5) : mobBridge - 1;
         }
         Junction bossRoom = pick(prior.origin, priorOffset, priorOrientation, id("tower_boss_room"), TOWER_BELOW);

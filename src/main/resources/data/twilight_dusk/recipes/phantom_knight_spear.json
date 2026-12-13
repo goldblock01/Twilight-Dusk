@@ -1,20 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "  A",
-    " B ",
-    "B  "
-  ],
-  "key": {
-    "A": {
-      "item": "twilight_dusk:phantom_ingot"
-    },
-    "B": {
-      "item": "minecraft:stick"
-    }
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "twilight_dusk:phantom_upgrade_template"
+  },
+  "base": {
+    "item": "twilight_dusk:knight_spear"
+  },
+  "addition": {
+    "item": "twilight_dusk:phantom_ingot"
   },
   "result": {
-    "item": "twilight_dusk:phantom_knight_spear",
-    "count": 1
+    "item": "twilight_dusk:phantom_knight_spear"
   }
 }

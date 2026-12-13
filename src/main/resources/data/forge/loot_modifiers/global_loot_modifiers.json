@@ -14,6 +14,9 @@
     "twilight_dusk:deglus_ectoplasm",
     "twilight_dusk:deglus_quick_growing_seed",
     "twilight_dusk:deglus_poison_quill_seed",
-    "twilight_dusk:frosty_pick_ice"
+    "twilight_dusk:frosty_pick_ice",
+    "twilight_dusk:phantom_upgrade_template_drop",
+    "twilight_dusk:phantom_upgrade_template_cache",
+    "twilight_dusk:phantom_upgrade_template_room"
   ]
 }

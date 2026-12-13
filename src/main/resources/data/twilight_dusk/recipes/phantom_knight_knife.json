@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "twilight_dusk:phantom_upgrade_template"
+  },
+  "base": {
+    "item": "twilightdelight:knightmetal_knife"
+  },
+  "addition": {
+    "item": "twilight_dusk:phantom_ingot"
+  },
+  "result": {
+    "item": "twilight_dusk:phantom_knight_knife"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "twilightdelight"
+    }
+  ]
+}

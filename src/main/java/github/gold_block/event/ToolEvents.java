@@ -19,6 +19,7 @@ public class ToolEvents {
     static float pendingBonus;
 
     private static final float PHANTOM_SWORD_MAGIC_DAMAGE = 3.0F;
+    private static final float PHANTOM_KNIFE_MAGIC_DAMAGE = 3.0F;
     private static final float PHANTOM_PICKAXE_BONUS_DAMAGE = 2.0F;
     private static final float PHANTOM_AXE_BONUS_DAMAGE = 3.0F;
 
@@ -45,6 +46,10 @@ public class ToolEvents {
             } else if (weapon.is(ModItems.PHANTOM_SWORD.get())) {
                 if (target.getArmorValue() > 0) {
                     pendingBonus = PHANTOM_SWORD_MAGIC_DAMAGE;
+                }
+            } else if (ModItems.PHANTOM_KNIFE != null && weapon.is(ModItems.PHANTOM_KNIFE.get())) {
+                if (target.getArmorValue() > 0) {
+                    pendingBonus = PHANTOM_KNIFE_MAGIC_DAMAGE;
                 }
             } else if (weapon.is(ModItems.PHANTOM_PICKAXE.get())) {
                 phantomPickaxe(event, target);

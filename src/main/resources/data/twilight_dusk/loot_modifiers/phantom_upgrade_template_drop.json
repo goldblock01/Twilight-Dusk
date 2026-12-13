@@ -1,0 +1,12 @@
+{
+  "type": "twilight_dusk:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "twilightforest:chests/stronghold_boss"
+    }
+  ],
+  "item": "twilight_dusk:phantom_upgrade_template",
+  "count": 1,
+  "count_max": 2
+}

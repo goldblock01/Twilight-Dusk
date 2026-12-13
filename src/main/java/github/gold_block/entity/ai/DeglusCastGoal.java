@@ -15,7 +15,7 @@ import java.util.EnumSet;
 public class DeglusCastGoal extends Goal {
 
     private static final int CAST_TIME = 20;
-    private static final int WINDUP_TICKS = 10;
+    private static final int WINDUP_TICKS = 5;
     private static final int COOLDOWN = 40;
 
     private final Deglus boss;

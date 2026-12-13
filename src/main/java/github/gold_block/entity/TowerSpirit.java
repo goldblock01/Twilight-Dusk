@@ -69,6 +69,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags.Biomes;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFItems;
@@ -77,12 +78,14 @@ import twilightforest.world.registration.TFGenerationSettings;
 public class TowerSpirit extends Animal {
     private static final TagKey<Block> AVOIDS = TagKey.create(Registries.BLOCK, new ResourceLocation("twilight_dusk", "tower_spirit_avoids"));
     private static final TagKey<Item> HARNESSES = TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "harnesses"));
+    private static final ResourceLocation GOETY_FOCUS = new ResourceLocation("goety", "fireball_focus");
     private int stillTimeout;
     private boolean ascending;
     private boolean tickingAge;
+    public static final int FIRE_COOLDOWN_MAX = 40;
     private static final EntityDataAccessor<Boolean> DATA_STILL = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_CHARGE = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.INT);
-    private int fireCooldown;
+    private static final EntityDataAccessor<Integer> DATA_FIRE_COOLDOWN = SynchedEntityData.defineId(TowerSpirit.class, EntityDataSerializers.INT);
 
     public TowerSpirit(EntityType<? extends TowerSpirit> type, Level level) {
         super(type, level);
@@ -129,6 +132,7 @@ public class TowerSpirit extends Animal {
         super.defineSynchedData(); entityData.define(DATA_STILL, false);
         entityData.define(DATA_SCEPTER_FED, false);
         entityData.define(DATA_CHARGE, 0);
+        entityData.define(DATA_FIRE_COOLDOWN, 0);
     }
 
     @Override public AgeableMob getBreedOffspring(ServerLevel level,
@@ -224,6 +228,14 @@ public class TowerSpirit extends Animal {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
+        if (!isBaby() && !hasScepter() && isFireballFocus(stack)) {
+            if (!this.level().isClientSide) {
+                entityData.set(DATA_SCEPTER_FED, true);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                playSound(ModSounds.SPIRIT_GOGGLES_UP.get(), 1.0F, 1.0F);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
         if (!isBaby() && stack.is(HARNESSES) && !hasHarness()) {
             if (!level().isClientSide) {
                 setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
@@ -316,11 +328,16 @@ public class TowerSpirit extends Animal {
         if (source.getEntity() != null && getPassengers().contains(source.getEntity())) return false;
         return super.hurt(source, amount);
     }
+    private static boolean isFireballFocus(ItemStack stack) {
+        return ModList.get().isLoaded("goety") && stack.is(ForgeRegistries.ITEMS.getValue(GOETY_FOCUS));
+    }
+
     public boolean hasScepter() { return entityData.get(DATA_SCEPTER_FED); }
     public boolean isCharging() { return entityData.get(DATA_CHARGE) > 0; }
+    public int getFireCooldown() { return entityData.get(DATA_FIRE_COOLDOWN); }
 
     public void fire(Player player, float yaw, float pitch) {
-        if (isBaby() || !hasScepter() || fireCooldown > 0 || !isVehicle()) {
+        if (isBaby() || !hasScepter() || getFireCooldown() > 0 || !isVehicle()) {
             return;
         }
         if (player.getRootVehicle() != this) {
@@ -349,7 +366,7 @@ public class TowerSpirit extends Animal {
         level().addFreshEntity(fireball);
         playSound(net.minecraft.sounds.SoundEvents.GHAST_SHOOT, 2.0F, 1.0F);
         entityData.set(DATA_CHARGE, 12);
-        fireCooldown = 40;
+        entityData.set(DATA_FIRE_COOLDOWN, FIRE_COOLDOWN_MAX);
     }
 
     private LivingEntity findAimedEntity(Player player, Vec3 eye, Vec3 far) {
@@ -395,7 +412,7 @@ public class TowerSpirit extends Animal {
         tickingAge = true;
         try { super.aiStep(); } finally { tickingAge = false; }
         if (this.level().isClientSide) return;
-        if (this.fireCooldown > 0) this.fireCooldown--;
+        if (getFireCooldown() > 0) entityData.set(DATA_FIRE_COOLDOWN, getFireCooldown() - 1);
         if (entityData.get(DATA_CHARGE) > 0) entityData.set(DATA_CHARGE, entityData.get(DATA_CHARGE) - 1);
         if (this.stillTimeout > 0 && this.tickCount > 60) this.stillTimeout--;
         AABB box = this.getBoundingBox();

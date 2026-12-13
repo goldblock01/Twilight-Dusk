@@ -1,0 +1,16 @@
+{
+  "type": "goety:brewing",
+  "ingredient": {
+    "item": "twilight_dusk:rusted_iron_sheet"
+  },
+  "effect": "twilight_dusk:corrosion",
+  "soulCost": 25,
+  "capacityExtra": 0,
+  "duration": 1800,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    }
+  ]
+}

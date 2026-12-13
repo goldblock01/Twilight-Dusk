@@ -41,6 +41,13 @@ public final class Config {
                     "物品栏图标不受影响；改动需要重新启动游戏才会重新烘焙模型。")
             .define("spear_vertical_model", false);
 
+    public static final ForgeConfigSpec.BooleanValue LICH_TOWER_RENOVATION = BUILDER
+            .comment("是否用本模组翻新后的巫妖塔替换暮色森林原版的巫妖塔。",
+                    "true（默认）＝ 生成翻新后的巫妖塔；",
+                    "false       ＝ 保持暮色森林原版巫妖塔。",
+                    "仅影响之后新生成的区块；已生成的塔不会改变，需重启游戏。")
+            .define("lich_tower_renovation", true);
+
     public static final ForgeConfigSpec.BooleanValue SCEPTER_RETEXTURE = BUILDER
             .define("scepter_retexture", true);
 
@@ -74,9 +81,10 @@ public final class Config {
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
     private static final List<ForgeConfigSpec.ConfigValue<?>> OPTIONS =
-            List.of(TWILIGHT_LOOTR_ENABLED, FIX_WEATHER_COMMAND, PHANTOM_KNIGHT_TOOLS, SCEPTER_RETEXTURE,
-                    SCEPTER_3D_GUI, SCEPTER_3D_WORLD, PHANTOM_KNIGHT_SPEAR_RETEXTURE, PHANTOM_KNIGHT_SPEAR_UPGRADE,
-                    SPEAR_VERTICAL_MODEL, DEGLUS_MAX_HEALTH, DEGLUS_ATTACK_DAMAGE, DEGLUS_SPELL_DAMAGE);
+            List.of(TWILIGHT_LOOTR_ENABLED, FIX_WEATHER_COMMAND, PHANTOM_KNIGHT_TOOLS, LICH_TOWER_RENOVATION,
+                    SCEPTER_RETEXTURE, SCEPTER_3D_GUI, SCEPTER_3D_WORLD, PHANTOM_KNIGHT_SPEAR_RETEXTURE,
+                    PHANTOM_KNIGHT_SPEAR_UPGRADE, SPEAR_VERTICAL_MODEL, DEGLUS_MAX_HEALTH,
+                    DEGLUS_ATTACK_DAMAGE, DEGLUS_SPELL_DAMAGE);
 
     private static final Path FILE =
             FMLPaths.CONFIGDIR.get().resolve(TwilightDusk.MODID + "-common.toml");
@@ -96,6 +104,10 @@ public final class Config {
 
     public static boolean phantomKnightTools() {
         return read(PHANTOM_KNIGHT_TOOLS);
+    }
+
+    public static boolean lichTowerRenovation() {
+        return read(LICH_TOWER_RENOVATION);
     }
 
     public static boolean phantomKnightSpearRetexture() {

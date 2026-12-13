@@ -1,20 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "DD ",
-    "DS ",
-    " S "
-  ],
-  "key": {
-    "D": {
-      "item": "twilight_dusk:phantom_ingot"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "twilight_dusk:phantom_upgrade_template"
+  },
+  "base": {
+    "item": "twilightforest:knightmetal_axe"
+  },
+  "addition": {
+    "item": "twilight_dusk:phantom_ingot"
   },
   "result": {
-    "item": "twilight_dusk:phantom_axe",
-    "count": 1
+    "item": "twilight_dusk:phantom_axe"
   }
 }

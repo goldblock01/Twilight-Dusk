@@ -1,5 +1,6 @@
 package github.gold_block.mixin;
 
+import github.gold_block.Config;
 import github.gold_block.TwilightDusk;
 import github.gold_block.world.structure.lich.JigsawPlaceContext;
 import github.gold_block.world.structure.lich.LichTowerFoyer;
@@ -25,6 +26,10 @@ public class LichTowerStructureMixin {
     private void twilightDusk$newTower(Structure.GenerationContext context, RandomSource random,
                                        ChunkPos chunkPos, int x, int y, int z,
                                        CallbackInfoReturnable<StructurePiece> cir) {
+
+        if (!Config.lichTowerRenovation()) {
+            return;
+        }
 
         Direction direction = Rotation.getRandom(random).rotate(Direction.SOUTH);
         BlockPos placePos = new BlockPos(x, LichTowerUtil.adjustForTerrain(context, x, z, 32, 4), z).relative(direction, 24);

@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "twilight_dusk:dried_tower_spirit"
+    }
+  ],
+  "result": [
+    {
+      "count": 3,
+      "item": "twilightdelight:experiment_113"
+    },
+    {
+      "count": 2,
+      "item": "twilightforest:experiment_115"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

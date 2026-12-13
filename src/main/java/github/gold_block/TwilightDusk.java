@@ -38,6 +38,7 @@ public class TwilightDusk {
 
         ModItems.ITEMS.register(modEventBus);
         ModEffects.MOB_EFFECTS.register(modEventBus);
+        github.gold_block.registry.ModPotions.POTIONS.register(modEventBus);
         ModParticles.PARTICLE_TYPES.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);

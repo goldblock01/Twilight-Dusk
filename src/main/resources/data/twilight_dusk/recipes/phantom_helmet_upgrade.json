@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "twilight_dusk:phantom_upgrade_template"
+  },
+  "base": {
+    "item": "twilightforest:knightmetal_helmet"
+  },
+  "addition": {
+    "item": "twilight_dusk:phantom_ingot"
+  },
+  "result": {
+    "item": "twilightforest:phantom_helmet"
+  }
+}
