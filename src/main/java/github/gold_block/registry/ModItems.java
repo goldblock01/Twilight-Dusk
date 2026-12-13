@@ -1,6 +1,7 @@
 package github.gold_block.registry;
 
 import github.gold_block.TwilightDusk;
+import github.gold_block.compat.FarmersDelightCompat;
 import github.gold_block.item.BurstScepterItem;
 import github.gold_block.item.DeglusTrophyItem;
 import github.gold_block.item.DriedTowerSpiritItem;
@@ -14,7 +15,6 @@ import github.gold_block.item.KnightSpearItem;
 import github.gold_block.item.MagicSwordItem;
 import github.gold_block.item.NagaCurvedSwordItem;
 import github.gold_block.item.PhantomAxeItem;
-import github.gold_block.item.PhantomKnifeItem;
 import github.gold_block.item.PhantomKnightSpearItem;
 import github.gold_block.item.PhantomUpgradeTemplateItem;
 import github.gold_block.item.PhantomPickaxeItem;
@@ -43,7 +43,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -68,10 +67,7 @@ public class ModItems {
     public static final RegistryObject<Item> PHANTOM_SWORD = ITEMS.register("phantom_sword",
             () -> new PhantomSwordItem(PHANTOM, 4, -2.4F, new Item.Properties().rarity(RARITY)));
 
-    public static final RegistryObject<Item> PHANTOM_KNIFE = ModList.get().isLoaded("twilightdelight")
-            ? ITEMS.register("phantom_knight_knife",
-            () -> new PhantomKnifeItem(new Item.Properties().rarity(RARITY)))
-            : null;
+    public static final RegistryObject<Item> PHANTOM_KNIFE = FarmersDelightCompat.registerKnife(ITEMS, RARITY);
 
     public static final RegistryObject<Item> PHANTOM_PICKAXE = ITEMS.register("phantom_pickaxe",
             () -> new PhantomPickaxeItem(PHANTOM, 2, -2.8F, new Item.Properties().rarity(RARITY)));
