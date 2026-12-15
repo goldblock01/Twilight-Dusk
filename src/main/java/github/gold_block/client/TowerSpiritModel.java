@@ -6,25 +6,16 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
-import java.lang.reflect.Field;
-import java.util.List;
+import java.util.EnumSet;
 
 public class TowerSpiritModel extends HierarchicalModel<TowerSpirit> {
-    private static final float FACE_U = 16.0F / 64.0F;
-    private static final float FACE_V = 16.0F / 64.0F;
-    private static final float CHARGING_FACE_U = 0.0F;
-    private static final float CHARGING_FACE_V = 32.0F / 64.0F;
-    private static Field cubesField;
-    private static Field polygonsField;
-    private static Field normalField;
-    private static Field verticesField;
-    private static Field uField;
-    private static Field vField;
     private final ModelPart root;
     private final ModelPart body;
+    private final ModelPart normalFace;
+    private final ModelPart chargingFacePart;
     private final ModelPart[] tentacles = new ModelPart[9];
     private boolean chargingFace;
 
@@ -33,6 +24,9 @@ public class TowerSpiritModel extends HierarchicalModel<TowerSpirit> {
         this.root = root;
         this.body = root.getChild("body");
         this.body.xScale = this.body.yScale = this.body.zScale = 0.9375F;
+        this.normalFace = this.body.getChild("normal_face");
+        this.chargingFacePart = this.body.getChild("charging_face");
+        this.chargingFacePart.visible = false;
         for (int i = 0; i < 9; i++) this.tentacles[i] = root.getChild("body").getChild("tentacle" + i);
     }
 
@@ -40,49 +34,20 @@ public class TowerSpiritModel extends HierarchicalModel<TowerSpirit> {
         if (charging == this.chargingFace) {
             return;
         }
-        float du = charging ? CHARGING_FACE_U - FACE_U : FACE_U - CHARGING_FACE_U;
-        float dv = charging ? CHARGING_FACE_V - FACE_V : FACE_V - CHARGING_FACE_V;
-        try {
-            initReflectFields();
-            List<?> cubes = (List<?>) cubesField.get(this.body);
-            for (Object cube : cubes) {
-                Object[] polygons = (Object[]) polygonsField.get(cube);
-                for (Object polygon : polygons) {
-                    org.joml.Vector3f normal = (org.joml.Vector3f) normalField.get(polygon);
-                    if (normal.x() == 0.0F && normal.y() == 0.0F && normal.z() == -1.0F) {
-                        Object[] vertices = (Object[]) verticesField.get(polygon);
-                        for (Object vertex : vertices) {
-                            uField.setFloat(vertex, uField.getFloat(vertex) + du);
-                            vField.setFloat(vertex, vField.getFloat(vertex) + dv);
-                        }
-                    }
-                }
-            }
-            this.chargingFace = charging;
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Failed to remap tower spirit face UV", e);
-        }
-    }
-
-    private static void initReflectFields() {
-        if (cubesField != null) {
-            return;
-        }
-        cubesField = ObfuscationReflectionHelper.findField(ModelPart.class, "cubes");
-        polygonsField = ObfuscationReflectionHelper.findField(ModelPart.Cube.class, "polygons");
-        Class<?> polygon = polygonsField.getType().getComponentType();
-        normalField = ObfuscationReflectionHelper.findField(polygon, "normal");
-        verticesField = ObfuscationReflectionHelper.findField(polygon, "vertices");
-        Class<?> vertex = verticesField.getType().getComponentType();
-        uField = ObfuscationReflectionHelper.findField(vertex, "u");
-        vField = ObfuscationReflectionHelper.findField(vertex, "v");
+        this.chargingFace = charging;
+        this.normalFace.visible = !charging;
+        this.chargingFacePart.visible = charging;
     }
 
     public static LayerDefinition createBodyLayer() { return createBodyLayer(true); }
     private static LayerDefinition createBodyLayer(boolean adult) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition body = mesh.getRoot().addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0)
-                .addBox(-8, -8, -8, 16, 16, 16), PartPose.offset(0, 16, 0));
+                .addBox(-8, -8, -8, 16, 16, 16, EnumSet.complementOf(EnumSet.of(Direction.NORTH))), PartPose.offset(0, 16, 0));
+        body.addOrReplaceChild("normal_face", CubeListBuilder.create().texOffs(0, 0)
+                .addBox(-8, -8, -8, 16, 16, 16, EnumSet.of(Direction.NORTH)), PartPose.ZERO);
+        body.addOrReplaceChild("charging_face", CubeListBuilder.create().texOffs(-16, 16)
+                .addBox(-8, -8, -8, 16, 16, 16, EnumSet.of(Direction.NORTH)), PartPose.ZERO);
         if (adult) body.addOrReplaceChild("inner_body", CubeListBuilder.create().texOffs(0, 32)
                 .addBox(-8, -16, -8, 16, 16, 16, new CubeDeformation(-0.5F)), PartPose.offset(0, 8, 0));
         float[] x = {-3.75F, 1.25F, 6.25F, -6.25F, -1.25F, 3.75F, -3.75F, 1.25F, 6.25F};

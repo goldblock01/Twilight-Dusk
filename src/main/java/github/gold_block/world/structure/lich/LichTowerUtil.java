@@ -33,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import org.jetbrains.annotations.Nullable;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFEntities;
+import github.gold_block.mixin.HangingEntityInvoker;
 import github.gold_block.world.structure.lich.processor.InfestBlocksProcessor;
 import twilightforest.world.components.processors.CobbleVariants;
 import twilightforest.world.components.processors.StoneBricksVariants;
@@ -341,12 +342,7 @@ public final class LichTowerUtil {
 	}
 
 	public static void setHangingDirection(net.minecraft.world.entity.decoration.HangingEntity entity, Direction direction) {
-		try {
-			net.minecraftforge.fml.util.ObfuscationReflectionHelper
-				.findMethod(net.minecraft.world.entity.decoration.HangingEntity.class, "setDirection", Direction.class)
-				.invoke(entity, direction);
-		} catch (ReflectiveOperationException ignored) {
-		}
+		((HangingEntityInvoker) entity).twilight_dusk$setDirection(direction);
 	}
 
 	public static boolean tryHangPainting(WorldGenLevel level, BlockPos pos, Direction direction, @Nullable ResourceKey<PaintingVariant> variant) {

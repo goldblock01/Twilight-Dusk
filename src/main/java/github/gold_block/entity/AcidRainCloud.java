@@ -1,13 +1,14 @@
 package github.gold_block.entity;
 
-import com.Polarice3.Goety.common.effects.GoetyEffects;
 import github.gold_block.registry.ModEffects;
 import github.gold_block.registry.ModEntities;
 import github.gold_block.registry.ModParticles;
 import github.gold_block.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -15,6 +16,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -25,6 +27,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -200,10 +203,17 @@ public class AcidRainCloud extends Entity {
             }
             DamageSource source = this.level().damageSources().magic();
             if (living.hurt(source, DAMAGE)) {
-                living.addEffect(new MobEffectInstance(GoetyEffects.ACID_VENOM.get(), VENOM_TICKS));
+                MobEffect acidVenom = ModList.get().isLoaded("goety") ? goetyVenom() : null;
+                if (acidVenom != null) {
+                    living.addEffect(new MobEffectInstance(acidVenom, VENOM_TICKS));
+                }
                 living.addEffect(new MobEffectInstance(ModEffects.CORROSION.get(), CORROSION_TICKS));
             }
         }
+    }
+
+    private static MobEffect goetyVenom() {
+        return BuiltInRegistries.MOB_EFFECT.get(new ResourceLocation("goety", "acid_venom"));
     }
 
     private boolean hasClearPath(LivingEntity living) {

@@ -37,6 +37,7 @@
     "LootPoolEntriesAccessor",
     "TowerSpiritPrecisePositionMixin",
     "LichTowerStructureMixin",
+    "HangingEntityInvoker",
     "StructurePiecesBuilderMixin",
     "MagicMapInventoryTickMixin",
     "SpawnerBlockEntityTypeMixin",
