@@ -131,8 +131,6 @@ public class LichJigsawPiece extends TwilightTemplateStructurePiece implements P
 	public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator chunkGen, RandomSource random, BoundingBox chunkBounds, ChunkPos chunkPos, BlockPos structureCenterPos) {
 		super.postProcess(level, structureManager, chunkGen, random, chunkBounds, chunkPos, structureCenterPos);
 
-		LichCarpetConnections.refresh(level, this.template, this.templatePosition, this.placeSettings, chunkBounds);
-
 		for (StructureTemplate.StructureBlockInfo blockInfo : this.template.filterBlocks(this.templatePosition, this.placeSettings, Blocks.JIGSAW)) {
 			BlockPos infoPos = blockInfo.pos();
 			if (chunkBounds.isInside(infoPos)) {

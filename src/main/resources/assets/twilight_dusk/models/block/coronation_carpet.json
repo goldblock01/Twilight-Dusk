@@ -1,6 +1,8 @@
 {
   "parent": "minecraft:block/carpet",
+  "loader": "twilight_dusk:royal_rags",
   "textures": {
-    "wool": "twilight_dusk:block/coronation_carpet/coronation_carpet"
+    "wool": "twilight_dusk:block/coronation_carpet/coronation_carpet",
+    "wool_ctm": "twilight_dusk:block/coronation_carpet/coronation_carpet_ctm"
   }
 }
