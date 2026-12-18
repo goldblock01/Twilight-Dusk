@@ -13,6 +13,6 @@ final class PhantomKnifeRegistrar {
 
     static RegistryObject<Item> register(DeferredRegister<Item> items, Rarity rarity) {
         return items.register("phantom_knight_knife",
-                () -> new PhantomKnifeItem(new Item.Properties().rarity(rarity)));
+                () -> new PhantomKnifeItem(new Item.Properties().fireResistant().rarity(rarity)));
     }
 }

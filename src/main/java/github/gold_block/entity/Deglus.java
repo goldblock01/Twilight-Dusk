@@ -145,7 +145,7 @@ public class Deglus extends Monster {
         return this.entityData.get(PHASE_TWO);
     }
 
-    public boolean isCasting() {
+    public boolean isCastAnimPlaying() {
         return this.entityData.get(CAST_TICKS) > 0;
     }
 
@@ -227,7 +227,7 @@ public class Deglus extends Monster {
     }
 
     public boolean isBusy() {
-        return this.isCasting() || this.isSummoning() || this.entityData.get(SPELL_TICKS) > 0 || this.isCastingAcidRain();
+        return this.isCastAnimPlaying() || this.isSummoning() || this.entityData.get(SPELL_TICKS) > 0 || this.isCastingAcidRain();
     }
 
     public boolean isIdleOrNoAnimation() {
@@ -260,7 +260,7 @@ public class Deglus extends Monster {
         super.tick();
         if (this.level().isClientSide()) {
             this.idleAnimationState.animateWhen(!this.isBusy() && this.getDeltaMovement().horizontalDistanceSqr() < 0.0025D, this.tickCount);
-            this.attackAnimationState.animateWhen(this.isCasting(), this.tickCount);
+            this.attackAnimationState.animateWhen(this.isCastAnimPlaying(), this.tickCount);
             this.summonAnimationState.animateWhen(this.isSummoning(), this.tickCount);
             this.spellAnimationState.animateWhen(this.entityData.get(SPELL_TICKS) > 0, this.tickCount);
             this.meleeAnimationState.animateWhen(this.entityData.get(MELEE_TICKS) > 0, this.tickCount);

@@ -25,7 +25,7 @@
   "entity.twilight_dusk.dusk_tadpole": "暮光蝌蚪",
   "entity.twilight_dusk.glow_cod": "荧光鱼",
   "entity.twilight_dusk.goblin_druid": "哥布林德鲁伊",
-  "entity.twilight_dusk.jellyfish": "水母",
+  "entity.twilight_dusk.jellyfish": "极光水母",
   "entity.twilight_dusk.knight_arrow": "骑士箭",
   "entity.twilight_dusk.loyal_abai": "忠诚的阿白",
   "entity.twilight_dusk.phantom_knight_arrow": "幻影骑士箭",
@@ -56,7 +56,7 @@
   "item.twilight_dusk.frosty_pick": "极寒冰镐",
   "item.twilight_dusk.glow_cod_spawn_egg": "荧光鱼刷怪蛋",
   "item.twilight_dusk.goblin_druid_spawn_egg": "哥布林德鲁伊刷怪蛋",
-  "item.twilight_dusk.jellyfish_spawn_egg": "水母刷怪蛋",
+  "item.twilight_dusk.jellyfish_spawn_egg": "极光水母刷怪蛋",
   "item.twilight_dusk.knight_arrow": "骑士箭",
   "item.twilight_dusk.knight_hammer": "骑士战锤",
   "item.twilight_dusk.knight_medal": "骑士勋章",
@@ -151,5 +151,11 @@
   "tooltip.twilight_dusk.twilight_medal.desc": "§5- §6身处暮色森林时§5，持续获得生命恢复",
   "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- 挖掘剪刀对应方块时提速 §6100%\n§5- 在蜘蛛网中不会被减速\n§5- 挖掘荆棘、荆棘玫瑰与树篱时提速 §61600%§5，并使其完整掉落",
   "twilight_dusk.flask.empty": "空",
-  "twilight_dusk.flask.empty_hint": "将药水拖到药水瓶上右键即可装填"
+  "twilight_dusk.flask.empty_hint": "将药水拖到药水瓶上右键即可装填",
+  "magic_painting.twilightforest.the_hostile_paradise.title": "The Hostile Paradise",
+  "magic_painting.twilightforest.the_hostile_paradise.author": "Oz",
+  "magic_painting.twilightforest.castaway_paradise.title": "Castaway Paradise",
+  "magic_painting.twilightforest.castaway_paradise.author": "HexaBlu",
+  "magic_painting.twilightforest.music_in_the_mire.title": "Music in the Mire",
+  "magic_painting.twilightforest.music_in_the_mire.author": "TripleHeadedSheep"
 }

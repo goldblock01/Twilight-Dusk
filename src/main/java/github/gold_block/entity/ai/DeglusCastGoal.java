@@ -57,7 +57,7 @@ public class DeglusCastGoal extends Goal {
         }
         this.boss.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-        if (this.boss.isCasting()) {
+        if (this.boss.isCastAnimPlaying()) {
             this.castTicks++;
             this.boss.decrementCastTicks();
             if (!this.fired && this.castTicks >= WINDUP_TICKS) {

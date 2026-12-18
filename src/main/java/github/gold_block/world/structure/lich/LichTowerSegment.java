@@ -97,7 +97,6 @@ public final class LichTowerSegment extends LichJigsawPiece implements PieceBear
 
 			priorPiece = towerSegment;
 			priorJigsawOffset = firstJunction.pos();
-			priorOrientation = firstJunction.orientation();
 			mobBridge = mobBridge == 0 ? random.nextIntBetweenInclusive(2, 5) : (mobBridge - 1);
 		}
 

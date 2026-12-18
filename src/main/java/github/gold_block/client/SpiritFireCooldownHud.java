@@ -1,5 +1,7 @@
 package github.gold_block.client;
 
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import github.gold_block.TwilightDusk;
 import github.gold_block.entity.TowerSpirit;
 import net.minecraft.client.Minecraft;
@@ -16,7 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = TwilightDusk.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class SpiritFireCooldownHud {
     private static final ItemStack ICON = new ItemStack(Items.FIRE_CHARGE);
-    private static final ResourceLocation GRAY = new ResourceLocation(TwilightDusk.MODID, "item/spirit_fire_cooldown");
+    private static final ResourceLocation GRAY = new ResourceLocation(TwilightDusk.MODID, "textures/gui/spirit_fire_cooldown.png");
 
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Post event) {
@@ -37,7 +39,9 @@ public final class SpiritFireCooldownHud {
             return;
         }
 
-        gui.blit(GRAY, x, y, 0, 0, 16, 16);
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        gui.blit(GRAY, x, y, 0, 0, 16, 16, 16, 16);
 
         int restored = Math.round(16.0F * (1.0F - (float) cooldown / TowerSpirit.FIRE_COOLDOWN_MAX));
         if (restored > 0) {

@@ -24,7 +24,7 @@
   "entity.twilight_dusk.dusk_tadpole": "Dusk Tadpole",
   "entity.twilight_dusk.glow_cod": "Glowfish",
   "entity.twilight_dusk.goblin_druid": "Goblin Druid",
-  "entity.twilight_dusk.jellyfish": "Jellyfish",
+  "entity.twilight_dusk.jellyfish": "Aurora Jellyfish",
   "entity.twilight_dusk.knight_arrow": "Knight Arrow",
   "entity.twilight_dusk.loyal_abai": "Loyal Abai",
   "entity.twilight_dusk.phantom_knight_arrow": "Phantom Knight Arrow",
@@ -54,7 +54,7 @@
   "item.twilight_dusk.frosty_pick": "Frosty Pick",
   "item.twilight_dusk.glow_cod_spawn_egg": "Glowfish Spawn Egg",
   "item.twilight_dusk.goblin_druid_spawn_egg": "Goblin Druid Spawn Egg",
-  "item.twilight_dusk.jellyfish_spawn_egg": "Jellyfish Spawn Egg",
+  "item.twilight_dusk.jellyfish_spawn_egg": "Aurora Jellyfish Spawn Egg",
   "item.twilight_dusk.knight_arrow": "Knight Arrow",
   "item.twilight_dusk.knight_hammer": "Knight Hammer",
   "item.twilight_dusk.knight_medal": "Knight Medal",
@@ -141,5 +141,11 @@
   "tooltip.twilight_dusk.twilight_medal.desc": "§5- §6Within the Twilight Forest§5, grants continuous Regeneration",
   "tooltip.twilight_dusk.wasteland_destroyer.desc": "§5- Mines shears-compatible blocks §6100%§5 faster\n§5- Never slowed by cobwebs\n§5- Mines thorns, thorn roses and hedges §61600%§5 faster, dropping them intact",
   "twilight_dusk.flask.empty": "Empty",
-  "twilight_dusk.flask.empty_hint": "Right-click a potion onto this flask to fill it"
+  "twilight_dusk.flask.empty_hint": "Right-click a potion onto this flask to fill it",
+  "magic_painting.twilightforest.the_hostile_paradise.title": "The Hostile Paradise",
+  "magic_painting.twilightforest.the_hostile_paradise.author": "Oz",
+  "magic_painting.twilightforest.castaway_paradise.title": "Castaway Paradise",
+  "magic_painting.twilightforest.castaway_paradise.author": "HexaBlu",
+  "magic_painting.twilightforest.music_in_the_mire.title": "Music in the Mire",
+  "magic_painting.twilightforest.music_in_the_mire.author": "TripleHeadedSheep"
 }

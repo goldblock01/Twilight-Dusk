@@ -56,24 +56,24 @@ public class ModItems {
     private static final Rarity RARITY = Rarity.UNCOMMON;
 
     public static final RegistryObject<Item> PHANTOM_INGOT = ITEMS.register("phantom_ingot",
-            () -> new Item(new Item.Properties().rarity(RARITY)));
+            () -> new Item(new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_UPGRADE_TEMPLATE = ITEMS.register("phantom_upgrade_template",
             PhantomUpgradeTemplateItem::new);
 
     public static final RegistryObject<Item> PHANTOM_ARMOR_PLATE = ITEMS.register("phantom_armor_plate",
-            () -> new Item(new Item.Properties().rarity(RARITY)));
+            () -> new Item(new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_SWORD = ITEMS.register("phantom_sword",
-            () -> new PhantomSwordItem(PHANTOM, 4, -2.4F, new Item.Properties().rarity(RARITY)));
+            () -> new PhantomSwordItem(PHANTOM, 4, -2.4F, new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_KNIFE = FarmersDelightCompat.registerKnife(ITEMS, RARITY);
 
     public static final RegistryObject<Item> PHANTOM_PICKAXE = ITEMS.register("phantom_pickaxe",
-            () -> new PhantomPickaxeItem(PHANTOM, 2, -2.8F, new Item.Properties().rarity(RARITY)));
+            () -> new PhantomPickaxeItem(PHANTOM, 2, -2.8F, new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_AXE = ITEMS.register("phantom_axe",
-            () -> new PhantomAxeItem(PHANTOM, 7.0F, -3.0F, new Item.Properties().rarity(RARITY)));
+            () -> new PhantomAxeItem(PHANTOM, 7.0F, -3.0F, new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> FIERY_AXE = ITEMS.register("fiery_axe",
             () -> new FieryAxeItem(FIERY, 8.0F, -3.0F, new Item.Properties().fireResistant().rarity(RARITY)));
@@ -94,7 +94,7 @@ public class ModItems {
             () -> new FrigidMedalItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> BLAZING_MEDAL = ITEMS.register("blazing_medal",
-            () -> new BlazingMedalItem(new Item.Properties().rarity(Rarity.RARE)));
+            () -> new BlazingMedalItem(new Item.Properties().fireResistant().rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> KNIGHT_MEDAL = ITEMS.register("knight_medal",
             () -> new KnightMedalItem(new Item.Properties().rarity(Rarity.EPIC)));
@@ -112,7 +112,7 @@ public class ModItems {
     public static final RegistryObject<Item> NAGA_SCALE_HARNESS = ITEMS.register("naga_scale_harness",
             () -> new SpiritHarnessItem("naga_scale", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DRIED_TOWER_SPIRIT = ITEMS.register("dried_tower_spirit",
-            () -> new DriedTowerSpiritItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties()));
+            () -> new DriedTowerSpiritItem(ModBlocks.DRIED_TOWER_SPIRIT.get(), new Item.Properties().fireResistant()));
 
     public static final RegistryObject<Item> STRONGHOLD_SLIME_SPAWN_EGG =
             ITEMS.register("stronghold_slime_spawn_egg", () -> new ForgeSpawnEggItem(
@@ -207,7 +207,7 @@ public class ModItems {
             () -> new NagaCurvedSwordItem(new Item.Properties().durability(250).rarity(RARITY)));
 
     public static final RegistryObject<Item> PHANTOM_KNIGHT_SPEAR = ITEMS.register("phantom_knight_spear",
-            () -> new PhantomKnightSpearItem(new Item.Properties().durability(1240).rarity(RARITY)));
+            () -> new PhantomKnightSpearItem(new Item.Properties().durability(1240).fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> KNIGHT_SPEAR = ITEMS.register("knight_spear",
             () -> new KnightSpearItem(new Item.Properties().durability(1240).rarity(RARITY)));
@@ -216,7 +216,7 @@ public class ModItems {
             () -> new KnightArrowItem(false, new Item.Properties()));
 
     public static final RegistryObject<Item> PHANTOM_KNIGHT_ARROW = ITEMS.register("phantom_knight_arrow",
-            () -> new KnightArrowItem(true, new Item.Properties().rarity(RARITY)));
+            () -> new KnightArrowItem(true, new Item.Properties().fireResistant().rarity(RARITY)));
 
     public static final RegistryObject<Item> MAGIC_SWORD = ITEMS.register("magic_sword",
             () -> new MagicSwordItem(new Item.Properties().durability(250).rarity(RARITY)));

@@ -9,6 +9,7 @@ import github.gold_block.registry.ModBlockEntities;
 import github.gold_block.registry.ModBlocks;
 import github.gold_block.registry.ModEntities;
 import github.gold_block.registry.ModParticles;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.FrogRenderer;
@@ -18,6 +19,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -71,6 +73,12 @@ public class ModClientEvents {
     @SubscribeEvent
     public static void onRegisterTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(FlaskTooltip.class, FlaskTooltipComponent::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
+        MagicPaintingAtlas.instance = new MagicPaintingAtlas(Minecraft.getInstance().getTextureManager());
+        event.registerReloadListener(MagicPaintingAtlas.instance);
     }
 
     @SubscribeEvent

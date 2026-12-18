@@ -38,6 +38,8 @@
     "TowerSpiritPrecisePositionMixin",
     "LichTowerStructureMixin",
     "HangingEntityInvoker",
+    "JellyfishInkMixin",
+    "MagicPaintingRegistryMixin",
     "StructurePiecesBuilderMixin",
     "MagicMapInventoryTickMixin",
     "SpawnerBlockEntityTypeMixin",
@@ -57,7 +59,8 @@
     "SpearPickMixin",
     "TowerSpiritCameraMixin",
     "TFMapDecorationMixin",
-    "TFWeatherRendererGreenMixin"
+    "TFWeatherRendererGreenMixin",
+    "MagicPaintingRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
