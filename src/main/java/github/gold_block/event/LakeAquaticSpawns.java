@@ -1,6 +1,7 @@
 package github.gold_block.event;
 
 import github.gold_block.TwilightDusk;
+import github.gold_block.entity.AuroraJellyfish;
 import github.gold_block.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.AbstractFish;
-import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -37,7 +37,7 @@ public final class LakeAquaticSpawns {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.SMALL_BLACK_CARP.get(), AbstractFish.createAttributes().build());
         event.put(ModEntities.GLOW_COD.get(), AbstractFish.createAttributes().build());
-        event.put(ModEntities.JELLYFISH.get(), Squid.createAttributes().build());
+        event.put(ModEntities.JELLYFISH.get(), AuroraJellyfish.createAttributes().build());
     }
 
     @SubscribeEvent

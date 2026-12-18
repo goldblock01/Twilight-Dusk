@@ -3,6 +3,7 @@ package github.gold_block.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import github.gold_block.TwilightDusk;
+import github.gold_block.entity.AuroraJellyfish;
 import github.gold_block.entity.LakeFish;
 import github.gold_block.registry.ModEntities;
 import net.minecraft.client.renderer.LightTexture;
@@ -14,7 +15,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -52,8 +52,8 @@ public final class LakeAquaticRenderer<T extends WaterAnimal> extends MobRendere
 
     @Override
     protected float getBob(T entity, float partialTick) {
-        if (entity instanceof Squid squid) {
-            return Mth.lerp(partialTick, squid.oldTentacleAngle, squid.tentacleAngle);
+        if (entity instanceof AuroraJellyfish jellyfish) {
+            return Mth.lerp(partialTick, jellyfish.oldTentacleAngle, jellyfish.tentacleAngle);
         }
         return super.getBob(entity, partialTick);
     }
@@ -61,10 +61,10 @@ public final class LakeAquaticRenderer<T extends WaterAnimal> extends MobRendere
     @Override
     protected void setupRotations(T entity, PoseStack pose, float age, float yaw, float partialTick) {
         super.setupRotations(entity, pose, age, yaw, partialTick);
-        if (entity instanceof Squid squid) {
+        if (entity instanceof AuroraJellyfish jellyfish) {
             pose.translate(0, 0.5, 0);
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, squid.xBodyRotO, squid.xBodyRot)));
-            pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, squid.zBodyRotO, squid.zBodyRot)));
+            pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, jellyfish.xBodyRotO, jellyfish.xBodyRot)));
+            pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, jellyfish.zBodyRotO, jellyfish.zBodyRot)));
             pose.translate(0, -0.5, 0);
         } else if (!entity.isInWater()) {
             pose.mulPose(Axis.ZP.rotationDegrees(90));

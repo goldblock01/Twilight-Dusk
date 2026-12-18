@@ -2,6 +2,7 @@ package github.gold_block.registry;
 
 import github.gold_block.TwilightDusk;
 import github.gold_block.entity.AcidRainCloud;
+import github.gold_block.entity.AuroraJellyfish;
 import github.gold_block.entity.BurstBolt;
 import github.gold_block.entity.Deglus;
 import github.gold_block.entity.GoblinDruid;
@@ -22,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.FrogVariant;
-import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.ai.sensing.TemptingSensor;
 import net.minecraftforge.registries.DeferredRegister;
@@ -68,8 +68,8 @@ public class ModEntities {
             () -> EntityType.Builder.of(LakeFish.GlowCod::new, MobCategory.WATER_AMBIENT)
                     .sized(0.42F, 0.32F).clientTrackingRange(6).build(TwilightDusk.MODID + ":glow_cod"));
 
-    public static final RegistryObject<EntityType<Squid>> JELLYFISH = ENTITY_TYPES.register("jellyfish",
-            () -> EntityType.Builder.of(Squid::new, MobCategory.WATER_CREATURE)
+    public static final RegistryObject<EntityType<AuroraJellyfish>> JELLYFISH = ENTITY_TYPES.register("jellyfish",
+            () -> EntityType.Builder.of(AuroraJellyfish::new, MobCategory.WATER_CREATURE)
                     .sized(0.43F, 1.04F).clientTrackingRange(6).build(TwilightDusk.MODID + ":jellyfish"));
 
     public static final RegistryObject<EntityType<TowerSpirit>> TOWER_SPIRIT = ENTITY_TYPES.register("tower_spirit",

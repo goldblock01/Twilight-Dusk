@@ -38,7 +38,6 @@
     "TowerSpiritPrecisePositionMixin",
     "LichTowerStructureMixin",
     "HangingEntityInvoker",
-    "JellyfishInkMixin",
     "MagicPaintingRegistryMixin",
     "StructurePiecesBuilderMixin",
     "MagicMapInventoryTickMixin",
